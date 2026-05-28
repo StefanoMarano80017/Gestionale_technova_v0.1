@@ -1,0 +1,21 @@
+<div class="card my-5">
+  <p-toolbar>
+    <ng-template #start>
+      <p-button icon="pi pi-upload" text [rounded]="true" />
+      <p-button icon="pi pi-print"  text [rounded]="true" />
+    </ng-template>
+
+    <ng-template #end>
+      <div class="card flex justify-center">
+        <p-datepicker
+          [(ngModel)]       = "rangeDates"
+          selectionMode     = "range"
+          [readonlyInput]   = "false"
+          placeholder       = "scegli range"
+          showIcon
+          [iconDisplay]     = "'input'"
+        />
+      </div>
+    </ng-template>
+  </p-toolbar>
+</div>

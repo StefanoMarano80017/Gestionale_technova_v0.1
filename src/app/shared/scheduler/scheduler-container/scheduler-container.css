@@ -1,0 +1,32 @@
+/* Impedisce al p-scroller di generare lo scroll verticale fasullo causato dalla sua stessa scrollbar orizzontale */
+::v-deep .scheduler-virtual-wrapper .p-scroller-content {
+  padding-bottom: 0 !important;
+}
+
+::v-deep .scheduler-virtual-wrapper {
+  overflow-y: hidden !important; /* Blocca matematicamente la scrollbar verticale inutile */
+}
+
+/* Applica un padding sul fondo della lista risorse pari a 6px 
+   (l'altezza esatta della scrollbar orizzontale), mantenendo l'allineamento delle righe al millimetro */
+.pb-compensate {
+  padding-bottom: 6px !important;
+}
+
+/* Assicurati che le impostazioni della tua custom-scrollbar orizzontale abbiano l'altezza bloccata a 6px */
+.custom-scrollbar::-webkit-scrollbar:horizontal {
+  height: 6px !important;
+}
+
+/* Spegne la scrollbar verticale sull'asse destro in modo totale */
+::v-deep .scheduler-virtual-wrapper,
+::v-deep .scheduler-virtual-wrapper .p-scroller-viewport,
+::v-deep .scheduler-virtual-wrapper .p-scroller-content {
+  overflow-y: hidden !important;
+  height: 100% !important;
+}
+
+/* Rimuove eventuali padding fantasma che PrimeNG usa per fare spazio alle scrollbar native */
+::v-deep .p-scroller-inline {
+  scrollbar-width: none !important; /* Per Firefox */
+}

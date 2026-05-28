@@ -1,0 +1,198 @@
+<!-- Contenitore Principale -->
+@if (vm$ | async; as vm) {
+  <div
+    class="w-full h-full flex overflow-hidden bg-[var(--p-surface-900)] text-[var(--p-surface-0)] border-t border-white/20"
+  >
+    <!-- Sidebar Risorse -->
+    <div
+      class="flex flex-col shrink-0 border-r border-white/30 z-40 bg-[var(--p-surface-900)] transition-all duration-350"
+      [class.w-64]="!isSidebarCollapsed"
+      [class.w-16]="isSidebarCollapsed"
+    >
+      <!-- Header Sidebar -->
+      <div
+        class="h-[48px] px-3 border-b border-white/20 bg-[var(--p-surface-800)] flex items-center overflow-hidden shrink-0"
+        [class.justify-between]="!isSidebarCollapsed"
+        [class.justify-center]="isSidebarCollapsed"
+      >
+        <div
+          class="flex items-center gap-2 transition-all duration-500 overflow-hidden"
+          [class.w-0]="isSidebarCollapsed"
+          [class.opacity-0]="isSidebarCollapsed"
+          [class.w-32]="!isSidebarCollapsed"
+        >
+          <!-- Conteggio risorse -->
+          <span
+            class="px-1.5 py-0.5 text-[10px] font-bold bg-white/10 text-[var(--p-surface-400)] rounded"
+          >
+            {{ vm.rows.length }}
+          </span>
+
+          <span
+            class="text-[10px] font-bold uppercase tracking-widest text-[var(--p-surface-400)] truncate"
+          >
+            Risorse
+          </span>
+        </div>
+
+        <button
+          pButton
+          class="p-button-text !w-8 !h-8 p-0 text-[var(--p-surface-400)] hover:text-[var(--p-surface-0)] relative"
+          (click)="toggleSidebar()"
+          severity="secondary"
+        >
+          <i
+            class="pi pi-chevron-left absolute transition-all duration-500 transform"
+            [class.opacity-0]="isSidebarCollapsed"
+            [class.scale-75]="isSidebarCollapsed"
+            [class.opacity-100]="!isSidebarCollapsed"
+            [class.scale-100]="!isSidebarCollapsed"
+          ></i>
+
+          <i
+            class="pi pi-chevron-right absolute transition-all duration-500 transform"
+            [class.opacity-0]="!isSidebarCollapsed"
+            [class.scale-75]="!isSidebarCollapsed"
+            [class.opacity-100]="isSidebarCollapsed"
+            [class.scale-100]="isSidebarCollapsed"
+          ></i>
+        </button>
+      </div>
+
+      <!-- Lista Risorse -->
+      <div
+        class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar pb-compensate"
+        #resourceSidePanel
+      >
+        <div
+          *ngFor="let row of vm.rows"
+          [style.height.px]="getRowHeight(row)"
+          class="border-b border-white/30 hover:bg-white/[0.03] transition-colors flex items-center"
+        >
+          <app-scheduler-resource
+            class="w-full"
+            [row]="row"
+            [isCollapsed]="isSidebarCollapsed"
+            (onDetailOpen)="handleResourceClick(row)"
+          ></app-scheduler-resource>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scheduler Centrale -->
+    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+      <!-- Wrapper scroll orizzontale nativo -->
+      <div
+        class="flex-1 overflow-x-auto overflow-y-hidden custom-scrollbar"
+        #schedulerScrollContainer
+        (scroll)="onNativeScroll($event)"
+      >
+        <!-- Content wrapper con larghezza totale fissa -->
+        <div class="relative flex flex-col h-full bg-[var(--p-surface-900)] min-h-0 w-[1px]">
+          <!-- Header Giorni -->
+          <div
+            class="sticky top-0 z-30 min-h-[48px] h-[48px] bg-[var(--p-surface-800)] border-b border-white/20"
+            [style.width.px]="vm.timelineWidth"
+          >
+            <!-- Day cells -->
+            <ng-container *ngFor="let day of vm.days">
+              <div
+                class="absolute top-0 h-full flex flex-col items-center justify-center text-[11px] font-mono font-medium border-white/10"
+                [style.left.px]="day.x"
+                [style.width.px]="day.unitWidth"
+                [ngClass]="{
+                  'border-r': day.limit !== 'endMonth',
+                  'border-r-2 border-white/40': day.limit === 'endMonth',
+                  'text-[var(--p-surface-0)]': true,
+                  'text-red-400':
+                    day.viewType === 'day' &&
+                    (day.type === 'saturday' || day.type === 'sunday' || day.type === 'holiday'),
+                }"
+              >
+                <span *ngIf="day.viewType === 'day' || day.viewType === 'week'">{{ day.label }}</span>
+                <span *ngIf="day.monthStart">{{ day.monthLabel }}</span>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- Righe Scheduler -->
+          <div
+            *ngFor="let row of vm.rows"
+            class="relative group shrink-0 contain-layout contain-paint border-b border-white/30 hover:bg-white/[0.03]"
+            [style.height.px]="getRowHeight(row)"
+            [style.width.px]="vm.timelineWidth"
+          >
+            <!-- Griglia verticale -->
+            <ng-container *ngFor="let day of vm.days; let i = index">
+              <div
+                class="absolute top-0 h-full pointer-events-none"
+                [style.left.px]="day.x"
+                [style.width.px]="day.unitWidth"
+                [ngClass]="{
+                  'border-r border-white/20': day.limit !== 'endMonth',
+                  'border-r-2 border-white/40': day.limit === 'endMonth',
+                }"
+              ></div>
+            </ng-container>
+
+            <!-- Tasks -->
+            <div class="absolute top-0 left-0 h-full w-full pointer-events-none">
+              <ng-container *ngFor="let lane of row.lanes; let laneIndex = index">
+                <div class="absolute w-full" [style.top.px]="laneIndex * laneHeight">
+                  <ng-container *ngFor="let task of lane">
+                    <app-scheduler-task
+                      [task]="task"
+                      [left]="task.layout.x"
+                      [width]="task.layout.width!"
+                      class="pointer-events-auto absolute"
+                    ></app-scheduler-task>
+                  </ng-container>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- AREA SIDE PANELS                                                  -->
+    <!-- ================================================================= -->
+    <!-- 1. PANNELLO DETTAGLIO RISORSA SINGOLA -->
+    <div
+      class="shrink-0 h-full border-white/30 bg-[var(--p-surface-900)] overflow-hidden transition-all duration-350 ease-in-out"
+      [class.w-100]="(activePanel$ | async) === 'resource'"
+      [class.w-0]="(activePanel$ | async) !== 'resource'"
+      [class.border-l]="(activePanel$ | async) === 'resource'"
+      [class.opacity-100]="(activePanel$ | async) === 'resource'"
+      [class.opacity-0]="(activePanel$ | async) !== 'resource'"
+      [class.invisible]="(activePanel$ | async) !== 'resource'"
+    >
+      <div class="w-100 h-full">
+        <!-- Teniamo l'if solo sui dati interni per evitare rendering inutili di template vuoti -->
+        @if (selectedResource$ | async; as resource) {
+          <app-resource-detail-panel
+            [resource]="resource"
+            (onClose)="closeAnyPanel()"
+          ></app-resource-detail-panel>
+        }
+      </div>
+    </div>
+
+    <!-- 2. PANNELLO STATISTICHE GENERALI -->
+    <div
+      class="shrink-0 h-full border-white/30 bg-[var(--p-surface-900)] overflow-hidden transition-all duration-350 ease-in-out"
+      [class.w-100]="(activePanel$ | async) === 'generalStats'"
+      [class.w-0]="(activePanel$ | async) !== 'generalStats'"
+      [class.border-l]="(activePanel$ | async) === 'generalStats'"
+      [class.opacity-100]="(activePanel$ | async) === 'generalStats'"
+      [class.opacity-0]="(activePanel$ | async) !== 'generalStats'"
+      [class.invisible]="(activePanel$ | async) !== 'generalStats'"
+    >
+      <div class="w-100 h-full">
+        <app-stats-detail-panel [summary]="vm.summary" (onClose)="closeAnyPanel()">
+        </app-stats-detail-panel>
+      </div>
+    </div>
+  </div>
+}

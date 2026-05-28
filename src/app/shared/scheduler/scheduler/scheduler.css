@@ -1,0 +1,9 @@
+/* Stile per il pallino colorato */
+.project-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0; /* Impedisce al pallino di schiacciarsi */
+  border: 1px solid rgba(0,0,0,0.1); /* Opzionale: un leggero bordo per i colori chiari */
+}

@@ -1,0 +1,4 @@
+.active-link {
+    border-left: 6px solid var(--p-primary-500);
+    color: var(--p-text-color);
+}

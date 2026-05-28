@@ -1,0 +1,168 @@
+<div
+  class="h-full flex flex-col bg-[var(--p-surface-900)] text-[var(--p-surface-0)] border-l border-[var(--p-surface-700)] shadow-2xl animate-fadein"
+>
+  <!-- ENTERPRISE HEADER -->
+  <div
+    class="h-[52px] px-4 border-b border-[var(--p-surface-700)] flex justify-between items-center shrink-0 bg-[var(--p-surface-800)]"
+  >
+    <div class="flex items-center gap-3">
+      <p-avatar
+        icon="pi pi-users"
+        styleClass="bg-[var(--p-surface-700)] text-[var(--p-primary-color)] border border-[var(--p-surface-600)]"
+        shape="square"
+      ></p-avatar>
+      <div class="flex flex-col">
+        <h2 class="text-sm font-semibold tracking-tight text-[var(--p-surface-50)] m-0">
+          Statistiche Team R&S
+        </h2>
+        <span class="text-[11px] text-[var(--p-surface-400)] font-medium">
+          Scope: 12 Risorse Allocate
+        </span>
+      </div>
+    </div>
+
+    <button
+      pButton
+      icon="pi pi-times"
+      class="p-button-text p-button-sm !w-7 !h-7 text-[var(--p-surface-400)] hover:text-[var(--p-surface-100)] hover:bg-[var(--p-surface-700)] transition-colors"
+      (click)="onClose.emit()"
+      severity="secondary"
+    ></button>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <div class="flex-1 flex flex-col min-h-0 overflow-hidden">
+    <!-- Chart -->
+    <div class="h-50 flex items-center justify-center">
+      <p-chart
+        *ngIf="chartData"
+        type="doughnut"
+        [data]="chartData"
+        [options]="chartOptions"
+        [plugins]="plugins"
+        [style]="{ width: '160px', height: '160px' }"
+      >
+      </p-chart>
+    </div>
+
+    <!-- SUB-HEADER / METRICHE GENERALI -->
+    <div class="bg-[var(--p-surface-850)] p-3 border-t border-[var(--p-surface-700)] shrink-0">
+      <div class="grid grid-cols-3 gap-2">
+        <!-- METRICA: RICERCA -->
+        <div
+          class="p-2.5 rounded bg-[var(--p-surface-800)] border border-[var(--p-surface-700)] flex flex-col gap-1"
+        >
+          <span
+            class="text-[10px] uppercase font-bold tracking-wider text-[var(--p-blue-400)] flex items-center gap-1.5"
+          >
+            <i class="pi pi-file text-[10px]"></i> Ricerca
+          </span>
+          <div
+            class="text-lg font-bold font-mono text-[var(--p-surface-50)] flex items-baseline gap-0.5"
+          >
+            {{ summary.stats.ricerca
+            }}<span class="text-xs font-normal text-[var(--p-surface-400)]">h</span>
+          </div>
+        </div>
+
+        <!-- METRICA: SVILUPPO -->
+        <div
+          class="p-2.5 rounded bg-[var(--p-surface-800)] border border-[var(--p-surface-700)] flex flex-col gap-1"
+        >
+          <span
+            class="text-[10px] uppercase font-bold tracking-wider text-[var(--p-purple-400)] flex items-center gap-1.5"
+          >
+            <i class="pi pi-code text-[10px]"></i> Sviluppo
+          </span>
+          <div
+            class="text-lg font-bold font-mono text-[var(--p-surface-50)] flex items-baseline gap-0.5"
+          >
+            {{ summary.stats.sviluppo
+            }}<span class="text-xs font-normal text-[var(--p-surface-400)]">h</span>
+          </div>
+        </div>
+
+        <!-- METRICA: FERIE -->
+        <div
+          class="p-2.5 rounded bg-[var(--p-surface-800)] border border-[var(--p-surface-700)] flex flex-col gap-1"
+        >
+          <span
+            class="text-[10px] uppercase font-bold tracking-wider text-[var(--p-orange-400)] flex items-center gap-1.5"
+          >
+            <i class="pi pi-calendar text-[10px]"></i> Ferie
+          </span>
+          <div
+            class="text-lg font-bold font-mono text-[var(--p-surface-50)] flex items-baseline gap-0.5"
+          >
+            {{ summary.stats.ferieOre
+            }}<span class="text-xs font-normal text-[var(--p-surface-400)]">h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPARATOR SEZIONE -->
+    <div
+      class="px-4 py-2 bg-[var(--p-surface-900)] text-[10px] font-bold text-[var(--p-surface-400)] uppercase tracking-wider border-t border-b border-[var(--p-surface-700)] flex justify-between items-center shrink-0"
+    >
+      <span>Consuntivo Ore </span>
+      <span
+        class="font-mono bg-[var(--p-surface-800)] px-1.5 py-0.5 rounded border border-[var(--p-surface-700)] text-[var(--p-surface-300)]"
+      >
+        {{ summary.projects.length }} Progetti
+      </span>
+    </div>
+
+    <!-- LISTA PROGETTI -->
+    <div class="flex-1 overflow-y-auto custom-scrollbar bg-[var(--p-surface-900)]">
+      <p-accordion>
+        <p-accordion-panel
+          *ngFor="let project of filteredProjects; let i = index"
+          [value]="i.toString()"
+        >
+          <p-accordion-header>
+            <ng-template #toggleicon let-active="active">
+              <i class="pi" [class.pi-minus]="active" [class.pi-plus]="!active"></i>
+            </ng-template>
+
+            <span class="flex items-center gap-3 w-full pr-3">
+              <div
+                class="w-3 h-3 rounded-full shrink-0"
+                [style.backgroundColor]="project.color"
+              ></div>
+              <span class="font-semibold text-sm truncate flex-1">{{ project.projectName }}</span>
+
+              <span
+                class="font-mono text-xs font-bold"
+                [class.text-red-400]="project.total > 100"
+                [class.text-[var(--p-surface-400)]]="project.total <= 100"
+              >
+                {{ project.total }}h / 100h
+              </span>
+            </span>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <div class="flex flex-col gap-3 p-1">
+              <div class="flex justify-between items-center text-xs">
+                <div class="flex items-center gap-2 text-[var(--p-surface-300)]">
+                  <i class="pi pi-file text-[10px] text-blue-400"></i>
+                  <span>Ricerca</span>
+                </div>
+                <b class="font-mono text-[var(--p-surface-50)]">{{ project.ricerca }}h</b>
+              </div>
+
+              <div class="flex justify-between items-center text-xs">
+                <div class="flex items-center gap-2 text-[var(--p-surface-300)]">
+                  <i class="pi pi-code text-[10px] text-purple-400"></i>
+                  <span>Sviluppo</span>
+                </div>
+                <b class="font-mono text-[var(--p-surface-50)]">{{ project.sviluppo }}h</b>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+  </div>
+</div>

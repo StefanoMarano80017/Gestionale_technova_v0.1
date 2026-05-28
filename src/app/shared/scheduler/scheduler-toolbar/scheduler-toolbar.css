@@ -1,0 +1,9 @@
+/* Rendiamo i select-button e i multiselect più "morbidi" */
+:host ::ng-deep .p-multiselect, 
+:host ::ng-deep .p-selectbutton {
+    transition: all 0.2s ease-in-out !important;
+}
+
+:host ::ng-deep .p-multiselect:hover {
+    border-color: var(--p-primary-500) !important;
+}

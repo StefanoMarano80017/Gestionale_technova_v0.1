@@ -1,0 +1,60 @@
+<div class="w-full h-screen p-4 m-0 flex flex-col overflow-hidden">
+  <!-- Contenitore Principale (Layout a blocchi geometrici) -->
+  <div
+    class="w-full h-full flex flex-col bg-[var(--p-surface-900)] border border-white/20 rounded-md overflow-hidden"
+  >
+    <!-- 1. HEADER SUPERIORE: Nome e Info Principali -->
+    <div
+      class="px-4 border-b border-white/20 bg-[var(--p-surface-850)] flex items-center justify-between shrink-0"
+    >
+      <div class="flex items-center gap-3">
+        <h2
+          class="text-xs font-bold uppercase tracking-widest text-[var(--p-surface-100)] font-mono m-0"
+        >
+          Scheduler Roadmap
+        </h2>
+        <span
+          class="text-[10px] bg-white/5 text-[var(--p-surface-400)] px-2 py-0.5 border border-white/10 rounded font-mono"
+        >
+          v0.1
+        </span>
+      </div>
+
+      <!-- Spazio per info utente, stato del sistema o azioni globali (es. Export) -->
+      <div class="text-[11px] font-mono text-[var(--p-surface-400)] flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        Live Sync
+      </div>
+    </div>
+
+    <!-- 2. NAVBAR FILTRI: Barra dei filtri dedicata, integrata nel flusso grafico -->
+    <app-scheduler-toolbar
+      [projects]="projects"
+      [selectedProjects]="selectedProjects"
+      [rangeDates]="rangeDates"
+      (onProjectChange)="onProjectFilterChange($event)"
+      (onViewChange)="onViewChange($event)"
+      (onDateRangeChange)="onDateRangeChange($event)"
+    >
+    </app-scheduler-toolbar>
+
+    <!-- 3. AREA CENTRALE: Lo Scheduler prende esattamente lo spazio residuo -->
+    <div class="flex-1 min-h-0 relative w-full bg-[var(--p-surface-900)]">
+      <app-scheduler-container></app-scheduler-container>
+    </div>
+
+    <!-- 4. FOOTER: Paginator -->
+    <div
+      class="shrink-0 bg-[var(--p-surface-850)] flex items-center justify-center border-t border-white/20"
+    >
+      <p-paginator
+        (onPageChange)="onPageChange($event)"
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="120"
+        [rowsPerPageOptions]="[10, 20, 30]"
+        styleClass="!bg-transparent !border-none !p-0"
+      />
+    </div>
+  </div>
+</div>

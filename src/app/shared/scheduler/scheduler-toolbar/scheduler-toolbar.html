@@ -1,0 +1,170 @@
+<p-toolbar styleClass="!bg-[var(--p-surface-900)] !border-white/10 !px-2 !py-2 !rounded-none">
+  <!-- Gruppo Filtri (Start) -->
+  <ng-template #start>
+    <div class="flex items-center gap-3">
+      <!-- Progetti -->
+      <p-multiselect
+        [options]="sortedProjects"
+        [(ngModel)]="selectedProjects"
+        (onChange)="onProjectChange.emit($event.value || [])"
+        (onClear)="clearProjects()"
+        [placeholder]="'Progetti (' + (projects?.length || 0) + ')'"
+        optionLabel="name"
+        [maxSelectedLabels]="2"
+        [showClear]="true"
+        dataKey="id"
+        class="w-50 !bg-[var(--p-surface-800)] !border-white/10 !text-xs"
+        display="chip"
+      >
+        <ng-template #dropdownicon>
+          <div class="flex items-center">
+            <i
+              class="pi pi-database text-[10px]"
+              [ngClass]="
+                (selectedProjects?.length ?? 0) > 0
+                  ? 'text-emerald-400'
+                  : 'text-[var(--p-surface-400)]'
+              "
+            >
+            </i>
+          </div>
+        </ng-template>
+
+        <!-- Template Chip personalizzato -->
+        <ng-template let-project #item>
+          <div
+            class="flex items-center justify-between w-full gap-2 text-xs"
+            [class.font-bold]="selectedProjects?.includes(project)"
+          >
+            <span>{{ project.name }}</span>
+            <span class="w-2 h-2 rounded-full" [style.backgroundColor]="project.color"></span>
+          </div>
+        </ng-template>
+      </p-multiselect>
+
+      <!-- Dipendenti -->
+      <p-multiselect
+        [options]="sortedEmployee"
+        [(ngModel)]="selectedEmployee"
+        optionLabel="name"
+        [placeholder]="'Dipendenti (' + (employee?.length || 0) + ')'"
+        [maxSelectedLabels]="2"
+        [showClear]="true"
+        dataKey="id"
+        class="w-50 !bg-[var(--p-surface-800)] !border-white/10 !text-xs"
+        display="chip"
+      >
+        <ng-template #dropdownicon>
+          <div class="flex items-center">
+            <i
+              class="pi pi-users text-[10px]"
+              [ngClass]="
+                (selectedEmployee?.length ?? 0) > 0
+                  ? 'text-emerald-400'
+                  : 'text-[var(--p-surface-400)]'
+              "
+            >
+            </i>
+          </div>
+        </ng-template>
+
+        <ng-template pTemplate="item" let-employee>
+          <div class="flex items-center justify-start w-full gap-2 text-xs">
+            <p-avatar
+              [label]="employee.name[0]"
+              class="!bg-[var(--p-surface-700)] !text-[10px]"
+            ></p-avatar>
+            <span [class.font-bold]="selectedEmployee?.includes(employee)">{{
+              employee.name
+            }}</span>
+          </div>
+        </ng-template>
+      </p-multiselect>
+
+      <!-- RESET GENERALE -->
+      <button
+        *ngIf="hasFilters"
+        (click)="resetFilters()"
+        class="text-[10px] text-[var(--p-surface-400)] hover:text-white transition-colors uppercase font-bold tracking-widest px-2"
+      >
+        Reset
+      </button>
+    </div>
+  </ng-template>
+
+  <!-- Gruppo Controlli (End) -->
+  <ng-template #end>
+    <div class="flex items-center gap-2">
+      <p-datepicker
+        [(ngModel)]="rangeDates"
+        (ngModelChange)="handleDateRangeChange($event)"
+        (onClear)="clearDateRange()"
+        [iconDisplay]="'input'"
+        [showIcon]="true"
+        view="date"
+        [readonlyInput]="false"
+        dateFormat="dd/mm/yy"
+        selectionMode="range"
+        placeholder="Seleziona periodo"
+        class="w-70 !bg-[var(--p-surface-800)] !border-white/10 !text-xs"
+        #calendar
+      >
+        <!-- Template Header: Scorciatoie Periodo + Svuota -->
+        <ng-template #footer>
+          <div class="flex flex-col gap-2 mt-3">
+            <span
+              class="text-[10px] uppercase tracking-wider font-bold text-[var(--p-surface-400)]"
+            >
+              Scorciatoie Periodo
+            </span>
+
+            <div class="flex gap-2 w-full">
+              <!-- Bottone Mese Corrente -->
+              <button
+                type="button"
+                (click)="toggleCurrentMonth()"
+                [ngClass]="
+                  isCurrentMonthSelected
+                    ? '!bg-emerald-500/20 !text-emerald-400 !border-emerald-500/30'
+                    : '!bg-[var(--p-surface-800)] !text-white !border-white/10'
+                "
+                class="flex-1 text-[11px] px-2 py-1.5 rounded border transition-all font-medium flex items-center justify-center gap-1 hover:brightness-110"
+              >
+                <i
+                  class="pi"
+                  [ngClass]="isCurrentMonthSelected ? 'pi-calendar-minus' : 'pi-calendar-plus'"
+                ></i>
+                {{ isCurrentMonthSelected ? 'Mese On' : 'Seleziona Mese Corrente' }}
+              </button>
+
+              <!-- Bottone Svuota / Reset automatico -->
+              <button
+                type="button"
+                (click)="clearDateRange()"
+                [disabled]="!rangeDates"
+                class="text-[11px] px-2 py-1.5 rounded border transition-all font-medium flex items-center justify-center gap-1 !bg-red-500/10 !text-red-400 !border-red-500/20 hover:brightness-125 disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <i class="pi pi-trash"></i>
+                Svuota
+              </button>
+            </div>
+          </div>
+        </ng-template>
+      </p-datepicker>
+
+      <p-selectbutton
+        [options]="computedStateOptions"
+        [(ngModel)]="viewValue"
+        (onChange)="onViewChange.emit($event.value)"
+        optionLabel="label"
+        optionValue="value"
+        optionDisabled="disabled"
+        class="!bg-[var(--p-surface-800)] !border-white/10 !text-xs"
+      />
+
+      <p-button icon="pi pi-ellipsis-v" [text]="true" severity="secondary" (click)="menu.toggle($event)"/>
+      <p-menu #menu [model]="MenuItems" [popup]="true" appendTo="body"></p-menu>
+
+    </div>
+  </ng-template>
+</p-toolbar>
