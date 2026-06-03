@@ -1,0 +1,187 @@
+<div
+  class="flex flex-col w-full h-full justify-center items-center transition-all duration-300"
+  [class.justify-center]="isCollapsed"
+  [class.justify-start]="!isCollapsed"
+  [class.pt-2]="!isCollapsed"
+  [class.px-3]="!isCollapsed"
+  [class.items-center]="isCollapsed"
+>
+  <!-- RIGA 1: Avatar, Nome e Bottone -->
+  <div class="flex items-center w-full" [class.justify-center]="isCollapsed">
+    <!-- CONTENITORE AVATAR / BOTTONE FLIP (Attivo solo se isCollapsed) -->
+    <div
+      *ngIf="isCollapsed"
+      class="group relative w-[42px] h-[42px] flex items-center justify-center shrink-0 cursor-pointer"
+    >
+      <!-- AVATAR: Visibile di base, sparisce in hover -->
+      <p-avatar
+        [label]="initials"
+        [style]="{ width: '42px', height: '42px' }"
+        class="absolute inset-0 shadow-sm transition-all duration-200 opacity-100 group-hover:opacity-0 group-hover:scale-75 pointer-events-none"
+      >
+      </p-avatar>
+
+      <!-- BOTTONE MENU: Nascosto di base, compare in hover -->
+      <p-button
+        icon="pi pi-ellipsis-v"
+        [text]="true"
+        severity="secondary"
+        styleClass="!p-0 !w-[42px] !h-[42px] absolute inset-0 border border-white/10 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 flex items-center justify-center"
+        (click)="menu.toggle($event)"
+      >
+      </p-button>
+    </div>
+
+    <!-- STRUTTURA STANDARD (Attiva solo se NON è collassato) -->
+    <ng-container *ngIf="!isCollapsed">
+      <p-avatar
+        [label]="initials"
+        [style]="{ width: '30px', height: '30px' }"
+        class="shrink-0 shadow-sm"
+      >
+      </p-avatar>
+
+      <span class="ml-2 text-sm font-bold truncate grow animate-fadein">
+        {{ row.resource }}
+      </span>
+
+      <p-button
+        icon="pi pi-ellipsis-v"
+        [text]="true"
+        severity="secondary"
+        styleClass="!p-0 !w-7 !h-7 animate-fadein"
+        (click)="menu.toggle($event)"
+      >
+      </p-button>
+    </ng-container>
+
+    <!-- Istanza singola del menu condivisa -->
+    <p-menu #menu [model]="resourceMenuItems" [popup]="true" appendTo="body"></p-menu>
+  </div>
+
+  <!-- RIGA 2: Dati Quantitativi (Solo se aperto) -->
+  <div *ngIf="!isCollapsed" class="flex flex-col w-full mt-2 animate-fadein">
+    <!-- Stacked Progress Bar -->
+    <div
+      class="w-full h-2 bg-[var(--p-zinc-800)] rounded-full overflow-hidden flex shadow-inner border border-white/5"
+    >
+      <!-- Segmento Ricerca -->
+      <div
+        [style.width.%]="row.stats.ricercaPercent"
+        class="h-full bg-blue-500 transition-all duration-500 border-r border-black/10"
+        [pTooltip]="tooltipContentRicerca"
+      ></div>
+      <ng-template #tooltipContentRicerca>
+        <div class="flex flex-col gap-2 p-1 min-w-[120px]">
+          <!-- Header: Titolo Categoria -->
+          <div class="flex items-baseline gap-2 border-b border-white/10 pb-1.5 mb-0.5">
+            <i class="pi pi-file text-[15px]" style="color: var(--p-blue-400)"></i>
+            <span class="text-[15px] uppercase tracking-wider font-bold opacity-70">Ricerca</span>
+          </div>
+
+          <!-- Data Row: Ore e Percentuale -->
+          <div class="flex justify-between items-baseline gap-4">
+            <div class="flex flex-col">
+              <span class="text-[9px] opacity-60 uppercase">Allocazione</span>
+              <b class="text-sm font-mono leading-none">{{ row.stats.ricerca }}h</b>
+            </div>
+
+            <div class="flex flex-col items-end">
+              <span class="text-[9px] opacity-60 uppercase">Carico</span>
+              <b class="text-sm font-mono leading-none text-[var(--p-blue-400)]">
+                {{ row.stats.ricercaPercent | number: '1.0-1' }}%
+              </b>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <!-- Segmento Sviluppo -->
+      <div
+        [style.width.%]="row.stats.sviluppoPercent"
+        class="h-full bg-purple-500 transition-all duration-500"
+        [pTooltip]="tooltipContentSviluppo"
+      ></div>
+      <ng-template #tooltipContentSviluppo>
+        <div class="flex flex-col gap-2 p-1 min-w-[120px]">
+          <!-- Header: Titolo Categoria -->
+          <div class="flex items-baseline gap-2 border-b border-white/10 pb-1.5 mb-0.5">
+            <i class="pi pi-code text-[15px]" style="color: var(--p-purple-400)"></i>
+            <span class="text-[15px] uppercase tracking-wider font-bold opacity-70">Sviluppo</span>
+          </div>
+
+          <!-- Data Row: Ore e Percentuale -->
+          <div class="flex justify-between items-baseline gap-4">
+            <div class="flex flex-col">
+              <span class="text-[9px] opacity-60 uppercase">Allocazione</span>
+              <b class="text-sm font-mono leading-none">{{ row.stats.sviluppo }}h</b>
+            </div>
+
+            <div class="flex flex-col items-end">
+              <span class="text-[9px] opacity-60 uppercase">Carico</span>
+              <b class="text-sm font-mono leading-none text-[var(--p-blue-400)]">
+                {{ row.stats.sviluppoPercent | number: '1.0-1' }}%
+              </b>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <!-- Segmento Ferie Permessi -->
+      <div
+        [style.width.%]="row.stats.feriePercent"
+        class="h-full bg-amber-500 transition-all duration-500"
+        [pTooltip]="tooltipContentFerie"
+      ></div>
+      <ng-template #tooltipContentFerie>
+        <div class="flex flex-col gap-2 p-1 min-w-[120px]">
+          <!-- Header: Titolo Categoria -->
+          <div class="flex items-baseline gap-2 border-b border-white/10 pb-1.5 mb-0.5">
+            <i class="pi pi-sun text-[15px]" style="color: var(--p-amber-400)"></i>
+            <span class="text-[15px] uppercase tracking-wider font-bold opacity-70"
+              >Ferie/Permessi</span
+            >
+          </div>
+
+          <!-- Data Row: Ore e Percentuale -->
+          <div class="flex justify-between items-baseline gap-4">
+            <div class="flex flex-col">
+              <span class="text-[9px] opacity-60 uppercase">Allocazione</span>
+              <b class="text-sm font-mono leading-none">{{ row.stats.ferieOre }}h</b>
+            </div>
+
+            <div class="flex flex-col items-end">
+              <span class="text-[9px] opacity-60 uppercase">Carico</span>
+              <b class="text-sm font-mono leading-none text-[var(--p-blue-400)]">
+                {{ row.stats.feriePercent | number: '1.0-1' }}%
+              </b>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="flex mt-2 justify-between">
+      <div class="flex gap-2">
+        <div class="flex items-start gap-1">
+          <i class="pi pi-file" style="color: var(--p-blue-400); font-size: 0.7rem"></i>
+          <b class="text-xs font-mono text-[var(--p-surface-400)]">{{ row.stats.ricerca }}h </b>
+        </div>
+
+        <div class="flex items-baseline gap-1">
+          <i class="pi pi-code" style="color: var(--p-purple-400); font-size: 0.7rem"></i>
+          <b class="text-xs font-mono text-[var(--p-surface-400)]">{{ row.stats.sviluppo }}h </b>
+        </div>
+
+        <div class="flex items-baseline gap-1">
+          <i class="pi pi-sun" style="color: var(--p-orange-400); font-size: 0.7rem"></i>
+          <b class="text-xs font-mono text-[var(--p-surface-400)]">{{ row.stats.ferieOre }}h </b>
+        </div>
+      </div>
+      <!-- Indicatore X/TOT -->
+      <span class="text-[10px] font-mono text-[var(--p-surface-400)] gap-1">
+        <b class="text-xs">{{ row.stats.totalAllocated }} / {{ row.stats.capacity }}h </b>
+      </span>
+    </div>
+  </div>
+</div>

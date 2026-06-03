@@ -1,0 +1,117 @@
+<div class="w-full h-full p-6 overflow-y-auto bg-[var(--p-surface-panel)] custom-scrollbar">
+  
+  <div class="mb-6 flex flex-col gap-1">
+    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--p-text-muted-color)]">
+      Workspace
+    </span>
+    <h1 class="text-xl font-bold tracking-tight text-[var(--p-text-color)]">
+      Console Strumenti
+    </h1>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 auto-rows-[160px] gap-4 max-w-7xl mx-auto">
+    
+    <div 
+      (click)="navigateTo('scheduler')"
+      class="sm:col-span-2 sm:row-span-2 group relative flex flex-col justify-between p-5 rounded-xl bg-[var(--p-content-background)] border border-[var(--p-content-border-color)] shadow-sm hover:border-[var(--p-surface-400)] transition-all duration-300 cursor-pointer overflow-hidden"
+    >
+      <div class="flex justify-between items-start">
+        <div class="h-9 w-9 rounded-lg flex items-center justify-center bg-[var(--p-surface-hover)] border border-[var(--p-surface-border)]">
+          <i class="pi pi-calendar text-lg text-[var(--p-text-color)]"></i>
+        </div>
+        <span class="text-[11px] font-bold font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20 uppercase tracking-wider">
+          Live
+        </span>
+      </div>
+      
+      <div class="mt-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.15em] text-[var(--p-text-muted-color)] block mb-1">
+          Core Tool
+        </span>
+        <h2 class="text-lg font-bold text-[var(--p-text-color)] tracking-tight group-hover:text-[var(--p-surface-0)] transition-colors">
+          Scheduler Risorse
+        </h2>
+        <p class="text-xs text-[var(--p-text-muted-color)] mt-1 max-w-xs leading-relaxed">
+          Gestione delle pianificazioni temporali, allocazione task e monitoraggio dei carichi di lavoro in tempo reale.
+        </p>
+      </div>
+
+      <div class="absolute bottom-[-20px] right-[-20px] opacity-[0.02] group-hover:opacity-[0.05] transition-opacity pointer-events-none">
+        <i class="pi pi-calendar text-[120px]"></i>
+      </div>
+    </div>
+
+    <div 
+      (click)="navigateTo('analytics')"
+      class="sm:col-span-2 group relative flex flex-col justify-between p-5 rounded-xl bg-[var(--p-content-background)] border border-[var(--p-content-border-color)] shadow-sm hover:border-[var(--p-surface-400)] transition-all duration-300 cursor-pointer"
+    >
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="h-8 w-8 rounded-lg flex items-center justify-center bg-[var(--p-surface-hover)] border border-[var(--p-surface-border)]">
+            <i class="pi pi-chart-bar text-sm text-[var(--p-text-color)]"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-[var(--p-text-muted-color)] block leading-none">
+              Overview
+            </span>
+            <h2 class="text-sm font-bold text-[var(--p-text-color)] tracking-tight mt-1">
+              Analytics & KPI
+            </h2>
+          </div>
+        </div>
+        <i class="pi pi-arrow-up-right text-xs text-[var(--p-text-muted-color)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+      </div>
+      
+      <div class="flex gap-4 items-end mt-2">
+        <div class="flex flex-col">
+          <span class="text-2xl font-bold font-mono tracking-tight text-[var(--p-text-color)]">94.2%</span>
+          <span class="text-[9px] uppercase font-semibold text-emerald-500 tracking-wider">Efficienza</span>
+        </div>
+        <div class="h-8 flex-1 bg-[var(--p-surface-hover)] rounded border border-[var(--p-surface-border)] overflow-hidden flex items-end p-1 gap-0.5">
+          <div class="bg-[var(--p-text-muted-color)] w-full h-[40%] rounded-sm opacity-50"></div>
+          <div class="bg-[var(--p-text-muted-color)] w-full h-[65%] rounded-sm opacity-50"></div>
+          <div class="bg-[var(--p-text-muted-color)] w-full h-[50%] rounded-sm opacity-50"></div>
+          <div class="bg-emerald-500 w-full h-[85%] rounded-sm"></div>
+        </div>
+      </div>
+    </div>
+
+    <div 
+      (click)="navigateTo('settings')"
+      class="group flex flex-col justify-between p-5 rounded-xl bg-[var(--p-content-background)] border border-[var(--p-content-border-color)] shadow-sm hover:border-[var(--p-surface-400)] transition-all duration-300 cursor-pointer"
+    >
+      <div class="h-8 w-8 rounded-lg flex items-center justify-center bg-[var(--p-surface-hover)] border border-[var(--p-surface-border)]">
+        <i class="pi pi-cog text-sm text-[var(--p-text-color)] group-hover:rotate-45 transition-transform duration-500"></i>
+      </div>
+      <div>
+        <span class="text-[9px] font-black uppercase tracking-[0.15em] text-[var(--p-text-muted-color)] block mb-0.5">
+          System
+        </span>
+        <h2 class="text-sm font-bold text-[var(--p-text-color)] tracking-tight">
+          Impostazioni
+        </h2>
+      </div>
+    </div>
+
+    <div 
+      (click)="navigateTo('resources')"
+      class="group flex flex-col justify-between p-5 rounded-xl bg-[var(--p-content-background)] border border-[var(--p-content-border-color)] shadow-sm hover:border-[var(--p-surface-400)] transition-all duration-300 cursor-pointer"
+    >
+      <div class="flex justify-between items-start">
+        <div class="h-8 w-8 rounded-lg flex items-center justify-center bg-[var(--p-surface-hover)] border border-[var(--p-surface-border)]">
+          <i class="pi pi-users text-sm text-[var(--p-text-color)]"></i>
+        </div>
+        <i class="pi pi-arrow-up-right text-xs text-[var(--p-text-muted-color)] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+      </div>
+      <div>
+        <span class="text-[9px] font-black uppercase tracking-[0.15em] text-[var(--p-text-muted-color)] block mb-0.5">
+          Registry
+        </span>
+        <h2 class="text-sm font-bold text-[var(--p-text-color)] tracking-tight">
+          Anagrafiche
+        </h2>
+      </div>
+    </div>
+
+  </div>
+</div>

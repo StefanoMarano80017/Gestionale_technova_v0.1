@@ -1,0 +1,131 @@
+<div class="h-full flex flex-col animate-fadein custom-scrollbar">
+  <!-- Header -->
+  <div
+    class="h-[48px] px-4 border-b border-[var(--p-surface-border)] flex justify-between items-center shrink-0"
+  >
+    <div class="flex items-center gap-3">
+      <p-avatar [label]="resource.resource[0]"></p-avatar>
+
+      <div class="flex flex-col gap-0.5">
+        <span class="font-bold text-base leading-none text-[var(--p-text-color)]">
+          {{ resource.resource }}
+        </span>
+
+        <span class="text-[11px] font-medium leading-none text-[var(--p-text-muted-color)]">
+          {{ resource.stats.percentage | number: '1.0-0' }}% carico lavoro
+        </span>
+      </div>
+    </div>
+
+    <button
+      pButton
+      icon="pi pi-times"
+      class="p-button-text !w-8 !h-8 hover:text-[var(--p-text-color)]"
+      (click)="onClose.emit()"
+      severity="secondary"
+    ></button>
+  </div>
+
+  <!-- Body -->
+  <div class="flex-1 flex flex-col min-h-0 overflow-hidden">
+    <!-- KPI -->
+    <div
+      class="flex justify-around items-center px-4 py-4 border-b border-[var(--p-surface-border)] shrink-0"
+    >
+      <!-- Ore -->
+      <div class="flex flex-col items-center gap-1">
+        <span
+          class="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--p-text-muted-color)] flex items-center gap-1"
+        >
+          <i class="pi pi-briefcase text-[10px]"></i> Ore Lavorate
+        </span>
+
+        <span class="text-xl font-bold font-mono text-[var(--p-text-color)]">
+          {{ resource.stats.totalAllocated || 0 }}
+          <span class="text-sm font-normal text-[var(--p-text-muted-color)] ml-0.5">h</span>
+        </span>
+      </div>
+
+      <div class="w-px h-8 bg-[var(--p-surface-border)]"></div>
+
+      <!-- Ferie -->
+      <div class="flex flex-col items-center gap-1">
+        <span
+          class="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--p-orange-500)] flex items-center gap-1"
+        >
+          <i class="pi pi-calendar text-[10px]"></i> Ferie
+        </span>
+
+        <span class="text-xl font-bold font-mono text-[var(--p-orange-400)]">
+          {{ resource.stats.ferieOre || 0 }}
+          <span class="text-sm font-normal text-[var(--p-orange-300)] ml-0.5">h</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Header sezione -->
+    <div
+      class="px-4 py-2 text-[10px] font-bold text-[var(--p-text-muted-color)] uppercase tracking-widest border-b border-[var(--p-surface-border)] flex justify-between items-center shrink-0"
+    >
+      <span>Breakdown Progetti</span>
+      <span class="font-mono">{{ projectBreakdown.length }} Item</span>
+    </div>
+
+    <!-- Lista -->
+    <div class="flex-1 overflow-y-auto custom-scrollbar">
+      <div *ngIf="projectBreakdown.length; else emptyState">
+        <div
+          *ngFor="let task of projectBreakdown"
+          class="flex items-center justify-between px-4 py-3 border-b border-[var(--p-surface-border)] hover:bg-[var(--p-surface-hover)] transition-colors relative"
+        >
+          <!-- Info -->
+          <div class="flex flex-col gap-0.5 min-w-0 flex-1 pl-1">
+            <div class="flex gap-2 items-center">
+              <span class="w-2 h-2 rounded-full" [style.backgroundColor]="task.color"></span>
+
+              <span class="text-[15px] font-medium text-[var(--p-text-color)] truncate">
+                {{ task.name }}
+              </span>
+            </div>
+
+            <span class="text-[11px] font-mono text-[var(--p-text-muted-color)]">
+              Totale:
+              <strong class="text-[var(--p-text-color)]">{{ task.total }}h</strong>
+            </span>
+          </div>
+
+          <!-- Tags -->
+          <div class="flex items-center gap-2 shrink-0">
+            <p-tag
+              icon="pi pi-file"
+              value="{{ task.ricerca }}h"
+              [rounded]="true"
+              [style]="{
+                background: 'transparent',
+                color: 'var(--p-text-color)',
+                border: '1px solid var(--p-surface-border)',
+              }"
+            ></p-tag>
+
+            <p-tag
+              icon="pi pi-code"
+              value="{{ task.sviluppo }}h"
+              [rounded]="true"
+              [style]="{
+                background: 'transparent',
+                color: 'var(--p-text-color)',
+                border: '1px solid var(--p-surface-border)',
+              }"
+            ></p-tag>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #emptyState>
+        <div class="p-8 text-center text-xs italic text-[var(--p-text-muted-color)]">
+          Nessun progetto assegnato
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

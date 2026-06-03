@@ -1,0 +1,63 @@
+<div class="px-3 m-0 flex flex-col overflow-hidden bg-[var(--p-surface-panel)]">
+  <!-- Contenitore Principale (Layout a blocchi geometrici) -->
+  <div
+    class="w-full h-full flex flex-col border border-[var(--p-surface-border)] rounded-md overflow-hidden"
+  >
+    <!-- 1. HEADER SUPERIORE: Nome e Info Principali -->
+    <div
+      class="px-4 flex items-center justify-between shrink-0 !border-[var(--p-surface-border)] !border-b"
+    >
+      <div class="flex items-center gap-3 text-[var(--p-surface-border)]">
+        <h2 class="text-xs font-bold uppercase tracking-widest font-mono m-0">Scheduler Roadmap</h2>
+        <span class="text-[10px] px-2 py-0.5 rounded font-mono"> v0.1 </span>
+      </div>
+
+      <!-- Spazio per info utente, stato del sistema o azioni globali (es. Export) -->
+      <div class="text-[11px] font-mono flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        Live Sync
+      </div>
+    </div>
+
+    <!-- 2. NAVBAR FILTRI: Barra dei filtri dedicata, integrata nel flusso grafico -->
+    <app-scheduler-toolbar
+      [projects]="(scheduler.projects$ | async) ?? []"
+      [selectedProjects]="(scheduler.selectedProjects$ | async) ?? []"
+      [employee]="(scheduler.employees$ | async) ?? []"
+      [selectedEmployee]="(scheduler.selectedEmployees$ | async) ?? []"
+      [rangeDates]="scheduler.dateRange$ | async"
+      (onEmployeeChange)="onEmployeesFilterChange($event)"
+      (onProjectChange)="onProjectFilterChange($event)"
+      (onViewChange)="onViewChange($event)"
+      (onDateRangeChange)="onDateRangeChange($event)"
+      (panelToggle)="onPanelToggle($event)"
+    >
+    </app-scheduler-toolbar>
+
+    <!-- 3. AREA CENTRALE: Lo Scheduler prende esattamente lo spazio residuo -->
+    <div class="flex-1 min-h-0 relative w-full !border-[var(--p-surface-border)] !border-t">
+      <app-scheduler-container
+        [vm]="vm$ | async"
+        [activePanel]="scheduler.activePanel$ | async"
+        [selectedResource]="scheduler.selectedResource$ | async"
+        (detailResource)="scheduler.toggleDetailResource($event)"
+        (hideResource)="scheduler.toggleHideResource($event)"
+        (closePanel)="scheduler.closeAnyPanel()"
+      />
+    </div>
+
+    <!-- 4. FOOTER: Paginator -->
+    <div
+      class="shrink-0 flex items-center justify-center border-t border-[var(--p-surface-border)]"
+    >
+      <p-paginator
+        (onPageChange)="onPageChange($event)"
+        [first]="(scheduler.pagination$ | async)?.first ?? 0"
+        [rows]="(scheduler.pagination$ | async)?.rows ?? 10"
+        [totalRecords]="120"
+        [rowsPerPageOptions]="[10, 20, 30]"
+        Class="!bg-transparent !border-none !p-0"
+      />
+    </div>
+  </div>
+</div>

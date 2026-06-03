@@ -1,74 +1,172 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter }  from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
-import { definePreset }   from '@primeuix/themes';
-import Material           from '@primeuix/themes/Material';
-import { routes }         from './app.routes';
+import { definePreset } from '@primeuix/themes';
+import Material from '@primeuix/themes/Material';
+import { routes } from './app.routes';
 
 // Importa la localizzazione italiana
 import localeIt from '@angular/common/locales/it';
 import { registerLocaleData } from '@angular/common';
 registerLocaleData(localeIt);
 
-const MyPreset = definePreset(Material, {
-    components: {
-        root: {
-          colorScheme: {
-            light: {
-               
-            },  
-            dark: {
-              background: '{surface.100}',
-            }
-          }
-        },
-        tabs: {
-          colorScheme: {
-            light: {
-               
-            },
-            dark: {
-              tab:{
-                background:         '{grey.950}',
-                activeBackground:   '{surface.800}',
-                color:              '{grey.100}',
-                borderColor:        '{grey.100}',
-                // HOVER
-                hoverBackground:    '{surface.800}',
-                hoverBorderColor:   '{grey.100}',
-                // ACTIVE
-                activeBorderColor:  '{grey.100}',
-              },
-              activeBar:{
-                height: '0px',
-                background: '{grey.950}'
-              },
-              tablist: {
-                background:   '{grey.900}',
-                borderColor:  '{grey.100}',
-                borderWidth:  '0 0 1px 0',
-              },
-              tabpanel: {
-                background: '{grey.950}',
-              }
-            }
-          }
-        },
-        tree: {
-          colorScheme: {
-            light: {
-               
-            },
-            dark: {
-              root: {
-                background: '{grey.950}',
-              }
-            }
-          }
-        }
-    }
-});
+const baseTabs = {
+  tab: {
+    activeBackground: '{surface.200}',
+    activeBorderColor: '{surface.400}',
+    borderColor: '{surface.300}',
+    hoverBackground: '{surface.100}',
+    hoverBorderColor: '{surface.400}',
+  },
+  tablist: {
+    borderWidth: '0 0 1px 0',
+  },
+};
 
+const MyPreset = definePreset(Material, {
+  semantic: {
+    colorScheme: {
+      light: {
+        surface: {
+          highlight: '{surface.400}', // più scuro rispetto a background
+          panel: '{neutral.50}',
+          subpanel: '{neutral.100}',
+          hover: '{neutral.100}',
+          border: '{neutral.400}',
+        },
+        primary: {
+          50: '{zinc.50}',
+          100: '{zinc.100}',
+          200: '{zinc.200}',
+          300: '{zinc.300}',
+          400: '{zinc.400}',
+          500: '{zinc.500}',
+          600: '{zinc.600}',
+          700: '{zinc.700}',
+          800: '{zinc.800}',
+          900: '{zinc.900}',
+          950: '{zinc.950}',
+        },
+      },
+      dark: {
+        surface: {
+          highlight: '{surface.600}', // più chiaro rispetto a background dark
+          panel: '{surface.950}',
+          subpanel: '{surface.900}',
+          hover: '{surface.900}',
+          border: '{surface.700}',
+        },
+        primary: {
+          50: '{stone.50}',
+          100: '{stone.100}',
+          200: '{stone.200}',
+          300: '{stone.300}',
+          400: '{stone.400}',
+          500: '{stone.500}',
+          600: '{stone.600}',
+          700: '{stone.700}',
+          800: '{stone.800}',
+          900: '{stone.900}',
+          950: '{stone.950}',
+        },
+      },
+    },
+  },
+  components: {
+    root: {
+      colorScheme: {
+        light: {
+          background: '{surface.0}',
+        },
+        dark: {
+          background: '{surface.100}',
+        },
+      },
+    },
+
+    tabs: {
+      colorScheme: {
+        light: {
+          tab: {
+            ...baseTabs.tab,
+            background: '{surface.0}',
+            color: '{surface.900}',
+          },
+          tablist: {
+            ...baseTabs.tablist,
+            background: '{surface.50}',
+            borderColor: '{surface.200}',
+          },
+          tabpanel: {
+            background: '{surface.0}',
+          },
+          activeBar: {
+            height: '2px',
+            background: '{primary.500}',
+          },
+        },
+
+        dark: {
+          tab: {
+            background: '{surface.950}',
+            activeBackground: '{surface.800}',
+            color: '{surface.100}',
+            borderColor: '{surface.200}',
+
+            hoverBackground: '{surface.800}',
+            hoverBorderColor: '{surface.100}',
+            activeBorderColor: '{surface.100}',
+          },
+
+          tablist: {
+            background: '{surface.900}',
+            borderColor: '{surface.200}',
+            borderWidth: '0 0 1px 0',
+          },
+
+          tabpanel: {
+            background: '{surface.950}',
+          },
+
+          activeBar: {
+            height: '0px',
+            background: '{surface.900}',
+          },
+        },
+      },
+    },
+
+    tree: {
+      colorScheme: {
+        light: {
+          root: {
+            background: '{surface.0}',
+          },
+        },
+        dark: {
+          root: {
+            background: '{surface.950}',
+          },
+        },
+      },
+    },
+
+    breadcrumb: {
+      colorScheme: {
+        light: {
+          root: {
+            background: '{surface-panel}',
+          },
+        },
+        dark: {
+          root: {
+            background: '{surface-panel}',
+          },
+        },
+      },
+    },
+  },
+});
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -76,21 +174,50 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     providePrimeNG({
       theme: {
-          preset: MyPreset
+        preset: MyPreset,
+        options: {
+          darkModeSelector: '.app-dark',
+        },
       },
       // OPZIONALE MA CONSIGLIATO: Converte anche i testi interni di PrimeNG (es. nei calendari o overlay)
       translation: {
-        dayNames:         ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"],
-        dayNamesShort:    ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"],
-        dayNamesMin:      ["Do","Lu","Ma","Me","Gi","Ve","Sa"],
-        monthNames:       ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
-        monthNamesShort:  ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu","Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
+        dayNames: ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'],
+        dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
+        dayNamesMin: ['Do', 'Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa'],
+        monthNames: [
+          'Gennaio',
+          'Febbraio',
+          'Marzo',
+          'Aprile',
+          'Maggio',
+          'Giugno',
+          'Luglio',
+          'Agosto',
+          'Settembre',
+          'Ottobre',
+          'Novembre',
+          'Dicembre',
+        ],
+        monthNamesShort: [
+          'Gen',
+          'Feb',
+          'Mar',
+          'Apr',
+          'Mag',
+          'Giu',
+          'Lug',
+          'Ago',
+          'Set',
+          'Ott',
+          'Nov',
+          'Dic',
+        ],
         today: 'Oggi',
-        clear: 'Svuota'
-      }
+        clear: 'Svuota',
+      },
     }),
-    
+
     // CORRETTO: Adesso passiamo il token corretto LOCALE_ID a cui associamo la stringa 'it-IT'
-    { provide: localeIt, useValue: 'it-IT' }
-  ]
+    { provide: localeIt, useValue: 'it-IT' },
+  ],
 };
