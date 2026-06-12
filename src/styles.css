@@ -3,28 +3,8 @@
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
 
-.custom-scrollbar {
-  /* Firefox: sottile e con colori personalizzati */
-  scrollbar-width: thin;
-  scrollbar-color: var(--p-surface-600) transparent;
-}
-
-/* Chrome, Edge, and Safari */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;               /* Larghezza della scrollbar verticale */
-  height: 5px;              /* Altezza della scrollbar orizzontale */
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;  /* Sfondo della traccia (trasparente per minimalismo) */
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: var(--p-surface-600); /* Colore della barra */
-  border-radius: 10px;                    /* Arrotondamento totale */
-  border: 1px solid transparent;          /* Crea un po' di respiro */
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: var(--p-surface-400); /* Schiarisce al passaggio del mouse */
-}
+/*
+ * Entry Tailwind v4 + PrimeIcons.
+ * I design token e la utility .custom-scrollbar sono ora nel design system
+ * SCSS: vedi src/styles/index.scss (secondo entry in angular.json).
+ */

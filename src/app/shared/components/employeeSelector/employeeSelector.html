@@ -1,0 +1,124 @@
+<!-- =========================
+     MULTI MODE (FILTER)
+========================= -->
+@if (mode === 'multi') {
+  <button
+    type="button"
+    [class]="filterActive ? 'ts-pill ts-pill--on' : 'ts-pill'"
+    (click)="togglePop($event)"
+    aria-label="Filtra per dipendenti"
+    aria-haspopup="listbox"
+  >
+    <span class="ts-pill__body">
+      <i class="fa-solid fa-user ts-pill__lead" [class.ts-on]="filterActive"></i>
+      <span class="ts-pill__label">Dipendenti</span>
+      <span class="ts-badge" [class.ts-badge--on]="filterActive">
+        {{ badge }}
+      </span>
+      <i class="fa-solid fa-chevron-down ts-pill__caret" [class.ts-on]="filterActive"></i>
+    </span>
+  </button>
+}
+
+<!-- =========================
+     SINGLE MODE (STEPPER)
+========================= -->
+@if (mode === 'single') {
+  <div class="ts-stepper">
+    <!-- LEFT -->
+    <button
+      type="button"
+      class="ts-stepper__arrow"
+      [disabled]="employees.length < 2"
+      (click)="onPrev()"
+      aria-label="Risorsa precedente"
+    >
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <!-- CENTER -->
+    <button
+      type="button"
+      class="ts-stepper__select-btn"
+      [disabled]="!employees.length"
+      (click)="togglePop($event)"
+      aria-haspopup="listbox"
+      [attr.aria-label]="'Risorsa: ' + (active?.name || 'Nessuna')"
+    >
+      @if (active) {
+        <span class="ts-stepper__body">
+          <app-avatar [name]="active.name" size="xs" [showName]="true" [selected]="true"></app-avatar>
+        </span>
+      } @else {
+        <span class="ts-stepper__placeholder">Dipendente</span>
+      }
+
+      <i class="fa-solid fa-chevron-down ts-stepper__caret-icon"></i>
+    </button>
+
+    <!-- RIGHT -->
+    <button
+      type="button"
+      class="ts-stepper__arrow"
+      [disabled]="employees.length < 2"
+      (click)="onNext()"
+      aria-label="Risorsa successiva"
+    >
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+}
+
+<!-- =========================
+     POPOVER (SHARED)
+========================= -->
+<p-popover #pop styleClass="pop-filter" appendTo="body">
+  <div
+    class="pop"
+    role="listbox"
+    [attr.aria-label]="mode === 'multi' ? 'Filtra per dipendenti' : 'Seleziona risorsa'"
+  >
+    <!-- HEADER -->
+    <div class="pop-head">
+      <span class="t">
+        DIPENDENTI ·
+        {{
+          mode === 'multi'
+            ? selected.length + '/' + employees.length
+            : (active ? 1 : 0) + '/' + employees.length
+        }}
+      </span>
+
+      @if (mode === 'multi') {
+        <button type="button" class="clr" (click)="clear()">Reset</button>
+      }
+    </div>
+
+    <!-- LIST (UNIFICATA) -->
+    <div class="pop-list">
+      @for (emp of employees; track emp.id) {
+        @let SelectedRow = mode === 'multi' ? isSelected(emp) : isActive(emp);
+
+        <div
+          class="opt"
+          [class.sel]="SelectedRow"
+          (click)="mode === 'multi' ? toggle(emp) : setActive(emp)"
+          role="option"
+          [attr.aria-selected]="SelectedRow"
+          tabindex="0"
+          (keydown.enter)="mode === 'multi' ? toggle(emp) : setActive(emp)"
+          (keydown.space)="$event.preventDefault(); mode === 'multi' ? toggle(emp) : setActive(emp)"
+        >
+          <span class="cb"></span>
+
+          <app-avatar
+            [name]="emp.name"
+            size="xs"
+            [selected]="SelectedRow"
+            [showName]="true"
+          ></app-avatar>
+        </div>
+      }
+    </div>
+  </div>
+</p-popover>

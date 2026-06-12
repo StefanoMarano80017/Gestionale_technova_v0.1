@@ -1,0 +1,105 @@
+// =====================================================================
+// FORM & CONTROLLI — mixin riusabili, modellati su scheduler-toolbar
+// (la sorgente di verità per input, select, button, datepicker, segmented).
+//
+// COMPILE-TIME: questi mixin NON producono alcun CSS finché un componente
+// non li @use + @include. Sono la base coerente per le PAGINE FUTURE; non
+// toccano i componenti esistenti.
+//
+// USO in un componente (.scss):
+//   @use 'abstracts' as m;            // path corto grazie a includePaths
+//   .my-input        { @include m.field-base; }
+//   .my-input:focus-visible { @include m.field-focus; }
+//   .my-input:disabled      { @include m.field-disabled; }
+//   .my-input.invalid       { @include m.field-error; }
+// =====================================================================
+
+/// Aspetto base di un campo/controllo (input, bottone select, pill).
+/// @param {Length} $height [var(--ts-h, 32px)] - altezza del controllo
+/// @param {Length} $radius [var(--radius-md)]  - raggio dei bordi
+/// @output Bordo, sfondo, tipografia e transizione coerenti col tema.
+/// @example scss
+///   .ts-input { @include field-base($height: 36px); }
+@mixin field-base($height: var(--ts-h, 32px), $radius: var(--radius-md)) {
+  height: $height;
+  min-height: $height;
+  padding: 0 var(--spacing-3);
+  border: 1px solid var(--color-surface-border);
+  border-radius: $radius;
+  background: var(--color-surface-card);
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  transition: var(--transition-default);
+
+  &:hover {
+    border-color: var(--color-text-muted);
+  }
+}
+
+/// Stato focus da tastiera: outline primary (pattern :focus-visible toolbar).
+/// @param {Length} $offset [2px] - outline-offset (usa -2px per outline interno)
+/// @example scss  .ts-input:focus-visible { @include field-focus; }
+@mixin field-focus($offset: 2px) {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: $offset;
+}
+
+/// Stato disabilitato.
+/// @example scss  .ts-input:disabled { @include field-disabled; }
+@mixin field-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/// Stato di errore: bordo + anello danger.
+/// @example scss  .ts-input.invalid { @include field-error; }
+@mixin field-error {
+  border-color: var(--color-danger-500);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-danger-500) 25%, transparent);
+}
+
+/// Pill/filtro selezionabile (es. .ts-pill della toolbar).
+/// @example scss  .filter-pill { @include pill; &.on { @include pill-active; } }
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--ts-h, 32px);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  cursor: pointer;
+  transition: var(--transition-default);
+
+  &:hover {
+    border-color: var(--color-text-muted);
+  }
+}
+
+/// Stato attivo per pill/toggle: tint primary leggero + testo primary.
+@mixin pill-active {
+  border-color: var(--color-primary-500);
+  background: color-mix(in srgb, var(--color-primary-500) 14%, transparent);
+  color: var(--color-primary-500);
+}
+
+/// Track di un gruppo "segmented" (es. .ts-segmented zoom/vista).
+/// @example scss  .seg { @include segmented; }
+@mixin segmented {
+  display: inline-flex;
+  gap: var(--spacing-1);
+  padding: 3px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-inset);
+}
+
+/// Shell di un popover (bordo, radius, ombra, overflow nascosto).
+/// @example scss  ::ng-deep .my-popover.p-popover { @include popover-shell; }
+@mixin popover-shell {
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}

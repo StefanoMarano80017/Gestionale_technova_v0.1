@@ -1,0 +1,11 @@
+<div class="rgh-root" [class.is-collapsed]="isCollapsed" [title]="isCollapsed ? role : ''">
+  @if (isCollapsed) {
+    <!-- Sidebar compressa: solo icona ruolo -->
+    <i [class]="roleIcon + ' rgh-icon'"></i>
+  } @else {
+    <!-- Sidebar espansa: icona + nome ruolo + badge conteggio -->
+    <i [class]="roleIcon + ' rgh-icon'"></i>
+    <span class="rgh-label">{{ role }}</span>
+    <span class="rgh-badge">{{ employeeCount }}</span>
+  }
+</div>

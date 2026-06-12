@@ -1,0 +1,67 @@
+/* ── Bottone collapse/expand corsie ── */
+.sr-expand {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ts-primary-border) !important;
+  background: var(--ts-primary-weak) !important;
+  color: var(--color-primary-500);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background var(--transition-slow) var(--ease-emphasized),
+    border-color var(--transition-slow) var(--ease-emphasized),
+    color var(--transition-slow) var(--ease-emphasized),
+    box-shadow var(--transition-slow) var(--ease-emphasized);
+}
+
+.sr-expand:hover {
+  background: var(--color-primary-500) !important;
+  color: var(--color-on-primary) !important;
+  border-color: var(--color-primary-600) !important;
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--color-primary-500) 25%, transparent);
+}
+
+.sr-expand.is-open {
+  background: var(--ts-primary-weak) !important;
+  border-color: var(--color-primary-400) !important;
+}
+
+.sr-expand.is-mini {
+  width: 30px;
+  height: 20px;
+  padding: 0;
+}
+
+.sr-expand .label-text {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+/* ── Sottotitolo risorsa ── */
+.resource-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* ── ANIMAZIONE FADE IN DEL CONTENUTO ── */
+.animate-fadein {
+  animation: slideInUp 0.4s var(--ease-emphasized);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

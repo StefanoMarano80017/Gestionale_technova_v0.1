@@ -1,10 +1,10 @@
 <div class="h-full flex flex-col animate-fadein custom-scrollbar">
   <!-- Header -->
   <div
-    class="h-[48px] px-4 border-b border-[var(--p-surface-border)] flex justify-between items-center shrink-0"
+    class="px-4 border-b border-[var(--p-surface-border)] flex justify-between items-center shrink-0" [style.height.px]="headerhigh"
   >
     <div class="flex items-center gap-3">
-      <p-avatar [label]="resource.resource[0]"></p-avatar>
+      <app-avatar [name]="resource.resource" size="md" />
 
       <div class="flex flex-col gap-0.5">
         <span class="font-bold text-base leading-none text-[var(--p-text-color)]">
@@ -18,11 +18,13 @@
     </div>
 
     <button
-      pButton
-      icon="pi pi-times"
-      class="p-button-text !w-8 !h-8 hover:text-[var(--p-text-color)]"
+      appButton
+      type="button"
+      variant="ghost"
+      iconOnly
+      iconLeft="pi pi-times"
+      ariaLabel="Chiudi"
       (click)="onClose.emit()"
-      severity="secondary"
     ></button>
   </div>
 
@@ -96,27 +98,8 @@
 
           <!-- Tags -->
           <div class="flex items-center gap-2 shrink-0">
-            <p-tag
-              icon="pi pi-file"
-              value="{{ task.ricerca }}h"
-              [rounded]="true"
-              [style]="{
-                background: 'transparent',
-                color: 'var(--p-text-color)',
-                border: '1px solid var(--p-surface-border)',
-              }"
-            ></p-tag>
-
-            <p-tag
-              icon="pi pi-code"
-              value="{{ task.sviluppo }}h"
-              [rounded]="true"
-              [style]="{
-                background: 'transparent',
-                color: 'var(--p-text-color)',
-                border: '1px solid var(--p-surface-border)',
-              }"
-            ></p-tag>
+            <app-tag color="default" iconLeft="pi pi-file">{{ task.ricerca }}h</app-tag>
+            <app-tag color="default" iconLeft="pi pi-code">{{ task.sviluppo }}h</app-tag>
           </div>
         </div>
       </div>

@@ -1,0 +1,11 @@
+// Aggregatore dei token. @forward in ordine: prima i token "primitivi",
+// poi gli alias --ts-* che vi puntano (l'ordine non incide sulla
+// risoluzione runtime delle custom properties, ma tiene il file leggibile).
+@forward "colors";
+@forward "typography";
+@forward "spacing";
+@forward "radius";
+@forward "shadow";
+@forward "motion";
+@forward "zindex";
+@forward "aliases";

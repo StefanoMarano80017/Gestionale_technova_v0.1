@@ -1,0 +1,63 @@
+@if (days.length && days[0].viewType === 'month') {
+
+  <!-- Header singolo -->
+  <div class="ts-head w-full" [style.height.px]="headerH">
+    <div class="ts-head__row h-full relative">
+      @for (day of days; track day.x) {
+        <div
+          class="ts-head__cell"
+          [style.left.px]="day.x"
+          [style.width.px]="day.unitWidth"
+        >
+          <span class="ts-head__month">{{ day.monthLabel }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+} @else {
+
+  <!-- Header attuale -->
+  <div class="ts-head flex flex-col w-full" [style.height.px]="headerH">
+
+    <div
+      class="ts-head__row flex-1 relative border-b border-[var(--ts-gridline)]"
+    >
+      @for (day of days; track day.x; let i = $index) {
+        @if (day.monthStart) {
+          <div
+            class="ts-head__macro-cell animate-fadein"
+            [style.left.px]="day.x"
+            [style.border-left]=" i>0 ? '1px solid var(--ts-gridline)' : null"
+          >
+            <span class="ts-head__month">{{ day.monthLabel }}</span>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="ts-head__row ts-head__row--bottom flex-1 relative">
+      @for (day of days; track day.x) {
+        <div
+          class="ts-head__cell"
+          [style.left.px]="day.x"
+          [style.width.px]="day.unitWidth + 1"
+          [class.ts-head__cell--monthend]="day.limit === 'endMonth'"
+          [class.ts-head__cell--holiday]="isHolidayHeader(day)"
+          [class.ts-head__cell--weekend]="isWeekendHeader(day)"
+        >
+          @if (day.viewType === 'day') {
+            <div class="ts-head__day-container">
+              <span class="ts-head__day">{{ day.label }}</span>
+              <span class="ts-head__dow">{{ dayInitial(day) }}</span>
+            </div>
+          } @else if (day.viewType === 'week') {
+            <span class="ts-head__week">{{ day.label }}</span>
+          }
+        </div>
+      }
+    </div>
+
+  </div>
+
+}

@@ -1,32 +1,537 @@
-/* Impedisce al p-scroller di generare lo scroll verticale fasullo causato dalla sua stessa scrollbar orizzontale */
-::v-deep .scheduler-virtual-wrapper .p-scroller-content {
-  padding-bottom: 0 !important;
+/* =====================================================================
+   TIMELINE — token alias su PrimeNG (tema chiaro + scuro), nessun hardcode.
+   Pattern mutuato da scheduler-toolbar.css.
+   ===================================================================== */
+:host {
+  /* superficie OPACA dei pannelli congelati: il preset NON definisce
+     --p-surface-card → usiamo --p-content-background (token reale, tema-aware). */
+  --ts-card: var(--p-content-background);
+  --ts-panel: var(--p-surface-panel);
+  --ts-sub: var(--p-surface-subpanel);
+  --ts-border: var(--p-surface-border);
+  --ts-hover: var(--p-surface-hover);
+
+  --ts-text: var(--p-text-color);
+  --ts-muted: var(--p-text-muted-color);
+  --ts-faint: var(--p-text-color-secondary);
+
+  --ts-primary: var(--p-primary-500);
+  --ts-primary-weak: color-mix(in srgb, var(--p-primary-500) 14%, transparent);
+  --ts-primary-border: color-mix(in srgb, var(--p-primary-500) 38%, transparent);
+  --ts-today: var(--p-red-500);
+
+  --ts-warn: var(--p-orange-400);
+  --ts-hot: var(--p-red-500);
+
+  --ts-gridline: color-mix(in srgb, var(--p-surface-border) 70%, transparent);
+  --ts-gridline-week: var(--p-surface-border);
+  --ts-weekend-tint: color-mix(in srgb, var(--p-surface-subpanel) 92%, transparent);
+  --ts-holiday-tint: color-mix(in srgb, var(--p-red-500) 8%, transparent);
+
+  --ts-mono: ui-monospace, 'IBM Plex Mono', 'SFMono-Regular', 'Menlo', monospace;
+
+  display: block;
+  height: 100%;
+  font-variant-numeric: tabular-nums;
 }
 
-::v-deep .scheduler-virtual-wrapper {
-  overflow-y: hidden !important; /* Blocca matematicamente la scrollbar verticale inutile */
+/* =====================================================================
+   SCROLLER UNICO A DUE ASSI + GRID
+   ===================================================================== */
+.ts-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto; /* ENTRAMBI gli assi: unico piano di scroll */
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--ts-border);
+}
+.ts-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.ts-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--p-text-color) 22%, transparent);
+  border-radius: 4px;
+}
+.ts-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-/* Applica un padding sul fondo della lista risorse pari a 6px 
-   (l'altezza esatta della scrollbar orizzontale), mantenendo l'allineamento delle righe al millimetro */
-.pb-compensate {
-  padding-bottom: 6px !important;
+/* grid: col1 = risorse (congelata), col2 = timeline.
+   NB: niente overflow/contain/transform sugli antenati sticky. */
+.ts-grid {
+  position: relative;
+  display: grid;
+  grid-auto-rows: auto;
 }
 
-/* Assicurati che le impostazioni della tua custom-scrollbar orizzontale abbiano l'altezza bloccata a 6px */
-.custom-scrollbar::-webkit-scrollbar:horizontal {
-  height: 6px !important;
+/* =====================================================================
+   RIQUADRI CONGELATI (position: sticky) — layering:
+   corner(5) > head(4) > res(3) > today-line(1) > track/bars(0)
+   ===================================================================== */
+.ts-corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  background: var(--ts-card); /* opaco: i contenuti non devono trasparire */
+  border-right: 1px solid var(--ts-border);
+  border-bottom: 1px solid var(--ts-border);
+}
+/* NB: l'header date (.ts-head*) è ora nel componente app-scheduler-timeline-header. */
+.ts-res {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--ts-card);
+  border-right: 1px solid var(--ts-border);
+  border-bottom: 1px solid var(--ts-border);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+.ts-res:hover {
+  background: var(--ts-hover);
+}
+.ts-res__content {
+  width: 100%;
 }
 
-/* Spegne la scrollbar verticale sull'asse destro in modo totale */
-::v-deep .scheduler-virtual-wrapper,
-::v-deep .scheduler-virtual-wrapper .p-scroller-viewport,
-::v-deep .scheduler-virtual-wrapper .p-scroller-content {
-  overflow-y: hidden !important;
-  height: 100% !important;
+/* Cella congelata per l'intestazione di gruppo-ruolo: nessun hover */
+.ts-res--group {
+  background: color-mix(in srgb, var(--p-primary-color) 5%, var(--ts-card));
+  padding: 0;
+}
+.ts-res--group:hover {
+  background: color-mix(in srgb, var(--p-primary-color) 5%, var(--ts-card));
+}
+/* Track della riga gruppo: sfondo leggermente tintato, nessun hover */
+.ts-track--group {
+  background: color-mix(in srgb, var(--p-primary-color) 3%, var(--ts-panel));
+}
+.ts-track--group:hover {
+  background: color-mix(in srgb, var(--p-primary-color) 3%, var(--ts-panel));
 }
 
-/* Rimuove eventuali padding fantasma che PrimeNG usa per fare spazio alle scrollbar native */
-::v-deep .p-scroller-inline {
-  scrollbar-width: none !important; /* Per Firefox */
+/* angolo: KPI + toggle colonna */
+.ts-corner__inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  justify-content: space-between;
+  padding: 0 10px;
 }
+
+.ts-corner__inner.is-collapsed {
+  justify-content: center;
+  padding: 0;
+}
+.ts-corner__kpi {
+  display: inline-flex;
+  align-items: baseline;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--p-content-background);
+  border: 1px solid var(--p-content-border-color);
+  font: 700 11px/1 var(--ts-mono);
+  align-items: center;
+}
+.ts-corner__count {
+  color: var(--ts-text);
+}
+.ts-corner__total {
+  color: var(--ts-muted);
+}
+.ts-corner__label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ts-muted);
+  min-width: 0; /* valvola: può troncare se l'angolo è stretto */
+  overflow: hidden;
+}
+.ts-corner__toggle {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ts-muted);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.ts-corner__inner.is-collapsed .ts-corner__toggle {
+  margin-left: 0;
+}
+.ts-corner__toggle:hover {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+
+/* =====================================================================
+   INDICATORE D'ORDINE (trigger popover) — angolo colonna risorse
+   ===================================================================== */
+.ts-sort {
+  margin-left: auto; /* spinge l'indicatore a destra dell'angolo */
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 5px 0 9px;
+  border: 1px solid var(--ts-primary-border);
+  border-radius: 7px;
+  background: var(--ts-primary-weak);
+  color: var(--ts-text);
+  cursor: pointer;
+  transition: background 0.13s ease, border-color 0.13s ease;
+}
+.ts-sort:hover {
+  background: color-mix(in srgb, var(--p-primary-500) 20%, transparent);
+}
+.ts-sort:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}
+.ts-sort__key {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ts-text);
+  white-space: nowrap;
+}
+.ts-sort__dir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--ts-primary);
+  color: #fff;
+}
+.ts-sort__dir i {
+  font-size: 10px;
+}
+.ts-sort__caret {
+  font-size: 9px;
+  color: var(--ts-muted);
+}
+
+/* =====================================================================
+   POPOVER ORDINAMENTO — idioma dei popover filtri (radio + segmented)
+   ===================================================================== */
+/* Shell (elemento generato da PrimeNG → ::ng-deep) */
+:host ::ng-deep .ts-sort-pop.p-popover {
+  padding: 0 !important;
+  min-width: 230px;
+  border: 1px solid var(--p-surface-300, var(--ts-border)) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+:host ::ng-deep .ts-sort-pop.p-popover::before,
+:host ::ng-deep .ts-sort-pop.p-popover::after {
+  display: none;
+}
+
+/* Contenuto proiettato (view-encapsulation, no ::ng-deep) */
+.ts-pop {
+  display: flex;
+  flex-direction: column;
+  min-width: 230px;
+}
+.ts-pop__head {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ts-border);
+  font: 700 9.5px/1 var(--ts-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+}
+.ts-pop__list {
+  padding: 5px;
+}
+.ts-pop__opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ts-text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.ts-pop__opt:hover {
+  background: var(--ts-hover);
+}
+.ts-pop__opt:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: -2px;
+}
+.ts-pop__ico {
+  font-size: 12px;
+  color: var(--ts-muted);
+}
+.ts-pop__lbl {
+  flex: 1;
+  white-space: nowrap;
+}
+.ts-pop__dirmark {
+  font-size: 11px;
+  color: var(--ts-primary);
+}
+.ts-pop__opt.sel {
+  background: color-mix(in srgb, var(--p-primary-500) 9%, transparent);
+}
+.ts-pop__opt.sel .ts-pop__ico {
+  color: var(--ts-primary);
+}
+
+/* Radio (single-select) */
+.ts-pop__radio {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--p-surface-300, var(--ts-border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, border-color 0.12s;
+}
+.ts-pop__radio::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.ts-pop__opt.sel .ts-pop__radio {
+  background: var(--ts-primary);
+  border-color: var(--ts-primary);
+}
+.ts-pop__opt.sel .ts-pop__radio::after {
+  opacity: 1;
+}
+
+/* Direzione (segmented) */
+.ts-pop__dir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--ts-border);
+}
+.ts-pop__dirlabel {
+  font: 700 9.5px/1 var(--ts-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+}
+.ts-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ts-border);
+  border-radius: 7px;
+  background: var(--ts-sub);
+}
+.ts-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ts-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.ts-seg button i {
+  font-size: 10px;
+}
+.ts-seg button:hover {
+  color: var(--ts-text);
+}
+.ts-seg button.on {
+  background: var(--ts-primary);
+  color: #fff;
+}
+.ts-seg button:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 1px;
+}
+
+/* =====================================================================
+   CORPO RIGA: gridline via gradient (zero DOM per cella) + bande + barre
+   ===================================================================== */
+.ts-track {
+  position: relative;
+  /* contesto di impilamento: confina le pill dei task (z-index alto, vedi
+     scheduler-task.css) SOTTO i pannelli congelati (corner/head/res). */
+  z-index: 0;
+  background-color: var(--ts-panel);
+  /* divisore orizzontale tra le righe risorsa (allineato al bordo di .ts-res) */
+  border-bottom: 1px solid var(--ts-border);
+  border-right: 1px solid var(--ts-border);
+}
+.ts-track:hover {
+  background-color: var(--ts-hover);
+}
+/* NUOVO: Questo blocco stampa la griglia SOPRA i weekend ma SOTTO i task */
+.ts-track::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--day-w);
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(
+    to right,
+    var(--ts-gridline) 1px,
+    transparent 1px
+  );
+  background-size: var(--day-w) 100%;
+  background-repeat: repeat;
+    pointer-events: none; /* Evita di bloccare i click sui task */
+  z-index: 1; /* Livello 1: Sopra lo sfondo del weekend */
+}
+
+.ts-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.ts-band--weekend {
+  background: var(--ts-weekend-tint);
+}
+.ts-band--holiday {
+  background: var(--ts-holiday-tint);
+}
+
+.ts-bars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ts-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+/* =====================================================================
+   LINEE SCADENZA: una per deadline, attraversa tutte le righe
+   ===================================================================== */
+.dl-line {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed var(--c);
+  z-index: 0;
+  pointer-events: none;
+}
+.dl-line.is-passed {
+  opacity: 0.4;
+}
+
+/* =====================================================================
+   LINEA OGGI: un solo elemento, sotto la colonna congelata
+   ===================================================================== */
+.ts-today-line {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  border-left: 2px solid var(--ts-today);
+  z-index: 0;
+  pointer-events: none;
+}
+.ts-today-line::before {
+  content: 'OGGI';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font: 600 9px/1 var(--ts-mono);
+  letter-spacing: 0.08em;
+  color: var(--ts-today);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   COLLAPSE/EXPAND: indicatore +N dentro la cella risorsa congelata
+   ===================================================================== */
+.ts-expand {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--ts-border);
+  background: var(--p-surface-subtlehover);
+  color: var(--ts-muted);
+  font: 700 10px/1 var(--ts-mono);
+  cursor: pointer;
+  z-index: 2;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+.ts-expand:hover {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+.ts-expand.is-open {
+  color: var(--ts-primary);
+  border-color: var(--ts-primary-border);
+}
+.ts-expand .pi {
+  font-size: 10px;
+}
+
+/* =====================================================================
+   EMPTY STATE
+   ===================================================================== */
+.ts-empty {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   FOCUS DA TASTIERA
+   ===================================================================== */
+.ts-corner__toggle:focus-visible,
+.ts-expand:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}
+

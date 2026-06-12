@@ -1,0 +1,121 @@
+@if (month) {
+  <div class="flex flex-col h-full w-full bg-[var(--p-surface-panel)] overflow-hidden">
+    @if (!month.hasResource) {
+      <!-- EMPTY STATE -->
+      <div class="flex-1 flex flex-col items-center justify-center gap-2 text-center p-8">
+        <i class="pi pi-user text-2xl text-[var(--p-text-muted-color)]"></i>
+        <span class="text-sm font-semibold text-[var(--p-text-color)]"
+          >Nessuna risorsa selezionata</span
+        >
+        <span class="text-[11px] text-[var(--p-text-muted-color)] max-w-[240px]">
+          Seleziona un dipendente per visualizzarne il calendario mensile.
+        </span>
+      </div>
+    } @else {
+      <!-- ===================== INTESTAZIONI GIORNI ===================== -->
+      <div
+        class="
+          grid 
+          grid-cols-7 
+          shrink-0 
+          border-b 
+          border-[var(--p-surface-border)] bg-[var(--p-surface-card)]"
+      >
+        @for (h of month.weekdayHeaders; track h; let i = $index) {
+          <div
+            class="py-1.5 text-start text-[10px] font-black uppercase tracking-[0.18em] pl-1.5"
+            [ngClass]="i >= 5 ? 'text-red-400' : 'text-[var(--p-text-muted-color)]'"
+          >
+            {{ h }}
+          </div>
+        }
+      </div>
+
+      <!-- ========================== GRIGLIA ========================== -->
+      <div
+        class="flex-1 min-h-0 overflow-y-auto custom-scrollbar grid grid-cols-7 [grid-auto-rows:minmax(96px,1fr)]"
+      >
+        @for (week of month.weeks; track $index) {
+          @for (cell of week; track cell.iso) {
+            <div
+              class="cal-cell group"
+              [class.other-month]="!cell.isCurrentMonth"
+              [class.is-today]="cell.isToday"
+              [class.is-weekend]="cell.dayType === 'saturday' || cell.dayType === 'sunday'"
+              [class.is-holiday]="cell.dayType === 'holiday'"
+              (click)="dayCreate.emit(cell.date)"
+            >
+              <!-- Intestazione cella: numero giorno + ore totali -->
+              <div class="relative flex items-center justify-between h-6 overflow-hidden mb-1.5">
+                <span class="day-num flex items-center h-full select-none">
+                  {{ cell.dayOfMonth }}
+                </span>
+
+                @if (cell.totalHours > 0) {
+                  <span
+                    class="font-mono text-[11px] font-semibold tracking-wide rounded flex items-center h-5 select-none transition-all duration-250 ease-in-out group-hover:opacity-0 group-hover:-translate-x-2 group-hover:pointer-events-none"
+                    [ngClass]="getHoursBadgeClass(cell.totalHours)"
+                  >
+                    {{ cell.totalHours }}h
+                  </span>
+                }
+
+                <div
+                  class="
+                    absolute right-1 bottom-0.5 flex items-center gap-1 h-full 
+                    opacity-0 translate-x-2 pointer-events-none 
+                    transition-all duration-250 ease-in-out delay-75 
+                    group-hover:opacity-100 group-hover:translate-x-0 
+                    group-hover:pointer-events-auto bg-[var(--p-surface-panel)] 
+                    group-hover:bg-[var(--p-surface-hover)]
+                  "
+                >
+                  <button
+                    appButton
+                    type="button"
+                    variant="primary"
+                    iconOnly
+                    size="sm"
+                    iconLeft="pi pi-plus"
+                    ariaLabel="Aggiungi task"
+                    pTooltip="Aggiungi task"
+                    (click)="$event.stopPropagation(); dayCreate.emit(cell.date)"
+                  ></button>
+                  <button
+                    appButton
+                    type="button"
+                    variant="ghost"
+                    iconOnly
+                    size="sm"
+                    iconLeft="pi pi-ellipsis-h"
+                    ariaLabel="Altre opzioni"
+                    pTooltip="Altre opzioni"
+                    (click)="$event.stopPropagation()"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- Lista task impilati della giornata: rende le chip e possiede il popover di dettaglio GIORNATA (vedi app-calendar-day-tasks). -->
+              @if (cell.chips.length > 0) {
+                <app-calendar-day-tasks [cell]="cell" [monthKey]="month.monthLabel" />
+              } @else {
+                <div
+                  class="opacity-0 pointer-events-none transition-opacity duration-250 group-hover:opacity-100 group-hover:pointer-events-auto flex items-center justify-center m-2"
+                >
+                  <button
+                    appButton
+                    type="button"
+                    variant="primary"
+                    size="sm"
+                    iconLeft="pi pi-plus"
+                    class="transform scale-90 opacity-0 transition-all duration-250 group-hover:opacity-100"
+                  >Azione Centrale</button>
+                </div>
+              }
+            </div>
+          }
+        }
+      </div>
+    }
+  </div>
+}

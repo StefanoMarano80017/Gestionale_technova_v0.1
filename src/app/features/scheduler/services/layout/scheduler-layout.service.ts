@@ -89,7 +89,7 @@ export class SchedulerLayoutService {
         type: CalendarUtils.getDayType(d),
         limit: isEndOfMonth ? 'endMonth' : 'day',
         monthStart: previousMonth !== d.getMonth(),
-        monthLabel: CalendarUtils.monthShort[d.getMonth()],
+        monthLabel: `${CalendarUtils.monthShort[d.getMonth()]} ${d.getFullYear()}`,
         unitWidth: this.getUnitWidth(viewMode),
         viewType: viewMode,
       });

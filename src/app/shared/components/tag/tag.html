@@ -1,0 +1,9 @@
+@if (iconLeft) {
+  <i class="app-tag__icon {{ iconLeft }}" aria-hidden="true"></i>
+}
+<span class="app-tag__label"><ng-content /></span>
+@if (dismissible) {
+  <button type="button" class="app-tag__dismiss" aria-label="Rimuovi" (click)="onDismiss($event)">
+    <i class="pi pi-times" aria-hidden="true"></i>
+  </button>
+}

@@ -8,7 +8,6 @@ import {
   OnChanges,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 import { AvatarModule } from 'primeng/avatar';
 import { FormsModule } from '@angular/forms';
@@ -17,26 +16,27 @@ import { ChartModule } from 'primeng/chart';
 import { AccordionModule } from 'primeng/accordion';
 
 import { SchedulerSummaryViewModel } from '../../models/index';
+import { AppButtonComponent } from '../../../../shared';
 
 @Component({
   selector: 'app-stats-detail-panel',
   standalone: true,
   imports: [
     CommonModule,
-    ButtonModule,
     TagModule,
     AvatarModule,
     FormsModule,
     DatePickerModule,
     ChartModule,
     AccordionModule,
+    AppButtonComponent,
   ],
   templateUrl: './stats-detail-panel.html',
   styleUrl: './stats-detail-panel.css',
 })
 export class StatsDetailPanel implements OnInit, OnChanges {
-  @Input({ required: true })
-  summary!: SchedulerSummaryViewModel;
+  @Input({ required: true }) summary!: SchedulerSummaryViewModel;
+  @Input() headerhigh: any;
 
   @Output()
   onClose = new EventEmitter<void>();
@@ -47,7 +47,7 @@ export class StatsDetailPanel implements OnInit, OnChanges {
   totalSum: number = 0;
 
   get filteredProjects() {
-    return this.summary.projects.filter((p) => p.projectName !== 'Ferie / Non assegnato');
+    return this.summary.projects.filter((p) => p.projectName !== 'Ferie / Non assegnato').sort((a, b) => b.total - a.total);
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -64,7 +64,6 @@ export class StatsDetailPanel implements OnInit, OnChanges {
     // 1. Aggiorna il totale prima di creare il grafico
     this.totalSum = this.summary.projects.reduce((sum, p) => sum + p.total, 0);
 
-    // 2. Definizione del plugin che legge 'this.totalSum' dal contesto della classe
     const centerTextPlugin = {
       id: 'centerText',
       beforeDraw: (chart: any) => {
@@ -83,10 +82,8 @@ export class StatsDetailPanel implements OnInit, OnChanges {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        // Usa 'this.totalSum' preso dal contesto della classe
         ctx.fillText(this.totalSum.toString() + 'h', centerX, centerY - 5);
 
-        ctx.fillStyle = 'var(--p-surface-400)';
         ctx.font = '12px sans-serif';
         ctx.fillText('TOTALE', centerX, centerY + 18);
         ctx.restore();

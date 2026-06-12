@@ -1,0 +1,69 @@
+// =====================================================================
+// COLORE — token semantici ancorati al preset PrimeNG/Aura (--p-*).
+//
+// PERCHÉ mappiamo e non ridefiniamo --p-*: il tema chiaro/scuro è gestito
+// da PrimeNG sui token --p-* (selettore .app-dark). Mappando i nostri
+// --color-* su quei token, il dark mode continua a funzionare "gratis",
+// senza dover duplicare un blocco .app-dark qui dentro.
+//
+// Naming semantico (NON descrittivo del valore): --color-surface, non
+// --color-white. Gli unici valori grezzi sono quelli costanti nei due
+// temi (testo bianco su primary).
+// =====================================================================
+:root {
+  // — Primary (indigo, dal preset Aura) ——————————————————————————————
+  --color-primary-50: var(--p-primary-50);
+  --color-primary-100: var(--p-primary-100);
+  --color-primary-200: var(--p-primary-200);
+  --color-primary-300: var(--p-primary-300);
+  --color-primary-400: var(--p-primary-400);
+  --color-primary-500: var(--p-primary-500); // accento principale dell'app
+  --color-primary-600: var(--p-primary-600);
+  --color-primary-700: var(--p-primary-700);
+  --color-primary-800: var(--p-primary-800);
+  --color-primary-900: var(--p-primary-900);
+  --color-primary-950: var(--p-primary-950);
+
+  // Accento e secondario: il design ha un solo accento (primary indigo).
+  --color-accent: var(--color-primary-500);
+  --color-secondary: var(--p-surface-500); // neutro secondario
+
+  // — Sfondi & superfici ————————————————————————————————————————————
+  --color-background: var(--p-content-background); // sfondo contenuto/pagina
+  --color-surface: var(--p-surface-panel);
+  --color-surface-panel: var(--p-surface-panel);
+  --color-surface-subpanel: var(--p-surface-subpanel);
+  // NB: il preset NON definisce --p-surface-card → fallback a content-background.
+  --color-surface-card: var(--p-surface-card, var(--p-content-background));
+  --color-surface-inset: var(--p-surface-subtlehover);
+  --color-surface-hover: var(--p-surface-hover);
+
+  // — Bordi —————————————————————————————————————————————————————————
+  --color-border: var(--p-surface-border);
+  --color-surface-border: var(--p-surface-border); // alias usato dagli --ts-*
+
+  // — Testo —————————————————————————————————————————————————————————
+  --color-text: var(--p-text-color);
+  --color-text-muted: var(--p-text-muted-color);
+  --color-text-faint: var(--p-text-color-secondary);
+
+  // — Contrasto ——————————————————————————————————————————————————————
+  // Testo bianco su superfici primary: costante in entrambi i temi.
+  // Consolida i 12 usi hardcoded di #fff / #ffffff.
+  --color-on-primary: #fff;
+
+  // — Semantici ——————————————————————————————————————————————————————
+  --color-success: var(--p-green-500);
+  --color-warning: var(--p-orange-400);
+  --color-danger-500: var(--p-red-500);
+  --color-danger-400: var(--p-red-400);
+  --color-error: var(--color-danger-500); // alias richiesto dal brief
+  --color-info: var(--p-blue-500);
+
+  // — Stati di dominio (scheduler) ——————————————————————————————————
+  // Estratti da scheduler-timeline (sorgente di verità della palette).
+  --color-today: var(--p-red-500);
+  --color-gridline: color-mix(in srgb, var(--p-surface-border) 70%, transparent);
+  --color-weekend-tint: color-mix(in srgb, var(--p-surface-subpanel) 92%, transparent);
+  --color-holiday-tint: color-mix(in srgb, var(--p-red-500) 8%, transparent);
+}

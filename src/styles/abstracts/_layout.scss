@@ -1,0 +1,46 @@
+// =====================================================================
+// LAYOUT — placeholder per pattern ricorrenti.
+//
+// COMPILE-TIME: un %placeholder non emette CSS finché un selettore non lo
+// @extend. Per usarli da un componente, @use il modulo e @extend:
+//   @use 'abstracts/layout';
+//   .cell { @extend %flex-center; }
+// (Per pattern che attraversano molti file preferire i mixin in _forms.)
+// =====================================================================
+
+/// Centratura flessibile (orizzontale + verticale).
+%flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Centratura inline-flex (per controlli che restano in linea).
+%inline-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Troncamento testo su singola riga con ellissi.
+%truncate {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/// Riquadro congelato sticky (pattern colonne/header della timeline).
+/// Imposta sfondo opaco e divisori; il chiamante aggiunge top/left/z-index.
+%sticky-frozen {
+  position: sticky;
+  background: var(--ts-card, var(--color-surface-card));
+  border-right: 1px solid var(--color-surface-border);
+  border-bottom: 1px solid var(--color-surface-border);
+}
+
+/// Area scrollabile a due assi con contenimento dell'overscroll.
+%scroll-area {
+  overflow: auto;
+  overscroll-behavior: contain;
+}

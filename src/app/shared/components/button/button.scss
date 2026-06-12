@@ -1,0 +1,138 @@
+// AppButtonComponent — stile applicato all'host (data-variant / data-size).
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-1);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  -webkit-appearance: none;
+  // background+border-color via --transition-default, più il colore.
+  transition: var(--transition-default), color var(--transition-base) var(--ease-standard);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+// — Dimensioni ————————————————————————————————————————————————————————
+:host([data-size='sm']) {
+  height: 24px;
+  padding: 0 var(--spacing-2);
+  font-size: var(--font-size-base);
+}
+:host([data-size='md']) {
+  height: 32px;
+  padding: 0 var(--spacing-3);
+  font-size: var(--font-size-lg);
+}
+:host([data-size='lg']) {
+  height: 40px;
+  padding: 0 var(--spacing-4);
+  font-size: var(--font-size-2xl);
+}
+
+// — Variante primary ——————————————————————————————————————————————————
+:host([data-variant='primary']) {
+  background: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: var(--color-on-primary);
+}
+:host([data-variant='primary']:hover) {
+  background: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+}
+
+// — Variante secondary (outline) ———————————————————————————————————————
+:host([data-variant='secondary']) {
+  background: transparent;
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-500);
+}
+:host([data-variant='secondary']:hover) {
+  background: color-mix(in srgb, var(--color-primary-500) 10%, transparent);
+}
+
+// — Variante ghost (testo + hover underline) ——————————————————————————
+:host([data-variant='ghost']) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+}
+:host([data-variant='ghost']:hover) {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+// — Variante success ——————————————————————————————————————————————————
+:host([data-variant='success']) {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-on-primary);
+}
+:host([data-variant='success']:hover) {
+  background: var(--p-green-600, var(--color-success));
+  border-color: var(--p-green-600, var(--color-success));
+}
+
+// — Variante danger ————————————————————————————————————————————————————
+:host([data-variant='danger']) {
+  background: var(--color-danger-500);
+  border-color: var(--color-danger-500);
+  color: var(--color-on-primary);
+}
+:host([data-variant='danger']:hover) {
+  background: var(--p-red-600, var(--color-danger-500));
+  border-color: var(--p-red-600, var(--color-danger-500));
+}
+
+// — Solo-icona: quadrato (aspect-ratio dall'altezza), label nascosta.
+// Resta sovrascrivibile a piena larghezza con la utility `w-full`.
+:host(.is-icon-only) {
+  padding: 0;
+  aspect-ratio: 1;
+}
+:host(.is-icon-only) .app-btn__label {
+  display: none;
+}
+
+// — Stato disabled (forma button: [disabled]; forma elemento: aria-disabled) —
+:host([disabled]),
+:host([aria-disabled='true']) {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+// — Stato loading ——————————————————————————————————————————————————————
+:host(.is-loading) {
+  cursor: default;
+}
+:host(.is-loading) .app-btn__label {
+  opacity: 0.7;
+}
+
+.app-btn__icon {
+  font-size: 0.9em;
+}
+
+.app-btn__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-round);
+  animation: app-btn-spin 0.6s linear infinite;
+}
+@keyframes app-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

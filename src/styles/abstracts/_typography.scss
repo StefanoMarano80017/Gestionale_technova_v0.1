@@ -1,0 +1,27 @@
+// =====================================================================
+// TIPOGRAFIA — mixin per pattern di testo ricorrenti.
+// COMPILE-TIME: nessun output finché non @included.
+// =====================================================================
+
+/// Testo monospace con cifre tabellari (codici, numeri, KPI allineati).
+/// @param {Length} $size [var(--font-size-base)]
+/// @param {Number} $weight [var(--font-weight-semibold)]
+/// @example scss  .code { @include mono; }
+@mixin mono($size: var(--font-size-base), $weight: var(--font-weight-semibold)) {
+  font-family: var(--font-mono);
+  font-size: $size;
+  font-weight: $weight;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-1);
+}
+
+/// Etichetta maiuscola spaziata (header di sezione / popover).
+/// @param {Length} $size [var(--font-size-sm)]
+/// @example scss  .section-label { @include label-caps; }
+@mixin label-caps($size: var(--font-size-sm)) {
+  font-size: $size;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}

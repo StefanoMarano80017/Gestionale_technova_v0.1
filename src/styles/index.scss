@@ -1,0 +1,14 @@
+// =====================================================================
+// DESIGN SYSTEM — entry globale.
+//
+// Registrato in angular.json come SECONDO entry di stile, accanto a
+// src/styles.css (che resta l'entry di Tailwind v4: @import "tailwindcss").
+// Teniamo Tailwind in un file .css separato per evitare il conflitto tra
+// il direttivo `@import "tailwindcss"` e il compilatore Sass.
+//
+// Qui carichiamo SOLO ciò che produce CSS: i token (custom properties su
+// :root) e gli stili base. I mixin/placeholder di `abstracts/` NON vengono
+// caricati qui: sono compile-time e vanno @use-ati dai singoli componenti.
+// =====================================================================
+@use "tokens";
+@use "base";

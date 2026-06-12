@@ -3,18 +3,25 @@ import { MainLayout } from './layout/main-layout/main-layout';
 
 import { SchedulerPage } from './features/scheduler/pages/scheduler-page/scheduler-page';
 import { DashboardPage } from './features/dashboard/page/dashboard-page/dashboard-page';
+import { LoginPage } from './features/auth/pages/login-page/login-page';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    component: LoginPage,
+  },
+  {
     path: '',
     component: MainLayout,
+    canActivate: [authGuard],
     children: [
       {
         path: '',
         component: DashboardPage,
         data: {
           breadcrumb: 'Dashboard',
-          skipBreadcrumb: true, // <--- Questo dice al layout di nascondere il breadcrumb
+          skipBreadcrumb: true,
         },
       },
       {
@@ -25,5 +32,9 @@ export const routes: Routes = [
         },
       },
     ],
+  },
+  {
+    path: '**',
+    redirectTo: 'login',
   },
 ];

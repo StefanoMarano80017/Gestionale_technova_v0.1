@@ -1,9 +1,680 @@
-/* Rendiamo i select-button e i multiselect più "morbidi" */
-:host ::ng-deep .p-multiselect, 
-:host ::ng-deep .p-selectbutton {
-    transition: all 0.2s ease-in-out !important;
+/* =====================================================================
+   Toolbar Scheduler — "Inline adattiva" (Direzione 01)
+   Tutti i colori passano dai token PrimeNG → coerente in tema chiaro/scuro.
+   Nessun colore hardcoded (eccetto il testo bianco del badge "pieno").
+   ===================================================================== */
+:host {
+  /* Variabili locali alla toolbar:
+     - --ts-h: altezza dei controlli (specifica di questa barra).
+     - --ts-card: resta override LOCALE (storicamente var(--p-surface-card)).
+     Tutti gli altri alias --ts-* (incluso --ts-radius = 7px) sono
+     centralizzati in src/styles/tokens/_aliases.scss → nessun cambio visivo. */
+  --ts-h: 32px;
+  --ts-card: var(--p-surface-card);
 }
 
-:host ::ng-deep .p-multiselect:hover {
-    border-color: var(--p-primary-500) !important;
+/* ── Shell della barra: riga unica, due cluster spinti ai lati ─────────── */
+:host ::ng-deep .ts-toolbar {
+  min-height: 52px;
+  padding: 0 14px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: var(--p-surface-subpanel) !important;
+  gap: 10px;
+}
+
+.ts-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Separatore verticale */
+.ts-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--ts-border);
+  margin: 0 2px;
+  flex: 0 0 auto;
+}
+
+/* =====================================================================
+   PILL FILTRO (Progetti / Dipendenti) — native <button>
+   ===================================================================== */
+.ts-pill {
+  height: var(--ts-h);
+  min-height: var(--ts-h);
+  min-width: 0;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-card);
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: none;
+  appearance: none;
+  transition: background 0.13s ease, border-color 0.13s ease;
+}
+.ts-pill:hover {
+  border-color: var(--ts-muted);
+}
+.ts-pill--on {
+  border-color: var(--ts-primary-border);
+  background: var(--ts-primary-weak);
+}
+.ts-pill:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}
+
+.ts-pill__body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 11px;
+}
+.ts-pill__lead {
+  font-size: 11px;
+  color: var(--ts-muted);
+  transition: color 0.13s ease;
+}
+.ts-pill__label {
+  font-size: 12px;
+  color: var(--ts-text);
+  white-space: nowrap;
+}
+.ts-pill__caret {
+  font-size: 9px;
+  color: var(--ts-faint);
+  margin-left: 2px;
+  transition: color 0.13s ease;
+}
+/* Stato attivo del controllo */
+.ts-pill__lead.ts-on,
+.ts-pill__caret.ts-on {
+  color: var(--ts-primary);
+}
+
+/* Badge conteggio */
+.ts-badge {
+  font-family: var(--ts-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ts-inset);
+  color: var(--ts-muted);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.13s ease, color 0.13s ease;
+}
+/* Badge "pieno" (filtro attivo) → mostra il numero selezionato */
+.ts-badge--on {
+  background: var(--ts-primary);
+  color: #fff;
+}
+
+/* =====================================================================
+   STEPPER (risorsa singola + mese) — shell condivisa
+   ===================================================================== */
+.ts-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: var(--ts-h);
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-card);
+  overflow: hidden;
+}
+.ts-stepper__arrow {
+  width: 30px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ts-muted);
+  cursor: pointer;
+  transition: background 0.13s ease, color 0.13s ease;
+}
+.ts-stepper__arrow:hover:not(:disabled) {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+.ts-stepper__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ts-stepper__arrow i {
+  font-size: 11px;
+}
+
+/* Bottone selettore risorsa incassato nello stepper */
+.ts-stepper__select-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 10px;
+  min-width: 150px;
+  border: none;
+  border-left: 1px solid var(--ts-border);
+  border-right: 1px solid var(--ts-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ts-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.ts-stepper__select-btn:hover {
+  background: var(--ts-hover);
+}
+.ts-stepper__select-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ts-stepper__select-btn:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: -2px;
+}
+.ts-stepper__caret-icon {
+  font-size: 9px;
+  color: var(--ts-faint);
+  margin-left: auto;
+}
+
+.ts-stepper__body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ts-stepper__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ts-text);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-stepper__placeholder {
+  font-size: 12px;
+  color: var(--ts-muted);
+}
+
+/* Variante mese: datepicker (vista-mese) incassato nello stepper.
+   L'input PrimeNG perde bordi/box-shadow propri e adotta il look della vecchia
+   label mono centrata; i bordi laterali li forniscono i divisori dello stepper. */
+:host ::ng-deep .ts-month-picker.p-datepicker {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+:host ::ng-deep .ts-month-picker .p-datepicker-input {
+  height: 100%;
+  width: 118px;
+  min-width: 118px;
+  padding: 0 10px;
+  border: none;
+  border-left: 1px solid var(--ts-border);
+  border-right: 1px solid var(--ts-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--ts-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ts-text);
+  text-align: center;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+:host ::ng-deep .ts-month-picker .p-datepicker-input:hover {
+  background: var(--ts-hover);
+}
+
+/* =====================================================================
+   CAMPO DATE RANGE (p-datepicker) — pill mono con icona calendario
+   ===================================================================== */
+:host ::ng-deep .ts-range .ts-range__input,
+:host ::ng-deep .ts-range input.p-datepicker-input {
+  height: var(--ts-h);
+  min-width: 188px;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-card);
+  color: var(--ts-text);
+  font-family: var(--ts-mono);
+  font-size: 12px;
+  box-shadow: none;
+}
+:host ::ng-deep .ts-range input.p-datepicker-input:hover {
+  border-color: var(--ts-muted);
+}
+:host ::ng-deep .ts-range .p-datepicker-input-icon {
+  color: var(--ts-muted);
+  inset-inline-start: 11px;
+  font-size: 12px;
+}
+
+/* =====================================================================
+   SEGMENTED (Zoom + Vista) — track inset, pillola selezionata "sollevata"
+   ===================================================================== */
+:host ::ng-deep .ts-segmented.p-selectbutton {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-inset);
+}
+
+:host ::ng-deep .ts-segmented .p-togglebutton {
+  height: 28px;
+  min-width: 0;
+  padding: 0 8px; /* Aumentato leggermente il padding laterale per dare respiro al testo */
+  border: none !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--ts-muted);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: none !important;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:host ::ng-deep .ts-segmented .p-togglebutton::before {
+  display: none !important;
+}
+
+:host ::ng-deep .ts-segmented .p-togglebutton:hover:not(.p-togglebutton-checked) {
+  color: var(--ts-text);
+  background: var(--ts-hover) !important; /* Un leggero feedback al passaggio del mouse sui non attivi */
+}
+
+/* ==========================================
+   MODIFICATO: Stato del Toggle Attivo (Primary)
+   ========================================== */
+:host ::ng-deep .ts-segmented .p-togglebutton.p-togglebutton-checked {
+  background: var(--ts-primary) !important; /* Colore primary di sfondo */
+  color: #ffffff !important; /* Testo bianco (o var(--ts-primary-contrast)) */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important; /* Effetto "sollevato" accentuato */
+}
+
+/* Se PrimeNG applica lo sfondo sul content interno, usa questa variante: */
+:host ::ng-deep .ts-segmented .p-togglebutton.p-togglebutton-checked .p-togglebutton-content {
+  background: var(--ts-primary) !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+}
+
+:host ::ng-deep .ts-segmented .p-togglebutton-icon {
+  font-size: 11px;
+}
+
+:host ::ng-deep .ts-segmented .p-togglebutton.p-disabled {
+  opacity: 0.4;
+}
+
+/* Variante "sm" per lo Zoom */
+:host ::ng-deep .ts-segmented--sm .p-togglebutton {
+  height: 24px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+/* =====================================================================
+   BOTTONE OGGI + CHIP "AZZERA FILTRI"
+   ===================================================================== */
+.ts-today {
+  height: var(--ts-h);
+  padding: 0 13px;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-card);
+  color: var(--ts-text);
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.13s ease, border-color 0.13s ease;
+}
+.ts-today:hover {
+  border-color: var(--ts-muted);
+  background: var(--ts-hover);
+}
+
+.ts-clear-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ts-h);
+  padding: 0 11px;
+  border: 1px solid var(--ts-primary-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-primary-weak);
+  color: var(--ts-primary);
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.13s ease;
+}
+.ts-clear-chip:hover {
+  background: color-mix(in srgb, var(--p-primary-500) 22%, transparent);
+}
+.ts-clear-chip i {
+  font-size: 10px;
+}
+
+/* Overflow "⋮" */
+:host ::ng-deep .ts-overflow.p-button {
+  width: var(--ts-h);
+  height: var(--ts-h);
+  color: var(--ts-muted);
+}
+:host ::ng-deep .ts-overflow.p-button:hover {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+
+/* =====================================================================
+   FOCUS DA TASTIERA — outline primary visibile
+   ===================================================================== */
+.ts-today:focus-visible,
+.ts-clear-chip:focus-visible,
+.ts-stepper__arrow:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}
+:host ::ng-deep .ts-toolbar .p-togglebutton:focus-visible,
+:host ::ng-deep .ts-toolbar .p-datepicker-input:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   TOGGLE VISTA — "Scadenze progetti" (on/off)
+   ===================================================================== */
+.ts-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ts-h);
+  padding: 0 12px;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-card);
+  color: var(--ts-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+.ts-view-toggle:hover {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+.ts-view-toggle.is-on {
+  color: var(--ts-primary);
+  border-color: var(--ts-primary-border);
+  background: var(--ts-primary-weak);
+}
+.ts-view-toggle:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   POPOVER FILTRI — animazione apertura
+   ===================================================================== */
+@keyframes popin {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Shell del pannello (::ng-deep — elemento generato da PrimeNG) */
+:host ::ng-deep .pop-filter.p-popover {
+  padding: 0 !important;
+  min-width: 248px;
+  background: var(--p-overlay-popover-background, var(--p-surface-card)) !important;
+  border: 1px solid var(--p-surface-300) !important;
+  border-radius: 7px !important;
+  box-shadow: var(--p-overlay-popover-shadow, 0 8px 30px rgba(20, 26, 38, 0.16)) !important;
+  overflow: hidden;
+  margin-top: 7px;
+  animation: popin 0.12s ease;
+}
+:host ::ng-deep .pop-filter.p-popover::before,
+:host ::ng-deep .pop-filter.p-popover::after {
+  display: none;
+}
+
+/* ── Contenuto proiettato (view-encapsulation Angular, no ::ng-deep) ── */
+
+.pop {
+  display: flex;
+  flex-direction: column;
+  min-width: 248px;
+}
+
+/* Header */
+.pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--p-content-border-color, var(--ts-border));
+}
+.pop-head .t {
+  font-family: var(--ts-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+  line-height: 1;
+}
+.pop-head .clr {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--ts-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ts-primary);
+  line-height: 1;
+}
+.pop-head .clr:hover {
+  opacity: 0.8;
+}
+
+/* Lista scrollabile */
+.pop-list {
+  max-height: 256px;
+  overflow-y: auto;
+  padding: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--p-surface-300, var(--ts-border)) transparent;
+}
+.pop-list::-webkit-scrollbar {
+  width: 4px;
+}
+.pop-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pop-list::-webkit-scrollbar-thumb {
+  background: var(--p-surface-300, var(--ts-border));
+  border-radius: 999px;
+}
+.pop-list::-webkit-scrollbar-thumb:hover {
+  background: var(--p-surface-400, var(--ts-muted));
+}
+
+/* Riga opzione */
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  margin: 1px;
+  font-size: 12.5px;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  color: var(--ts-text);
+  transition: background 0.12s;
+}
+.opt:hover {
+  background: var(--p-content-hover-background, var(--ts-hover));
+}
+.opt:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+
+/* Checkbox (multi-select) */
+.cb {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid var(--p-surface-300, var(--ts-border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, border-color 0.12s;
+}
+/* CSS checkmark — più robusto del carattere Unicode */
+.cb::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 7px;
+  border-right: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: rotate(45deg) translateY(-1px);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.opt.sel .cb {
+  background: var(--p-primary-500);
+  border-color: var(--p-primary-500);
+}
+.opt.sel .cb::after {
+  opacity: 1;
+}
+
+/* Radio (single-select) */
+.cb--radio {
+  border-radius: 50%;
+}
+.cb--radio::after {
+  width: 7px;
+  height: 7px;
+  border-right: none;
+  border-bottom: none;
+  transform: none;
+  border-radius: 50%;
+  background: #fff;
+}
+.opt.sel .cb--radio {
+  background: var(--p-primary-500);
+  border-color: var(--p-primary-500);
+}
+.opt.sel .cb--radio::after {
+  opacity: 1;
+}
+
+/* Riga selezionata: tint primary leggero */
+.opt.sel {
+  background: color-mix(in srgb, var(--p-primary-500) 9%, transparent);
+}
+.opt.sel .code {
+  color: var(--p-primary-400, var(--ts-primary));
+}
+.opt.sel .av {
+  background: color-mix(in srgb, var(--p-primary-500) 22%, transparent);
+  color: var(--p-primary-400, var(--ts-primary));
+}
+
+/* Pallino colore progetto */
+.dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* Codice progetto (mono, muted) */
+.code {
+  flex: 0 0 auto;
+  font-family: var(--ts-mono);
+  font-size: 10.5px;
+  color: var(--ts-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Avatar iniziali dipendente/risorsa */
+.av {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--p-surface-subtlehover);
+  color: var(--ts-text);
+  font-family: var(--ts-mono);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Nome opzione (troncamento pulito) */
+.nm {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Carico / percentuale (opzionale, destra) */
+.ld {
+  flex: 0 0 auto;
+  font-family: var(--ts-mono);
+  font-size: 10px;
+  color: var(--ts-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer */
+.pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--p-content-border-color, var(--ts-border));
+  font-family: var(--ts-mono);
+  font-size: 10.5px;
+  color: var(--ts-faint);
 }

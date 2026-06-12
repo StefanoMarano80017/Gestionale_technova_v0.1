@@ -1,0 +1,354 @@
+/* `:host` trasparente al layout: `.ts-corner` e `.dl-track` restano figli
+   diretti della griglia del genitore (stessa colonna/sticky/z-index di prima).
+   I token --ts-* sono ereditati dall'host della timeline. */
+:host {
+  display: contents;
+}
+
+.ts-corner {
+  position: sticky;
+  top: var(--hdr-h);
+  left: 0;
+  z-index: 4;
+  background: var(--ts-card); /* opaco: i contenuti non devono trasparire */
+  border-right: 1px solid var(--ts-border);
+  border-bottom: 1px solid var(--ts-border);
+}
+
+.ts-corner__toggle {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ts-muted);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+
+/* angolo: KPI + toggle colonna */
+.ts-corner__inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 10px;
+}
+.ts-corner__inner.is-collapsed {
+  justify-content: center;
+  padding: 0;
+}
+.ts-corner__kpi {
+  display: inline-flex;
+  align-items: baseline;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--p-content-background);
+  border: 1px solid var(--p-content-border-color);
+  font: 700 11px/1 var(--ts-mono);
+  align-items: center;
+}
+.ts-corner__count {
+  color: var(--ts-text);
+}
+.ts-corner__total {
+  color: var(--ts-muted);
+}
+.ts-corner__label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ts-muted);
+}
+.ts-corner__toggle {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ts-muted);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.ts-corner__inner.is-collapsed .ts-corner__toggle {
+  margin-left: 0;
+}
+.ts-corner__toggle:hover {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+
+/* =====================================================================
+   BANDA SCADENZE (sticky sotto l'header date)
+   layering: dl-corner(5) > dl-track(4); linee tratteggiate come OGGI (0)
+   ===================================================================== */
+.dl-track {
+  position: sticky;
+  top: var(--hdr-h);
+  z-index: 1;
+  background: var(--ts-card);
+  border-bottom: 1px solid var(--ts-border);
+  overflow: hidden;
+}
+
+/* bandierina: piena del colore progetto (--c), testo bianco */
+.dl-flag {
+  position: absolute;
+  height: 22px; /* = DEADLINE_FLAG_H */
+  width: 90px; /* ≈ DEADLINE_CHIP_W(96) − gap visivo */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--c);
+  color: #fff;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  transition:
+    filter 0.12s,
+    box-shadow 0.12s;
+}
+.dl-flag__pole {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 0;
+  height: 50px; /* aggancia la bandierina alla banda; la linea continua sotto */
+  border-left: 2px solid var(--c);
+}
+.dl-flag__code {
+  font: 700 10px/1 var(--ts-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dl-flag__date {
+  margin-left: auto;
+  font: 600 10px/1 var(--ts-mono);
+  opacity: 0.92;
+  white-space: nowrap;
+}
+.dl-flag__check {
+  font-size: 10px;
+}
+.dl-flag:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.28);
+  z-index: 3;
+}
+.dl-flag.is-passed {
+  opacity: 0.55;
+}
+.dl-flag.is-passed:hover {
+  opacity: 1;
+}
+.dl-flag.is-today {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.2);
+}
+.dl-flag.is-open {
+  box-shadow:
+    0 0 0 2px var(--ts-card),
+    0 0 0 4px var(--c);
+}
+.dl-flag:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+/* =====================================================================
+   POPOVER DETTAGLIO SCADENZA (ENTERPRISE & COMPACT)
+   ===================================================================== */
+
+.dl-pop {
+  display: flex;
+  flex-direction: column;
+  width: 17rem; /* Leggermente allargato per ospitare codice + nome progetto */
+  background: var(--p-content-background);
+  font-family: var(--ts-sans, system-ui, -apple-system, sans-serif);
+}
+
+.dl-pop__head {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ts-border);
+  background: color-mix(in srgb, var(--ts-card) 30%, transparent);
+}
+
+.dl-pop__head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* Wrapper Progetto nell'header */
+.dl-pop__project-wrapper {
+  display: flex;
+  align-items: baseline;
+  min-width: 0; /* Permette il troncamento del testo all'interno */
+  flex: 1;
+}
+
+.dl-pop__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 30%;
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+.dl-pop__code {
+  font: 700 10px/1 var(--ts-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ts-text);
+  flex-shrink: 0;
+}
+
+.dl-pop__project-sep {
+  font-size: 10px;
+  color: var(--ts-muted);
+  margin: 0 4px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.dl-pop__project-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ts-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dl-pop__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+    
+  /* Border radius proporzionale alla nuova micro-dimensione */
+  border-radius: 3px; 
+  
+  /* Font leggermente aumentato a 8px per l'accessibilità, ma compresso nel line-height */
+  font: 700 12px/1 var(--ts-mono); 
+  
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  
+  /* Opzionale: un leggero tracking (spazio tra lettere) migliora la leggibilità sui font piccoli */
+  letter-spacing: 0.02em; 
+  
+  /* Forza un'altezza massima geometrica se necessario */
+  height: 14px; 
+  
+  background: var(--ts-sub);
+  color: var(--ts-muted);
+}
+
+/* Le varianti colore rimangono pulite e invariate */
+.dl-pop__badge--today {
+  background: color-mix(in srgb, var(--p-red-500) 12%, transparent);
+  color: var(--p-red-600);
+}
+
+.dl-pop__badge--soon {
+  background: color-mix(in srgb, var(--ts-primary) 12%, transparent);
+  color: var(--ts-primary);
+}
+
+.dl-pop__badge--passed {
+  background: color-mix(in srgb, var(--ts-muted) 10%, transparent);
+  color: var(--ts-muted);
+}
+
+.dl-pop__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ts-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Griglia inferiore ultra-compatta */
+.dl-pop__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 8px 10px;
+  background: var(--p-content-background);
+}
+
+.dl-pop__grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dl-pop__key {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ts-muted);
+}
+
+.dl-pop__val {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ts-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+}
+
+.dl-pop__val--highlight {
+  font-family: var(--ts-mono);
+  font-weight: 600;
+}
+
+.dl-pop__count {
+  background: color-mix(in srgb, var(--ts-text) 8%, transparent);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--ts-mono);
+  font-weight: 600;
+}
+
+
+/* =====================================================================
+   FOCUS DA TASTIERA
+   ===================================================================== */
+.ts-corner__toggle:focus-visible,
+.ts-expand:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}
+

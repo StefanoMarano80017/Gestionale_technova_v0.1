@@ -1,0 +1,55 @@
+/* ── Contenitore radice ── */
+.rgh-root {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  border-top: 1px solid var(--p-surface-border);
+  border-bottom: 1px solid var(--p-surface-border);
+  background: color-mix(in srgb, var(--p-primary-color) 5%, var(--p-surface-panel));
+}
+
+.rgh-root.is-collapsed {
+  justify-content: center;
+  padding: 0;
+}
+
+/* ── Icona ruolo ── */
+.rgh-icon {
+  font-size: 11px;
+  color: var(--p-primary-color);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* ── Etichetta nome ruolo ── */
+.rgh-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--p-text-muted-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Badge conteggio dipendenti ── */
+.rgh-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--p-primary-color) 15%, transparent);
+  color: var(--p-primary-color);
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}

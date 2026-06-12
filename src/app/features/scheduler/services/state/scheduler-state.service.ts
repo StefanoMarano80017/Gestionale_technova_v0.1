@@ -7,8 +7,11 @@ import {
   Employee,
   PaginationState,
   Project,
+  ResourceSort,
   SchedulerRow,
+  SchedulerDisplayMode,
   SchedulerViewMode,
+  SCHEDULER_DEFAULT_PAGE_SIZE,
 } from '../../models/index';
 
 @Injectable({
@@ -35,11 +38,24 @@ export class SchedulerStateService {
 
   readonly hiddenResources$ = new BehaviorSubject<string[]>([]);
 
+  // Ordinamento risorse: dato di STATO (non di UI locale), così la pipeline lo
+  // applica PRIMA della paginazione e filtri/pagine rispettano l'ordine. Default: Carico ↓.
+  readonly resourceSort$ = new BehaviorSubject<ResourceSort>({ key: 'load', dir: 'desc' });
+
   readonly viewType$ = new BehaviorSubject<SchedulerViewMode>('day');
+
+  // Modalità di LAYOUT (ortogonale a viewType$): timeline Gantt vs calendario mensile.
+  readonly displayMode$ = new BehaviorSubject<SchedulerDisplayMode>('scheduler');
+
+  // Opzione di VISTA timeline: mostra/nascondi la banda scadenze progetto.
+  readonly showDeadlines$ = new BehaviorSubject<boolean>(false);
+
+  // Risorsa focalizzata nella vista calendario (null → default alla prima riga).
+  readonly calendarResourceName$ = new BehaviorSubject<string | null>(null);
 
   readonly pagination$ = new BehaviorSubject<PaginationState>({
     first: 0,
-    rows: 10,
+    rows: SCHEDULER_DEFAULT_PAGE_SIZE,
   });
 
   readonly dateRange$ = new BehaviorSubject<DateRange>(this.getCurrentMonthRange());
@@ -82,6 +98,22 @@ export class SchedulerStateService {
 
   updateViewType(type: SchedulerViewMode) {
     this.viewType$.next(type);
+  }
+
+  updateResourceSort(sort: ResourceSort) {
+    this.resourceSort$.next(sort);
+  }
+
+  updateDisplayMode(mode: SchedulerDisplayMode) {
+    this.displayMode$.next(mode);
+  }
+
+  updateShowDeadlines(show: boolean) {
+    this.showDeadlines$.next(show);
+  }
+
+  setCalendarResource(resourceName: string | null) {
+    this.calendarResourceName$.next(resourceName);
   }
 
   updatePagination(first: number, rows: number) {

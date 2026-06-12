@@ -1,0 +1,29 @@
+<!-- =================================================================== -->
+<!-- CALENDARIO: pill compatta a larghezza piena dentro la cella-giorno   -->
+<!-- =================================================================== -->
+@if (isHoliday) {
+  <!-- FERIE -->
+  <div
+    class="calendar-chip flex items-center gap-1 px-1.5 bg-[var(--p-content-background)] text-[var(--p-text-color-secondary)] border border-[var(--p-surface-border)]"
+  >
+    <i class="pi pi-sun shrink-0" style="font-size: 0.7rem"></i>
+    <span class="truncate text-[11px] font-medium">Ferie</span>
+  </div>
+} @else {
+  <!-- TASK — il click bubbla al contenitore, che apre il popover di GIORNATA
+       (dettaglio aggregato di tutti i log della data). -->
+  <div
+    class="calendar-chip flex justify-between items-center gap-1 px-1.5 cursor-pointer text-white"
+    [style.background]="task.layout.color"
+  >
+    <div class="flex gap-1 items-center">
+      <i class="pi shrink-0" [ngClass]="taskIcon" style="font-size: 0.7rem"></i>
+      <span class="truncate text-[11px] font-medium">
+        {{ task.ORName }}
+      </span>
+    </div>
+    <span class="text-[10px] font-mono shrink-0">
+      {{ hours }}h
+    </span>
+  </div>
+}

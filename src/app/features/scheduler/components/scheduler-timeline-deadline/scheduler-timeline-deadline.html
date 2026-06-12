@@ -1,0 +1,101 @@
+@if (deadlineBand(); as band) {
+  <div class="ts-corner" [style.height.px]="band.height">
+    <div class="ts-corner__inner" [class.is-collapsed]="isSidebarCollapsed">
+      @if (!isSidebarCollapsed) {
+        <div class="ts-corner__kpi" title="Scadenze totali in questa vista">
+          <i class="pi pi-flag text-[8px] mr-1"></i>
+          <span class="ts-corner__count">{{ band.items.length }}</span>
+        </div>
+        <span class="ts-corner__label">Deadline</span>
+      }
+
+      <button
+        type="button"
+        class="ts-corner__toggle"
+        (click)="CloseDeadlineSig()"
+        [attr.aria-label]="
+          isSidebarCollapsed ? 'Espandi colonna risorse' : 'Comprimi colonna risorse'
+        "
+        [title]="isSidebarCollapsed ? 'Espandi colonna risorse' : 'Comprimi colonna risorse'"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="dl-track" [style.height.px]="band.height">
+    @for (d of band.items; track d.id) {
+      <button
+        type="button"
+        class="dl-flag"
+        [class.is-passed]="d.passed"
+        [class.is-today]="d.isToday"
+        [class.is-open]="openDeadlineId() === d.id"
+        [style.left.px]="d.x"
+        [style.top.px]="dlFlagTop(d.level)"
+        [style.--c]="d.color"
+        (click)="dlPop.toggle($event)"
+        [attr.aria-label]="
+          d.code + ' — ' + d.label + ', scade ' + (d.date | date: 'd MMMM yyyy' : '' : 'it-IT')
+        "
+      >
+        <span class="dl-flag__pole"></span>
+        <span class="dl-flag__code">{{ d.code }}</span>
+        <span class="dl-flag__date">{{ d.date | date: 'dd/MM' }}</span>
+        @if (d.passed) {
+          <i class="pi pi-check dl-flag__check"></i>
+        }
+      </button>
+
+      <p-popover
+        #dlPop
+        styleClass="shadow-2xl overflow-hidden"
+        (onShow)="openDeadlineId.set(d.id)"
+        (onHide)="openDeadlineId.set(null)"
+      >
+        <div class="dl-pop">
+          <!-- Header Enterprise pulito (senza bordo sinistro) -->
+          <div class="dl-pop__head">
+            <div class="dl-pop__head-top">
+              <div class="dl-pop__project-wrapper">
+                <!-- Dot colorato opzionale per il codice/progetto -->
+                <span class="dl-pop__swatch" [style.background]="d.color"></span>
+                <span class="dl-pop__project-name" [title]="d.projectName">{{
+                  d.projectName
+                }}</span>
+              </div>
+            </div>
+            <h3 class="dl-pop__label" [title]="d.label">{{ d.label }}</h3>
+          </div>
+
+          <!-- Griglia Metadati Ridotta (Ora 1x2 ancora più compatta) -->
+          <div class="dl-pop__grid">
+            <div class="dl-pop__grid-item">
+              <span class="dl-pop__key">Scadenza</span>
+              <span class="dl-pop__val dl-pop__val--highlight">
+                <i class="pi pi-calendar text-[10px] mr-1 opacity-60"></i
+                >{{ d.date | date: 'dd MMM yyyy' : '' : 'it-IT' }}
+              </span>
+            </div>
+            <div class="dl-pop__grid-item">
+              <span class="dl-pop__key">Task Attivi</span>
+              <span class="dl-pop__val">
+                <span class="dl-pop__count">{{ d.taskCount }}</span>
+              </span>
+            </div>
+            <div class="dl-pop__grid-item">
+              <span
+                class="dl-pop__badge"
+                [class.dl-pop__badge--today]="d.isToday"
+                [class.dl-pop__badge--soon]="d.urgency === 'soon'"
+                [class.dl-pop__badge--passed]="d.passed"
+              >
+                {{ deadlineStatus(d) }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </p-popover>
+    }
+  </div>
+}

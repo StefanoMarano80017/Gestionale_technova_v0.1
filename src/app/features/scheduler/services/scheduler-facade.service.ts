@@ -1,17 +1,22 @@
 import { inject, Injectable } from '@angular/core';
-import { combineLatest, map, Observable } from 'rxjs';
+import { combineLatest, map, Observable, shareReplay } from 'rxjs';
 
 import { SchedulerStateService } from './state/scheduler-state.service';
 import { SchedulerLayoutService } from './layout/scheduler-layout.service';
 import { SchedulerPipelineService } from './pipelines/scheduler-pipeline.service';
+import { SchedulerDomainService } from './domain/scheduler-domain.service';
 
 import {
+  CalendarMonthViewModel,
   SchedulerRow,
   SchedulerRowViewModel,
+  SchedulerDisplayMode,
   SchedulerViewMode,
   Project,
+  ProjectMilestone,
   Employee,
   ActivePanelType,
+  ResourceSort,
 } from '../models/index';
 
 @Injectable({
@@ -21,6 +26,7 @@ export class SchedulerFacadeService {
   private readonly state = inject(SchedulerStateService);
   private readonly layout = inject(SchedulerLayoutService);
   private readonly pipeline = inject(SchedulerPipelineService);
+  private readonly domain = inject(SchedulerDomainService);
 
   // OBSERVABLE UI
   readonly activePanel$ = this.state.activePanel$.asObservable();
@@ -35,16 +41,41 @@ export class SchedulerFacadeService {
     this.state.pagination$,
     this.state.dateRange$,
     this.state.viewType$,
+    this.state.resourceSort$,
   ]).pipe(
-    map(([rows, employees, projects, pagination, range, viewType]) =>
-      this.pipeline.build(rows, employees, projects, pagination, range, viewType),
+    map(([rows, employees, projects, pagination, range, viewType, sort]) =>
+      this.pipeline.build(rows, employees, projects, pagination, range, viewType, sort),
     ),
+    // Una sola esecuzione della pipeline condivisa tra tutti i subscriber
+    // (container, paginator, selectedResource$).
+    shareReplay({ bufferSize: 1, refCount: true }),
   );
 
   readonly projects$ = this.state.projects$;
   readonly employees$ = this.state.employees$;
   readonly selectedProjects$ = this.state.selectedProjects$;
   readonly selectedEmployees$ = this.state.selectedEmployees$;
+  readonly resourceSort$ = this.state.resourceSort$.asObservable();
+
+  // -----------------------------------
+  // VISTA CALENDARIO (mono-risorsa)
+  // -----------------------------------
+  readonly displayMode$ = this.state.displayMode$.asObservable();
+  readonly showDeadlines$ = this.state.showDeadlines$.asObservable();
+  readonly calendarResourceName$ = this.state.calendarResourceName$.asObservable();
+
+  // Stream dedicato: indipendente dalla geometria/paginazione del Gantt.
+  readonly calendarViewModel$: Observable<CalendarMonthViewModel> = combineLatest([
+    this.state.rawRows$,
+    this.state.calendarResourceName$,
+    this.state.selectedProjects$,
+    this.state.dateRange$,
+  ]).pipe(
+    map(([rows, name, projects, range]) =>
+      this.pipeline.buildCalendar(rows, name, projects, range),
+    ),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
 
   // Inizializzazione risorsa selezionata
   readonly selectedResource$: Observable<SchedulerRowViewModel | null> = combineLatest([
@@ -57,6 +88,17 @@ export class SchedulerFacadeService {
   // -----------------------------------
   getProjectColor(projectName: string) {
     return this.layout.generateProjectColor(projectName);
+  }
+
+  // -----------------------------------
+  // PROJECT DEADLINES (sola lettura — dato di dominio, non stato di UI)
+  // -----------------------------------
+  getProjectMilestones(): ProjectMilestone[] {
+    return this.domain.getProjectMilestones();
+  }
+
+  setShowDeadlines(show: boolean) {
+    this.state.updateShowDeadlines(show);
   }
 
   // -----------------------------------
@@ -96,6 +138,52 @@ export class SchedulerFacadeService {
 
   updateViewType(type: SchedulerViewMode) {
     this.state.updateViewType(type);
+  }
+
+  updateResourceSort(sort: ResourceSort) {
+    this.state.updateResourceSort(sort);
+  }
+
+  // -----------------------------------
+  // CALENDAR CONTROLS
+  // -----------------------------------
+  setDisplayMode(mode: SchedulerDisplayMode) {
+    this.state.updateDisplayMode(mode);
+  }
+
+  setCalendarResource(resourceName: string | null) {
+    this.state.setCalendarResource(resourceName);
+  }
+
+  /** Naviga di un mese (delta -1/+1) snappando il dateRange a primo/ultimo giorno. */
+  shiftCalendarMonth(delta: number) {
+    const current = this.state.dateRange$.value.start;
+    const start = new Date(current.getFullYear(), current.getMonth() + delta, 1);
+    const end = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+    this.state.updateDateRange({ start, end });
+  }
+
+  calendarPrevMonth() {
+    this.shiftCalendarMonth(-1);
+  }
+
+  calendarNextMonth() {
+    this.shiftCalendarMonth(1);
+  }
+
+  calendarToday() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), 1);
+    const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    this.state.updateDateRange({ start, end });
+  }
+
+  /** Salta direttamente al mese/anno scelto dal datepicker, snappando il dateRange. */
+  setCalendarMonth(date: Date) {
+    if (!date) return;
+    const start = new Date(date.getFullYear(), date.getMonth(), 1);
+    const end = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+    this.state.updateDateRange({ start, end });
   }
 
   // -----------------------------------

@@ -1,0 +1,6 @@
+// Aggregatore dei mixin/placeholder. I componenti possono fare:
+//   @use 'abstracts' as m;   // grazie a includePaths: ['src/styles']
+// e poi @include m.field-base, @include m.mono, ecc.
+@forward "forms";
+@forward "layout";
+@forward "typography";

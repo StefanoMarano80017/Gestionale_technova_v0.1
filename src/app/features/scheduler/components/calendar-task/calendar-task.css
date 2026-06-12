@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* Variante CALENDARIO: pill compatta a larghezza piena, in flusso nella cella
+   (niente posizionamento assoluto). Altezza ridotta per impilarne fino a 3. */
+.calendar-chip {
+  height: 20px;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  line-height: 1;
+  transition: filter 0.15s;
+}
+
+.calendar-chip:hover {
+  filter: brightness(1.08);
+}
+
+/* I tagli ai bordi indicano la continuazione di un task multi-giorno.
+   Override più specifico della regola .radius-*-cut globale (che userebbe il
+   raggio 999px della pill timeline); il seam tratteggiato ::before/::after
+   resta ereditato e fa da indicatore di continuità. */
+.calendar-chip.radius-left-cut {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+}
+
+.calendar-chip.radius-right-cut {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
+}
+
+.calendar-chip.radius-all-cut {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}

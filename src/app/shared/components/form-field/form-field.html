@@ -1,0 +1,21 @@
+@if (label) {
+  <label class="app-field__label" [attr.for]="fieldId">
+    {{ label }}
+    @if (required) {
+      <span class="app-field__req" aria-hidden="true">*</span>
+    }
+  </label>
+}
+
+<div class="app-field__control">
+  <ng-content />
+</div>
+
+@if (hasError) {
+  <p class="app-field__error" role="alert">
+    <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+    <span>{{ errorMessage }}</span>
+  </p>
+} @else if (hint) {
+  <p class="app-field__hint">{{ hint }}</p>
+}

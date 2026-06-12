@@ -1,0 +1,34 @@
+// =====================================================================
+// TIPOGRAFIA — scala unica per font, dimensioni e pesi.
+//
+// L'audit ha trovato 9 dimensioni diverse (9 / 9.5 / 10 / 10.5 / 11 / 12 /
+// 12.5 / 13 / 15px) + un 5px nel badge deadline: ridotte a 6 step.
+// I valori .5px e il 5px si agganceranno allo step vicino quando i
+// componenti secondari verranno migrati (fuori dall'ambito attuale).
+//
+// font-family unificata: prima esisteva in 3 varianti hardcoded
+// (ui-sans-serif…) più var(--ts-mono): ora un solo --font-sans + --font-mono.
+// =====================================================================
+:root {
+  // Famiglie
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "IBM Plex Mono", "SFMono-Regular", "Menlo", monospace;
+
+  // Scala dimensioni (6 step: xs / sm / base / lg / xl / 2xl)
+  --font-size-xs: 9px;
+  --font-size-sm: 10px;
+  --font-size-base: 11px; // dimensione più usata (label/badge)
+  --font-size-lg: 12px;
+  --font-size-xl: 13px;
+  --font-size-2xl: 15px;
+
+  // Pesi (uniforma "bold" → 700)
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600; // peso più ricorrente
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  // Line-height
+  --line-1: 1;
+  --line-snug: 1.3;
+}

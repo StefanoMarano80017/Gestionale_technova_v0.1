@@ -1,0 +1,13 @@
+<span class="app-avatar" [attr.data-size]="size" [class.app-avatar--selected]="selected">
+  @if (imageUrl) {
+    <img class="app-avatar__img" [src]="imageUrl" [alt]="name || ''" />
+  } @else {
+    <span class="app-avatar__initials">{{ initials }}</span>
+  }
+  @if (status) {
+    <span class="app-avatar__status" [attr.data-status]="status" [attr.title]="status"></span>
+  }
+</span>
+@if (showName && name) {
+  <span class="app-avatar__name" [class.app-avatar__name--selected]="selected">{{ name }}</span>
+}

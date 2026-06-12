@@ -1,0 +1,65 @@
+// AppFormFieldComponent — ViewEncapsulation.None.
+// Mixin condivisi del design system (path corto via includePaths: ['src/styles']).
+@use 'abstracts' as m;
+
+.app-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.app-field__label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+.app-field__req {
+  color: var(--color-danger-500);
+}
+
+.app-field__control {
+  display: flex;
+  flex-direction: column;
+}
+
+// Controllo nativo proiettato, marcato con la direttiva appInput.
+.app-input {
+  @include m.field-base;
+  width: 100%;
+  cursor: text;
+}
+.app-input:focus-visible {
+  @include m.field-focus;
+}
+.app-input:disabled {
+  @include m.field-disabled;
+}
+
+// Stato error: cascata sul controllo (bordo + anello danger).
+.app-field--error .app-input {
+  @include m.field-error;
+}
+
+.app-field__hint {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+}
+.app-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-danger-500);
+
+  i {
+    font-size: var(--font-size-base);
+  }
+}

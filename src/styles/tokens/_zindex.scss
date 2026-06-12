@@ -1,0 +1,16 @@
+// =====================================================================
+// Z-INDEX — scala semantica.
+//
+// Sostituisce i magic number 0/1/2/3/4/5/20 sparsi. I nomi seguono il
+// commento di layering di scheduler-timeline:
+//   corner(5) > header(4) > resource(3) > today-line(1) > track/bars(0)
+// con un livello "overlay" per empty-state / elementi flottanti.
+// =====================================================================
+:root {
+  --z-base: 0; // track, bande, barre
+  --z-today: 1; // linea "oggi" / scadenze
+  --z-resource: 3; // colonna risorse congelata
+  --z-header: 4; // header date congelato
+  --z-corner: 5; // angolo congelato (KPI + toggle)
+  --z-overlay: 20; // empty-state, elementi flottanti
+}

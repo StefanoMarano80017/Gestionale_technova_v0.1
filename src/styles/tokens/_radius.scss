@@ -1,0 +1,17 @@
+// =====================================================================
+// BORDER-RADIUS — scala unica.
+//
+// L'audit ha trovato 4 / 5 / 6 / 7 / 8 / 10 / 16px + 999px + 50%.
+// Il valore canonico dei controlli è 7px (ex --ts-radius della toolbar):
+// diventa --radius-md. Il 6px sparso (toggle/kpi/minimap) e il 16px
+// (task chip) andranno ricondotti alla scala in fase di migrazione
+// dei secondari (fuori dall'ambito attuale).
+// =====================================================================
+:root {
+  --radius-sm: 5px;
+  --radius-md: 7px; // canonico controlli (= ex --ts-radius)
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+}

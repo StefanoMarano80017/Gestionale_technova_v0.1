@@ -1,0 +1,26 @@
+// =====================================================================
+// SPACING — scala a base 4px.
+//
+// L'audit mostra spacing fuori griglia (3 / 5 / 7 / 9 / 11 / 13px, 0.7px)
+// mescolato ai multipli di 4. Qui definiamo SOLO i token della scala:
+// le classi utility (.mt-{n}/.px-{n}) NON vengono generate perché il
+// progetto include già Tailwind v4 + PrimeFlex che le forniscono.
+// I numeri seguono la convenzione Tailwind (n = px / 4).
+// =====================================================================
+:root {
+  --spacing-0: 0;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+
+  // Alias semantici (per leggibilità nei componenti)
+  --spacing-xs: var(--spacing-1); // 4px
+  --spacing-sm: var(--spacing-2); // 8px
+  --spacing-md: var(--spacing-3); // 12px
+  --spacing-lg: var(--spacing-4); // 16px
+  --spacing-xl: var(--spacing-6); // 24px
+}

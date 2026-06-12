@@ -1,0 +1,56 @@
+@if (minimap) {
+  <div
+    class="ts-mini"
+    role="scrollbar"
+    aria-orientation="horizontal"
+    aria-label="Mini-mappa densità attività (pagina corrente)"
+    [style.height.px]="height"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
+    <div class="ts-mini__hist">
+      @for (bk of minimap.buckets; track bk.index) {
+        <div
+          class="ts-mini__bar heat-{{ bk.heat }}"
+          [style.height.%]="bk.norm * 100"
+          [attr.data-count]="bk.count"
+          [title]="bk.count + (bk.count === 1 ? ' task' : ' task totali')"
+        ></div>
+      }
+    </div>
+
+    @for (tick of minimap.monthTicks; track tick.fraction) {
+      <div class="ts-mini__tick" [style.left.%]="tick.fraction * 100">{{ tick.label }}</div>
+    }
+
+    @if (minimap.todayFraction !== null) {
+      <div class="ts-mini__today" [style.left.%]="minimap.todayFraction * 100"></div>
+    }
+
+    @for (dl of minimap.deadlines; track dl.id) {
+      <div
+        class="ts-mini__deadline"
+        [class.is-passed]="dl.passed"
+        [style.left.%]="dl.fraction * 100"
+        [style.--c]="dl.color"
+        [title]="dl.label + ' — ' + dl.projectName"
+      ></div>
+    }
+
+    <div class="ts-mini__view" [style.left.%]="viewLeftPct" [style.width.%]="viewWidthPct"></div>
+
+    <!-- nascondi (stopPropagation: non far scattare il seek) -->
+    <button
+      type="button"
+      class="ts-mini__hide"
+      (pointerdown)="$event.stopPropagation()"
+      (click)="hide.emit()"
+      aria-label="Nascondi mini-mappa"
+      title="Nascondi mini-mappa"
+    >
+      <i class="pi pi-times"></i>
+    </button>
+  </div>
+}

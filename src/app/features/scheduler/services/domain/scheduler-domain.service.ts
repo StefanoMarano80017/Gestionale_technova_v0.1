@@ -1,10 +1,20 @@
 import { Injectable } from '@angular/core';
-import { SchedulerRow, SchedulerTaskData } from '../../models/index';
+import {
+  MOCK_PROJECT_MILESTONES,
+  ProjectMilestone,
+  SchedulerRow,
+  SchedulerTaskData,
+} from '../../models/index';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SchedulerDomainService {
+  /** Scadenze progetto in SOLA LETTURA (dato di dominio, nessuno store di UI). */
+  getProjectMilestones(): ProjectMilestone[] {
+    return MOCK_PROJECT_MILESTONES;
+  }
+
   filterByProjects(rows: SchedulerRow[], projects: { name: string }[]): SchedulerRow[] {
     if (!projects.length) return rows;
 

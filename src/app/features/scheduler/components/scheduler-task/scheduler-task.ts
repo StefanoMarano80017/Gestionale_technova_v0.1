@@ -6,23 +6,34 @@ import { PopoverModule } from 'primeng/popover';
 
 import { SchedulerTaskViewModel } from '../../models/index';
 
+/**
+ * Task della vista SCHEDULER (timeline/Gantt): pill posizionata in assoluto
+ * su `left`/`width`, con switch full/compact/minimal pilotato dalla larghezza.
+ * Possiede il popover di DETTAGLIO SINGOLO TASK (apertura al click sulla pill).
+ *
+ * La variante calendario vive in `app-calendar-task` / `app-calendar-day-tasks`
+ * dove il popover è invece relativo all'intera GIORNATA.
+ */
 @Component({
   selector: 'app-scheduler-task',
   standalone: true,
-  imports: [CommonModule, ChipModule, PopoverModule],
+  imports: [
+    CommonModule, 
+    ChipModule, 
+    PopoverModule
+  ],
   templateUrl: './scheduler-task.html',
   styleUrl: './scheduler-task.css',
 })
 export class SchedulerTask {
   // Usiamo l'interfaccia centralizzata
-  @Input() task!: SchedulerTaskViewModel;
-
-  @Input() left: number = 0;
-  @Input() width: number = 100;
-  @Input() selected: boolean = false;
+  @Input() task!:    SchedulerTaskViewModel;
+  @Input() left:     number       = 0;
+  @Input() width:    number       = 100;
+  @Input() selected: boolean      = false;
 
   getViewMode(width: number): 'full' | 'compact' | 'minimal' {
-    if (width > 160) return 'full';
+    if (width > 280) return 'full';
     if (width > 110) return 'compact';
     return 'minimal';
   }

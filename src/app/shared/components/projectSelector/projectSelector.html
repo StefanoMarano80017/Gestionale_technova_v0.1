@@ -1,0 +1,127 @@
+<!-- =========================
+     MULTI MODE (FILTER)
+========================= -->
+@if (mode === 'multi') {
+  <button
+    type="button"
+    [class]="filterActive ? 'ts-pill ts-pill--on' : 'ts-pill'"
+    (click)="togglePop($event)"
+    aria-label="Filtra per progetti"
+    aria-haspopup="listbox"
+  >
+    <span class="ts-pill__body">
+      <i class="fa-solid fa-folder ts-pill__lead" [class.ts-on]="filterActive"></i>
+      <span class="ts-pill__label">Progetti</span>
+      <span class="ts-badge" [class.ts-badge--on]="filterActive">{{ badge }}</span>
+      <i class="fa-solid fa-chevron-down ts-pill__caret" [class.ts-on]="filterActive"></i>
+    </span>
+  </button>
+
+  <p-popover #pop styleClass="pop-filter" appendTo="body">
+    <div class="pop" role="listbox" aria-label="Filtra per progetti">
+      <div class="pop-head">
+        <span class="t">PROGETTI · {{ selected.length }}/{{ projects.length }}</span>
+        <button type="button" class="clr" (click)="clear()">Reset</button>
+      </div>
+
+      <div class="pop-list">
+        @for (project of projects; track project.id) {
+          <div
+            class="opt"
+            [class.sel]="isSelected(project)"
+            (click)="toggle(project)"
+            role="option"
+            [attr.aria-selected]="isSelected(project)"
+            tabindex="0"
+            (keydown.enter)="toggle(project)"
+            (keydown.space)="$event.preventDefault(); toggle(project)"
+          >
+            <span class="cb"></span>
+            <span class="dot" [style.background]="projectColor(project)"></span>
+            <span class="nm">{{ project.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </p-popover>
+}
+
+<!-- =========================
+     SINGLE MODE (STEPPER)
+========================= -->
+@if (mode === 'single') {
+  <div class="ts-stepper">
+    <!-- LEFT -->
+    <button
+      type="button"
+      class="ts-stepper__arrow"
+      [disabled]="projects.length < 2"
+      (click)="onPrev()"
+      aria-label="Progetto precedente"
+    >
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <!-- CENTER SELECT -->
+    <button
+      type="button"
+      class="ts-stepper__select-btn"
+      [disabled]="!projects.length"
+      (click)="togglePop($event)"
+      aria-haspopup="listbox"
+      [attr.aria-label]="'Progetto: ' + (active?.name || 'Nessuno')"
+    >
+      @if (active) {
+        <span class="ts-stepper__body">
+          <span class="dot" [style.background]="projectColor(active)"></span>
+          <span class="code">{{ active.code }}</span>
+          <span class="ts-stepper__label">{{ active.name }}</span>
+        </span>
+      } @else {
+        <span class="ts-stepper__placeholder">Progetto</span>
+      }
+
+      <i class="fa-solid fa-chevron-down ts-stepper__caret-icon"></i>
+    </button>
+
+    <!-- RIGHT -->
+    <button
+      type="button"
+      class="ts-stepper__arrow"
+      [disabled]="projects.length < 2"
+      (click)="onNext()"
+      aria-label="Progetto successivo"
+    >
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- POP SINGLE -->
+  <p-popover #pop styleClass="pop-filter" appendTo="body">
+    <div class="pop" role="listbox" aria-label="Seleziona progetto">
+      <div class="pop-head">
+        <span class="t">PROGETTO · {{ active ? 1 : 0 }}/{{ projects.length }}</span>
+      </div>
+
+      <div class="pop-list">
+        @for (project of projects; track project.id) {
+          <div
+            class="opt"
+            [class.sel]="isActive(project)"
+            (click)="setActive(project)"
+            role="option"
+            [attr.aria-selected]="isActive(project)"
+            tabindex="0"
+            (keydown.enter)="setActive(project)"
+            (keydown.space)="$event.preventDefault(); setActive(project)"
+          >
+            <span class="cb cb--radio"></span>
+            <span class="dot" [style.background]="projectColor(project)"></span>
+            <span class="code">{{ project.code }}</span>
+            <span class="nm">{{ project.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </p-popover>
+}

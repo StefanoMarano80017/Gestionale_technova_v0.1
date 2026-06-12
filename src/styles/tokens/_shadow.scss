@@ -1,0 +1,13 @@
+// =====================================================================
+// OMBRE — scala unica.
+//
+// L'audit ha trovato ombre one-off (0 1px 2px / 0 2px 4px / 0 3px 8px /
+// 0 8px 30px) con opacità leggermente diverse. Normalizzate in 4 livelli.
+// I valori rgb(0 0 0 / …) sono costanti nei due temi (come l'attuale).
+// =====================================================================
+:root {
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.18);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.15);
+  --shadow-lg: 0 3px 8px rgb(0 0 0 / 0.28);
+  --shadow-popover: 0 8px 30px rgba(20, 26, 38, 0.16);
+}

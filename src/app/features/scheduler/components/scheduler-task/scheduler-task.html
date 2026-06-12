@@ -1,16 +1,20 @@
+<!-- =================================================================== -->
+<!-- TIMELINE (Gantt): pill posizionata in assoluto su left/width         -->
+<!-- =================================================================== -->
 <div
   class="task-chip-wrapper"
   [class.selected]="selected"
   [style.left.px]="left"
   [style.width.px]="width"
 >
-
   <!-- FERIE -->
   <p-chip
     *ngIf="isHoliday"
-    class="w-full h-full rounded-1 overflow-hidden cursor-default mt-1
-           bg-[var(--p-content-background)]
-           text-[var(--p-text-color-secondary)]"
+    class="w-full 
+           h-full overflow-hidden cursor-default mt-1
+           !bg-[var(--p-content-background)]
+           text-[var(--p-text-color-secondary)]
+           border border-[var(--p-surface-border)]"
     [ngClass]="{
       'radius-left-cut': task.layout.isClampedStart,
       'radius-right-cut': task.layout.isClampedEnd,
@@ -18,13 +22,13 @@
   >
     <div class="flex justify-between items-center w-full px-1 gap-1">
       <div class="flex gap-2 items-center">
-        <i class="pi pi-sun text-xs"></i>
+        <i class="fa-solid fa-sun text-xs"></i>
         <span class="truncate">Ferie</span>
       </div>
 
       <span class="chip-time truncate text-[var(--p-text-muted-color)]">
         {{ task.start | date: 'dd/MM' }}
-        <i class="pi pi-arrow-right text-[10px]" style="font-size: 0.5rem"></i>
+        <i class="fa-solid fa-chevron-right text-[10px]" style="font-size: 0.5rem"></i>
         {{ task.end | date: 'dd/MM' }}
       </span>
     </div>
@@ -59,17 +63,17 @@
 
           <span class="text-[11px] text-white">
             {{ task.start | date: 'dd/MM' }}
-            <i class="pi pi-arrow-right text-[10px]" style="font-size: 0.7rem"></i>
+            <i class="fa-solid fa-arrow-right text-[10px]" style="font-size: 0.7rem"></i>
             {{ task.end | date: 'dd/MM' }}
           </span>
         </ng-container>
 
         <!-- COMPACT -->
         <ng-container *ngSwitchCase="'compact'">
-          <div class="flex gap-2 items-center min-w-0">
+          <div class="flex gap-2 items-center min-w-0 text-white">
             <i class="pi" [ngClass]="taskIcon" style="font-size: 0.7rem"></i>
 
-            <span class="chip-title truncate text-[var(--p-text-color)]">
+            <span class="chip-title truncate ">
               {{ task.ORName }} / {{ task.TaskName }}
             </span>
           </div>
@@ -77,7 +81,7 @@
 
         <!-- MINIMAL -->
         <ng-container *ngSwitchCase="'minimal'">
-          <div class="flex items-center justify-center w-full">
+          <div class="flex items-center justify-center w-full  text-white">
             <i class="pi" [ngClass]="taskIcon" style="font-size: 0.8rem"></i>
           </div>
         </ng-container>
@@ -85,95 +89,96 @@
       </ng-container>
     </div>
   </p-chip>
+</div>
 
-  <p-popover #op styleClass="shadow-2xl border-1 overflow-hidden">
-    <div class="flex flex-col w-80 bg-[var(--p-surface-0)] text-[var(--p-text-color)]">
+<!-- =================================================================== -->
+<!-- DETTAGLIO SINGOLO TASK: popover proprio della vista SCHEDULER        -->
+<!-- (nel calendario il popover è invece relativo alla GIORNATA).         -->
+<!-- =================================================================== -->
+<p-popover #op styleClass="shadow-2xl overflow-hidden">
+  <div class="flex flex-col w-80 bg-[var(--p-content-background)] text-white">
 
-      <!-- HEADER -->
-      <div
-        class="relative p-4 border-b border-[var(--p-surface-border)]"
-        [style.border-left]="'4px solid ' + task.layout.color"
-      >
-        <div class="flex justify-between items-baseline gap-2 mb-2">
-          <div>
-            <i class="pi" [ngClass]="taskIcon" [style.color]="task.layout.color"></i>
+    <!-- HEADER -->
+    <div
+      class="relative p-4 border-b border-[var(--p-surface-border)]"
+      [style.border-left]="'4px solid ' + task.layout.color"
+    >
+      <div class="flex justify-between items-baseline gap-2 mb-2">
+        <div>
+          <i class="pi" [ngClass]="taskIcon" [style.color]="task.layout.color"></i>
 
-            <span class="text-[11px] font-black uppercase tracking-[0.15em]
-                         text-[var(--p-text-muted-color)]">
-              {{ task.taskCategory || 'General Task' }}
-            </span>
-          </div>
-
-          <span class="text-base font-bold text-[var(--p-text-color)]">
-            {{ totalHours }}h
+          <span class="text-[11px] font-black uppercase tracking-[0.15em]
+                       text-[var(--p-text-muted-color)]">
+            {{ task.taskCategory || 'General Task' }}
           </span>
         </div>
 
-        <div class="flex flex-col gap-0.5">
-          <h4 class="text-[11px] text-[var(--p-text-muted-color)] font-medium">
-            {{ task.ProjectName }}
-          </h4>
-
-          <h3 class="text-base font-bold text-[var(--p-text-color)]">
-            {{ task.ORName }}
-            <span class="text-[var(--p-text-muted-color)] mx-1">/</span>
-            {{ task.TaskName }}
-          </h3>
-        </div>
-
-        <div class="flex items-start gap-2 text-[11px] mt-3
-                    text-[var(--p-text-muted-color)] font-mono">
-          <i class="pi pi-calendar-minus text-xs"></i>
-
-          <span>{{ task.start | date: 'dd MMM' : '' : 'it-IT' }}</span>
-          <span class="opacity-40">—</span>
-          <span>{{ task.end | date: 'dd MMM yyyy' : '' : 'it-IT' }}</span>
-        </div>
+        <span class="text-base font-bold text-[var(--p-text-color)]">
+          {{ totalHours }}h
+        </span>
       </div>
 
-      <!-- BODY -->
-      <div class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest
-                  border-b border-[var(--p-surface-border)]
-                  text-[var(--p-text-muted-color)]">
-        Time logs
+      <div class="flex flex-col gap-0.5">
+        <h4 class="text-[11px] text-[var(--p-text-muted-color)] font-medium">
+          {{ task.ProjectName }}
+        </h4>
+
+        <h3 class="text-base font-bold text-[var(--p-text-color)]">
+          {{ task.ORName }}
+          <span class="text-[var(--p-text-muted-color)] mx-1">/</span>
+          {{ task.TaskName }}
+        </h3>
       </div>
 
-      <div class="max-h-64 overflow-y-auto bg-[var(--p-content-background)] custom-scrollbar">
-
-        <div *ngIf="task.dailyLogs?.length; else emptyState">
-
-          <div
-            *ngFor="let log of task.dailyLogs"
-            class="flex items-center justify-between px-4 py-2.5
-                   border-b border-[var(--p-surface-border)]
-                   hover:bg-[var(--p-content-hover-background)] transition-colors"
-          >
-            <div class="flex flex-col">
-              <span class="text-[15px] font-medium text-[var(--p-text-color)]">
-                {{ log.date | date: 'dd MMMM' : '' : 'it-IT' }}
-              </span>
-
-              <span class="text-[10px] text-[var(--p-text-muted-color)]">
-                {{ log.date | date: 'EEEE' : '' : 'it-IT' | titlecase }}
-              </span>
-            </div>
-
-            <div class="font-mono text-xs font-bold text-[var(--p-text-color-secondary)]">
-              {{ log.hours }}h
-            </div>
-          </div>
-
-        </div>
-
-        <ng-template #emptyState>
-          <div class="p-8 text-center text-xs italic opacity-40
-                      text-[var(--p-text-muted-color)]">
-            Nessun log ore registrato
-          </div>
-        </ng-template>
-
+      <div class="flex items-start gap-2 text-[11px] mt-3 text-[var(--p-text-muted-color)] font-mono">
+        <i class="fa fa-calendar text-xs"></i>
+        <span>{{ task.start | date: 'dd MMM' : '' : 'it-IT' }}</span>
+        <span class="opacity-40">—</span>
+        <span>{{ task.end | date: 'dd MMM yyyy' : '' : 'it-IT' }}</span>
       </div>
     </div>
-  </p-popover>
 
-</div>
+    <!-- BODY -->
+    <div class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest
+                border-b border-[var(--p-surface-border)]
+                text-[var(--p-text-muted-color)]">
+      Time logs
+    </div>
+
+    <div class="max-h-64 overflow-y-auto  custom-scrollbar">
+
+      <div *ngIf="task.dailyLogs?.length; else emptyState">
+
+        <div
+          *ngFor="let log of task.dailyLogs"
+          class="flex items-center justify-between px-4 py-2.5
+                 border-b border-[var(--p-surface-border)]
+                 hover:bg-[var(--p-content-hover-background)] transition-colors"
+        >
+          <div class="flex flex-col">
+            <span class="text-[15px] font-medium text-[var(--p-text-color)]">
+              {{ log.date | date: 'dd MMMM' : '' : 'it-IT' }}
+            </span>
+
+            <span class="text-[10px] text-[var(--p-text-muted-color)]">
+              {{ log.date | date: 'EEEE' : '' : 'it-IT' | titlecase }}
+            </span>
+          </div>
+
+          <div class="font-mono text-xs font-bold text-[var(--p-text-color-secondary)]">
+            {{ log.hours }}h
+          </div>
+        </div>
+
+      </div>
+
+      <ng-template #emptyState>
+        <div class="p-8 text-center text-xs italic opacity-40
+                    text-[var(--p-text-muted-color)]">
+          Nessun log ore registrato
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</p-popover>

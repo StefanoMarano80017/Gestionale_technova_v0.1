@@ -1,0 +1,129 @@
+:host {
+  /* Gli alias --ts-* sono centralizzati in src/styles/tokens/_aliases.scss.
+     Include --ts-text (qui mancava): l'hover di .ts-mini__hide ora ha colore. */
+  display: block;
+}
+
+.ts-mini {
+  position: relative;
+  flex: 0 0 auto;
+  background: var(--ts-sub);
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ts-mini__hist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 0 3px;
+}
+
+.ts-mini__bar {
+  flex: 1 1 0;
+  min-height: 1px;
+  background: var(--ts-primary-weak);
+  border-radius: 1px 1px 0 0;
+  border-bottom: 1px solid var(--p-primary-500);
+}
+
+.ts-mini__bar.heat-empty    { background-color: color-mix(in srgb, var(--p-primary-500) 5%, transparent);  }
+.ts-mini__bar.heat-low      { background-color: color-mix(in srgb, var(--p-primary-500) 20%, transparent); }
+.ts-mini__bar.heat-normal   { background-color: color-mix(in srgb, var(--p-primary-500) 40%, transparent); }
+.ts-mini__bar.heat-moderate { background-color: color-mix(in srgb, var(--p-primary-500) 60%, transparent); }
+.ts-mini__bar.heat-high     { background-color: color-mix(in srgb, var(--p-primary-500) 80%, transparent); }
+.ts-mini__bar.heat-critical { background-color: var(--p-primary-500); }
+
+.ts-mini__view {
+  position: absolute;
+  top: 4px;
+  bottom: 16px;
+  min-width: 8px;
+  border: 1px solid var(--ts-primary);
+  background: var(--ts-primary-weak);
+  border-radius: 10px;
+  cursor: grab;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ts-mini__view:active {
+  cursor: grabbing;
+}
+
+.ts-mini__today {
+  position: absolute;
+  top: 2px;
+  bottom: 16px;
+  width: 0;
+  border-left: 1px solid var(--ts-today);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ts-mini__deadline {
+  position: absolute;
+  top: 2px;
+  bottom: 16px;
+  width: 0;
+  border-left: 2px dashed var(--c);
+  z-index: 1;
+  pointer-events: none;
+}
+.ts-mini__deadline.is-passed {
+  opacity: 0.4;
+}
+
+.ts-mini__tick {
+  position: absolute;
+  bottom: 0px;
+  margin: 2px 22px;
+  transform: translateX(-50%);
+  font: 9px/1 var(--ts-mono);
+  color: var(--ts-faint);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ts-mini__hide {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ts-muted);
+  cursor: pointer;
+  z-index: 3;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.ts-mini__hide:hover {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+
+.ts-mini__hide .pi {
+  font-size: 11px;
+}
+
+.ts-mini:focus-visible,
+.ts-mini__hide:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 2px;
+}

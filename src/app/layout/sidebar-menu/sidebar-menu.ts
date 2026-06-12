@@ -1,33 +1,36 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
-import { AvatarModule } from 'primeng/avatar';
-import { PopoverModule } from 'primeng/popover';
-import { Menu, MenuModule } from 'primeng/menu';
+import { MenuModule } from 'primeng/menu';
 import { CommonModule } from '@angular/common';
 import { MenuItem } from 'primeng/api';
-import { BadgeModule } from 'primeng/badge';
-import { ThemeService } from '../../core/services/Theme.service';
+import { AuthService } from '../../core/services/auth.service';
+import { SettingsPanel } from '../../shared/settings-panel/settings-panel';
+import { AppButtonComponent, AppAvatarComponent } from '../../shared';
 
 @Component({
   selector: 'app-sidebar-menu',
   standalone: true,
   imports: [
-    ButtonModule,
     TooltipModule,
-    AvatarModule,
-    PopoverModule,
-    BadgeModule,
     MenuModule,
     CommonModule,
+    SettingsPanel,
+    AppButtonComponent,
+    AppAvatarComponent,
   ],
   templateUrl: './sidebar-menu.html',
   styleUrls: ['./sidebar-menu.css'],
 })
 export class SidebarMenu implements OnInit {
-  private readonly theme = inject(ThemeService);
+  private readonly auth = inject(AuthService);
 
-  ImpostazioniItems: MenuItem[] | undefined;
+  get userName(): string {
+    return this.auth.getUser()?.displayName ?? 'Utente';
+  }
+
+  logout(): void {
+    this.auth.logout();
+  }
 
   NotificheItems: MenuItem[] | undefined;
 
@@ -35,6 +38,11 @@ export class SidebarMenu implements OnInit {
 
   ngOnInit() {
     this.routerItems = [
+      {
+        label: 'External',
+        icon: 'pi pi-home',
+        url: 'https://angular.io//',
+      },
       {
         label: 'Router Link',
         icon: 'pi pi-palette',
@@ -44,37 +52,6 @@ export class SidebarMenu implements OnInit {
         label: 'Programmatic',
         icon: 'pi pi-link',
         url: 'https://angular.io//',
-      },
-      {
-        label: 'External',
-        icon: 'pi pi-home',
-        url: 'https://angular.io//',
-      },
-    ];
-
-    this.ImpostazioniItems = [
-      {
-        label: 'Theme',
-        items: [
-          {
-            label: 'Toggle theme',
-            icon: 'pi pi-moon',
-            command: () => this.theme.toggleTheme(),
-          },
-        ],
-      },
-      {
-        label: 'Profile',
-        items: [
-          {
-            label: 'Settings',
-            icon: 'pi pi-cog',
-          },
-          {
-            label: 'Logout',
-            icon: 'pi pi-sign-out',
-          },
-        ],
       },
     ];
 

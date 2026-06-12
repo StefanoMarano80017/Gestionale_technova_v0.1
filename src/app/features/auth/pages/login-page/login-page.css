@@ -1,0 +1,13 @@
+/* Dark background as fallback and during canvas init */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #05060f;
+}
+
+/* Password toggle-eye icon: always visible */
+:host ::ng-deep .p-password-toggle-mask-icon {
+  color: var(--p-text-muted-color) !important;
+}
+
+

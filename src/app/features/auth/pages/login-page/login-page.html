@@ -1,0 +1,110 @@
+<canvas #shaderCanvas
+  class="fixed inset-0 w-full h-full object-cover z-0"
+  (mousemove)="onCanvasMouseMove($event)"
+  (mouseleave)="onCanvasMouseLeave()">
+</canvas>
+
+<!-- Theme toggle (top-right) -->
+<app-theme-toggle variant="fixed" />
+
+<div class="relative min-h-screen flex items-center justify-center p-6 z-20 font-sans">
+  
+  <div class="w-full max-w-md p-6 rounded-xl bg-[var(--p-content-background)] border border-[var(--p-content-border-color)] shadow-xl relative overflow-hidden">
+    
+    <div class="flex justify-between items-start mb-6">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-lg flex items-center justify-center bg-[var(--p-surface-hover)] border border-[var(--p-surface-border)]">
+          <i class="pi pi-bolt text-lg text-[var(--p-text-color)]"></i>
+        </div>
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-[0.15em] text-[var(--p-text-muted-color)] block leading-none">
+            Enterprise
+          </span>
+          <h1 class="text-base font-bold text-[var(--p-text-color)] tracking-tight mt-1">
+            TechNova Platform
+          </h1>
+        </div>
+      </div>
+      <span class="text-[9px] font-bold font-mono px-2 py-0.5 rounded bg-[var(--p-surface-hover)] text-[var(--p-text-muted-color)] border border-[var(--p-surface-border)] uppercase tracking-wider">
+        v0.0.1
+      </span>
+    </div>
+
+    <div class="mb-5">
+      <h2 class="text-sm font-bold text-[var(--p-text-color)] tracking-tight">
+        Accedi al tuo account
+      </h2>
+      <p class="text-xs text-[var(--p-text-muted-color)] mt-1 leading-relaxed">
+        Inserisci le credenziali operative per sbloccare la console degli strumenti.
+      </p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4" autocomplete="on">
+
+      <app-form-field label="Username">
+        <input
+          appInput
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          (blur)="username = username.trim()"
+          autocomplete="username"
+          placeholder="es. admin"
+          [disabled]="loading"
+        />
+      </app-form-field>
+
+      <app-form-field label="Password">
+        <p-password
+          inputId="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          placeholder="••••••••"
+          [feedback]="false"
+          [toggleMask]="true"
+          [disabled]="loading"
+          styleClass="w-full"
+          inputStyleClass="app-input w-full"
+        />
+      </app-form-field>
+
+      @if (errorMessage) {
+        <div class="flex items-center gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <button
+        appButton
+        type="submit"
+        variant="success"
+        size="lg"
+        iconLeft="pi pi-sign-in"
+        [loading]="loading"
+        [disabled]="!username.trim() || !password.trim()"
+        class="w-full mt-2"
+      >
+        Esegui Accesso
+      </button>
+
+    </form>
+
+    <div class="mt-6 pt-4 border-t border-[var(--p-content-border-color)] flex justify-between items-center text-[10px] font-mono">
+      <span class="text-[var(--p-text-muted-color)] uppercase tracking-wider">Ambiente Demo</span>
+      <div class="flex gap-2 text-[var(--p-text-color)]">
+        <code class="bg-[var(--p-surface-hover)] px-1.5 py-0.5 rounded border border-[var(--p-surface-border)]">admin / admin123</code>
+      </div>
+      <div class="flex gap-2 text-[var(--p-text-color)]">
+        <code class="bg-[var(--p-surface-hover)] px-1.5 py-0.5 rounded border border-[var(--p-surface-border)]">user / user123</code>
+      </div>
+    </div>
+
+    <div class="absolute bottom-[-30px] right-[-30px] opacity-[0.015] pointer-events-none">
+      <i class="pi pi-bolt text-[150px] text-[var(--p-text-color)]"></i>
+    </div>
+
+  </div>
+</div>

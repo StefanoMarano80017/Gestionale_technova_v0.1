@@ -1,0 +1,153 @@
+<div class="flex flex-col gap-0.5 min-w-0 flex-1" (click)="dayPop.toggle($event)">
+  @for (chip of cell.visibleChips; track chip.id) {
+    <app-calendar-task [task]="chip" [hours]="hoursFor(chip)" />
+  }
+
+  @if (cell.overflowCount > 0) {
+    <div
+      tabindex="0"
+      role="button"
+      aria-label="Visualizza altri progetti"
+      title="Mostra tutti i task della giornata"
+      class="self-start inline-flex items-center gap-2 py-0.5 px-1 mt-0.5 rounded cursor-pointer transition-all duration-150 select-none hover:bg-[var(--p-surface-subtlehover)] active:scale-95"
+    >
+      <div class="flex -space-x-1.5 justify-end items-center">
+        @for (
+          hiddenChip of cell.chips.slice(cell.visibleChips.length, cell.visibleChips.length + 3);
+          track hiddenChip.id
+        ) {
+          <span
+            class="w-3 h-3 rounded-full border border-[var(--p-content-background)] shadow-xs shrink-0 block"
+            [style.background]="
+              isHoliday(hiddenChip) ? 'var(--p-text-muted-color)' : hiddenChip.layout.color
+            "
+          ></span>
+        }
+      </div>
+
+      <span class="text-[10px] font-bold select-none text-[var(--p-text-muted-color)]">
+        +{{ cell.overflowCount }}
+      </span>
+    </div>
+  }
+</div>
+
+<p-popover
+  #dayPop
+  styleClass="shadow-2xl overflow-hidden"
+  [dismissable]="!pinned()"
+  (onHide)="pinned.set(false)"
+>
+  @if (cell) {
+    <div class="flex flex-col w-80 bg-[var(--p-content-background)]">
+      <div class="relative p-4 border-b border-[var(--p-surface-border)]">
+        <!-- Controlli popover: appunta (pin) + chiudi (x) -->
+        <div class="absolute top-2 right-2 flex items-center gap-0.5">
+          <button
+            type="button"
+            (click)="togglePin()"
+            [attr.aria-pressed]="pinned()"
+            [attr.aria-label]="pinned() ? 'Sgancia il popover' : 'Appunta il popover'"
+            [title]="
+              pinned()
+                ? 'Appuntato: resta aperto. Clicca per sganciare'
+                : 'Appunta per tenerlo aperto aprendone altri'
+            "
+            class="inline-flex items-center justify-center w-7 h-7 rounded-md transition-colors hover:bg-[var(--p-surface-hover)]"
+            [ngClass]="
+              pinned()
+                ? 'bg-[var(--p-primary-100)] text-[var(--p-primary-700)]'
+                : 'text-[var(--p-text-muted-color)] hover:bg-[var(--p-surface-hover)]'
+            "
+          >
+            <i
+              class="pi pi-thumbtack text-xs transition-transform"
+              [class.rotate-45]="!pinned()"
+              [class.scale-110]="pinned()"
+            ></i>
+          </button>
+
+          <button
+            type="button"
+            (click)="dayPop.hide()"
+            aria-label="Chiudi"
+            title="Chiudi"
+            class="inline-flex items-center justify-center w-7 h-7 rounded-md text-[var(--p-text-muted-color)] transition-colors hover:bg-[var(--p-surface-hover)] hover:text-[var(--p-text-color)]"
+          >
+            <i class="pi pi-times text-xs"></i>
+          </button>
+        </div>
+
+        <div class="flex items-baseline gap-2 mb-1 pr-16">
+          <i class="pi pi-calendar text-xs text-[var(--p-text-muted-color)] mr-1"></i>
+          <span
+            class="text-[11px] font-black uppercase tracking-[0.15em] text-[var(--p-text-muted-color)]"
+          >
+            Riepilogo Giornaliero
+          </span>
+        </div>
+
+        <div class="flex justify-between items-baseline gap-2">
+          <h3 class="text-base font-bold text-[var(--p-text-color)]">
+            {{ cell.date | date: 'EEEE d MMMM' : '' : 'it-IT' | titlecase }}
+          </h3>
+
+          <span class="text-base font-bold text-[var(--p-text-color)] shrink-0">
+            {{ cell.totalHours }}h
+          </span>
+        </div>
+      </div>
+
+      <div
+        class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest border-b border-[var(--p-surface-border)] text-[var(--p-text-muted-color)] bg-[var(--p-surface-hover)]/30"
+      >
+        Attività Pianificate
+      </div>
+
+      <div class="max-h-72 overflow-y-auto custom-scrollbar">
+        @for (chip of cell.chips; track chip.id) {
+          <div
+            class="relative flex items-start justify-between gap-3 px-4 py-3 border-b border-[var(--p-surface-border)] hover:bg-[var(--p-content-hover-background)] transition-colors"
+            [style.border-left]="
+              '4px solid ' + (isHoliday(chip) ? 'var(--p-text-muted-color)' : chip.layout.color)
+            "
+          >
+            <div class="flex flex-col min-w-0 grow gap-0.5">
+              <span
+                class="text-[10px] font-medium tracking-wide text-[var(--p-text-muted-color)] truncate"
+              >
+                {{ isHoliday(chip) ? 'Assenza' : chip.ProjectName }}
+              </span>
+
+              <h4 class="text-[13px] font-bold text-[var(--p-text-color)] truncate">
+                <i
+                  class="pi mr-1 text-[10px] text-[var(--p-text-muted-color)]"
+                  [ngClass]="iconFor(chip)"
+                ></i>
+                {{ isHoliday(chip) ? 'Ferie' : chip.ORName }}
+                @if (!isHoliday(chip)) {
+                  <span class="text-[var(--p-text-muted-color)] font-normal mx-0.5">/</span>
+                  <span class="font-semibold text-[var(--p-text-color-secondary)]">{{
+                    chip.TaskName
+                  }}</span>
+                }
+              </h4>
+            </div>
+
+            @if (!isHoliday(chip)) {
+              <div
+                class="font-mono text-xs font-bold text-[var(--p-text-color-secondary)] shrink-0 pt-3"
+              >
+                {{ hoursFor(chip) }}h
+              </div>
+            }
+          </div>
+        } @empty {
+          <div class="p-8 text-center text-xs italic text-[var(--p-text-muted-color)] opacity-60">
+            Nessun log ore registrato
+          </div>
+        }
+      </div>
+    </div>
+  }
+</p-popover>

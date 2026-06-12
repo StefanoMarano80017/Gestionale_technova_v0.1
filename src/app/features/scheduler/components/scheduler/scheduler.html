@@ -1,0 +1,32 @@
+@if (displayMode === 'calendar') {
+  <!-- VISTA CALENDARIO MENSILE (mono-dipendente) -->
+  <app-scheduler-calendar
+    class="block w-full h-full"
+    [month]="calendarVm"
+    [resources]="resourceNames"
+    (resourceChange)="calendarResourceChange.emit($event)"
+    (prevMonth)="calendarPrevMonth.emit()"
+    (nextMonth)="calendarNextMonth.emit()"
+    (today)="calendarToday.emit()"
+    (dayCreate)="dayCreate.emit($event)"
+  />
+} @else {
+  <!-- VISTA TIMELINE (stile Jira, gruppi di dipendenti) -->
+  <app-scheduler-timeline
+    class="block w-full h-full"
+    [vm]="vm"
+    [activePanel]="activePanel"
+    [selectedResource]="selectedResource"
+    [seekCmd]="seekCmd"
+    [showDeadlines]="showDeadlines"
+    [deadlines]="deadlines"
+    [selectedProjectNames]="selectedProjectNames"
+    [sort]="sort"
+    (scrollChange)="scrollChange.emit($event)"
+    (detailResource)="detailResource.emit($event)"
+    (hideResource)="hideResource.emit($event)"
+    (closePanel)="closePanel.emit()"
+    (showDeadlinesChange)="showDeadlinesChange.emit($event)"
+    (sortChange)="sortChange.emit($event)"
+  />
+}

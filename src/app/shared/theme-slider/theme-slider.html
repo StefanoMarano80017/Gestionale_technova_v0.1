@@ -1,0 +1,42 @@
+<div class="grid grid-cols-3 gap-1.5 p-0 bg-transparent">
+  
+  @for (opt of themeOptions; track opt.value) {
+    <button
+      type="button"
+      (click)="theme.setTheme(opt.value)"
+      class="group relative flex flex-col items-center gap-1 py-3 px-1 rounded-xl text-[11px] font-medium transition-all duration-200 cursor-pointer overflow-hidden"
+      [ngClass]="
+        theme.getPreference() === opt.value
+          ? 'bg-transparent text-[var(--p-text-color)] border border-[var(--p-primary-500)]'
+          : 'bg-transparent text-[var(--p-text-muted-color)] hover:text-[var(--p-text-color)] border border-[var(--p-surface-border)] hover:border-[var(--p-surface-text)]'
+      "
+    >
+      
+      <div 
+        class="absolute inset-0 bg-radial from-[var(--p-primary-500)]/10 to-transparent opacity-0 transition-opacity duration-300 pointer-events-none"
+        [ngClass]="{ 'opacity-100': theme.getPreference() === opt.value }"
+      ></div>
+
+      <i 
+        class="pi text-xs transition-all duration-300 group-hover:-translate-y-0.5" 
+        [ngClass]="[
+          opt.icon, 
+          theme.getPreference() === opt.value ? 'text-[var(--p-primary-500)] scale-110' : ''
+        ]"
+      ></i>
+      
+      <span 
+        class="transition-all duration-200"
+        [ngClass]="theme.getPreference() === opt.value ? 'font-semibold' : 'font-normal'"
+      >
+        {{ opt.label }}
+      </span>
+
+      <span 
+        class="absolute top-0 left-1/2 -translate-x-1/2 h-[3px] w-10 bg-[var(--p-primary-500)] rounded-b-full transition-all duration-300"
+        [ngClass]="theme.getPreference() === opt.value ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'"
+      ></span>
+
+    </button>
+  }
+</div>

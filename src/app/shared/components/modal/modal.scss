@@ -1,0 +1,103 @@
+// AppModalComponent
+.app-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  background: rgb(0 0 0 / 0.5);
+  animation: app-modal-fade 0.15s var(--ease-standard);
+}
+
+.app-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 85vh;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: app-modal-pop 0.15s var(--ease-standard);
+}
+.app-modal__dialog[data-size='sm'] { max-width: 360px; }
+.app-modal__dialog[data-size='md'] { max-width: 520px; }
+.app-modal__dialog[data-size='lg'] { max-width: 760px; }
+.app-modal__dialog[data-size='full'] {
+  max-width: none;
+  width: 95vw;
+  height: 90vh;
+  max-height: 90vh;
+}
+
+.app-modal__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.app-modal__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+.app-modal__close {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: var(--transition-default), color var(--transition-base) var(--ease-standard);
+}
+.app-modal__close:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.app-modal__close:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+// Corpo scrollabile: flex:1 + min-height:0 lo limita all'altezza del dialog
+// (cap viewport via max-height del dialog), con scroll interno.
+.app-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--spacing-4);
+  overflow-y: auto;
+}
+
+.app-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-top: 1px solid var(--color-border);
+}
+// Nasconde il footer se nessun contenuto è proiettato in [modal-footer].
+.app-modal__footer:not(:has(> *)) {
+  display: none;
+}
+
+@keyframes app-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes app-modal-pop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

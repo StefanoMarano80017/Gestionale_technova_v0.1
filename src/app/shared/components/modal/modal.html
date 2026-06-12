@@ -1,0 +1,38 @@
+@if (isOpen) {
+  <div class="app-modal__backdrop" (click)="onBackdropClick()">
+    <div
+      #dialog
+      class="app-modal__dialog"
+      [attr.data-size]="size"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="title ? titleId : null"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+      (keydown)="onKeydown($event)"
+    >
+      <header class="app-modal__header">
+        <ng-content select="[modal-header]" />
+        @if (title) {
+          <h2 class="app-modal__title" [id]="titleId">{{ title }}</h2>
+        }
+        <button
+          type="button"
+          class="app-modal__close"
+          aria-label="Chiudi"
+          (click)="close()"
+        >
+          <i class="pi pi-times" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="app-modal__body">
+        <ng-content select="[modal-body]" />
+      </div>
+
+      <footer class="app-modal__footer">
+        <ng-content select="[modal-footer]" />
+      </footer>
+    </div>
+  </div>
+}

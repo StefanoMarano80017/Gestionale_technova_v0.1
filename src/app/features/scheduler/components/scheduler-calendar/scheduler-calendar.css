@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.cal-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 6px; /* Leggermente aumentato per respiro enterprise */
+  min-width: 0;
+  border-right: 1px solid var(--p-surface-border);
+  border-bottom: 1px solid var(--p-surface-border);
+  background: var(--p-surface-panel);
+  cursor: pointer;
+  transition: background 0.12s ease-in-out;
+  overflow: hidden;
+}
+
+/* Giorni dei mesi adiacenti: Look enterprise pulito (colore testo smorzato, non l'intera cella in opacità) */
+.cal-cell.other-month {
+  background: var(--p-surface-ground);
+}
+.cal-cell.other-month .day-num {
+  color: var(--p-text-muted-color) !important;
+  opacity: 0.4;
+}
+
+/* Weekend armonizzato */
+.cal-cell.is-weekend {
+  background: color-mix(in srgb, var(--p-surface-subpanel) 94%, #d0cece);
+}
+
+/* Festività */
+.cal-cell.is-holiday {
+  background: color-mix(in srgb, var(--p-surface-panel) 94%, #ef4444);
+}
+
+/* Hover di sfondo sulla cella */
+.cal-cell:hover {
+  background: var(--p-surface-hover);
+}
+
+/* Tipografia Numero Giorno */
+.day-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-text-color);
+  user-select: none;
+}
+
+/* Colore rosso weekend/festivi calibrato per layout scuro/chiaro */
+.is-weekend .day-num,
+.is-holiday .day-num {
+  color: var(--p-red-500);
+}
+
+/* I micro-bottoni delle celle ora usano <button appButton iconOnly size="sm">
+   (libreria condivisa): le vecchie regole ::ng-deep .btn-cell-action sono
+   state rimosse con la migrazione (FASE 5). */

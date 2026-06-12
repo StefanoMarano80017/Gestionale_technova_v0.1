@@ -1,179 +1,187 @@
-<p-toolbar Class="!px-2 !py-2 !rounded-none !bg-[var(--p-surface-subpanel)]">
-  <!-- Gruppo Filtri (Start) -->
+<p-toolbar Class="ts-toolbar">
+  <!-- =====================================================================
+       CLUSTER SINISTRO — filtri + navigazione temporale (PARTE ADATTIVA)
+       ===================================================================== -->
   <ng-template #start>
-    <div class="flex items-center gap-3">
-      <!-- Progetti -->
-      <p-multiselect
-        [options]="sortedProjects"
-        [(ngModel)]="selectedProjects"
-        (onChange)="onProjectChange.emit($event.value || [])"
-        (onClear)="clearProjects()"
-        [placeholder]="'Progetti (' + (projects.length || 0) + ')'"
-        optionLabel="name"
-        [maxSelectedLabels]="2"
-        [showClear]="true"
-        dataKey="id"
-        class="w-50 !border-[var(--p-surface-400)] !text-xs"
-        display="chip"
+    <div class="ts-cluster">
+      <!-- ─── Progetti (componente condiviso, multi-select) ─────────────── -->
+      <app-project-selector
+        mode="multi"
+        [projects]="projects"
+        [selected]="selectedProjects"
+        (selectedChange)="onProjectSelectionChange($event)"
       >
-        <ng-template #dropdownicon>
-          <div class="flex items-center">
-            <i
-              class="pi pi-database text-[10px]"
-              [ngClass]="
-                selectedProjects.length > 0 ? 'text-primary-600' : 'text-[var(--p-surface-400)]'
-              "
-            >
-            </i>
-          </div>
-        </ng-template>
+      </app-project-selector>
 
-        <!-- Template Chip personalizzato -->
-        <ng-template let-project #item>
-          <div
-            class="flex items-center justify-between w-full gap-2 text-xs"
-            [class.font-bold]="selectedProjects.includes(project)"
+      <!-- ─── Selettore risorse (componente condiviso) ───────────────────
+           Timeline   → multi-select Dipendenti (filtro)
+           Calendario → stepper risorsa singola (navigazione mono-risorsa).
+           In single il valore attivo è mappato dal nome-risorsa del calendario
+           all'oggetto Employee, e le frecce ciclano la risorsa focalizzata. -->
+      @if (displayMode === 'scheduler') {
+        <app-employee-selector
+          mode="multi"
+          [employees]="employee"
+          [selected]="selectedEmployee"
+          (selectedChange)="onEmployeeSelectionChange($event)"
+        >
+        </app-employee-selector>
+      } @else {
+        <app-employee-selector
+          mode="single"
+          [employees]="employee"
+          [active]="activeCalendarEmployee"
+          (activeChange)="onCalendarEmployeePick($event)"
+          (prev)="cycleResource(-1)"
+          (next)="cycleResource(1)"
+        >
+        </app-employee-selector>
+      }
+
+      <!-- ─── Navigatore temporale ───────────────────────────────────────
+           Timeline   → date-range + zoom (Giorno/Sett./Mese)
+           Calendario → stepper mese -->
+      @if (displayMode === 'scheduler') {
+        <p-datepicker
+          #calendar
+          [(ngModel)]="calendarValue"
+          (ngModelChange)="handleDateRangeChange($event)"
+          (onClear)="clearDateRange()"
+          [iconDisplay]="'input'"
+          [showIcon]="true"
+          view="date"
+          [readonlyInput]="false"
+          dateFormat="dd/mm/yy"
+          selectionMode="range"
+          placeholder="Periodo"
+          class="ts-range"
+          appendTo="body"
+        >
+          <ng-template #inputicon>
+            <i class="fa-solid fa-calendar"></i>
+          </ng-template>
+        </p-datepicker>
+
+        <!-- Zoom temporale (solo timeline) -->
+        <p-selectbutton
+          [options]="computedStateOptions"
+          [(ngModel)]="viewValue"
+          (onChange)="onViewChange.emit($event.value)"
+          optionLabel="label"
+          optionValue="value"
+          optionDisabled="disabled"
+          class="ts-segmented ts-segmented--sm"
+        />
+      } @else {
+        <!-- Selettore mese (ex header del calendario): datepicker vista-mese.
+             Le frecce restano per il salto rapido ±1; il campo centrale apre il
+             pannello mese/anno per la selezione diretta (clic sul mese → onSelect). -->
+        <div class="ts-stepper ts-stepper--month">
+          <button
+            type="button"
+            class="ts-stepper__arrow"
+            (click)="onCalendarPrevMonth.emit()"
+            aria-label="Mese precedente"
           >
-            <span>{{ project.name }}</span>
-            <span class="w-2 h-2 rounded-full" [style.backgroundColor]="generateProjectColor(project.name)"></span>
-          </div>
-        </ng-template>
-      </p-multiselect>
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
 
-      <!-- Dipendenti -->
-      <p-multiselect
-        [options]="sortedEmployee"
-        [(ngModel)]="selectedEmployee"
-        (onChange)="onEmployeeChange.emit($event.value || [])"
-        (onClear)="clearEmployee()"
-        optionLabel="name"
-        [placeholder]="'Dipendenti (' + (employee.length || 0) + ')'"
-        [maxSelectedLabels]="2"
-        [showClear]="true"
-        dataKey="id"
-        class="w-50 !border-[var(--p-surface-400)] !text-xs"
-        display="chip"
-      >
-        <ng-template #dropdownicon>
-          <div class="flex items-center">
-            <i
-              class="pi pi-users text-[10px]"
-              [ngClass]="
-                selectedEmployee.length > 0 ? 'text-primary-600' : 'text-[var(--p-surface-400)]'
-              "
-            >
-            </i>
-          </div>
-        </ng-template>
+          <p-datepicker
+            [ngModel]="calendarMonthDate"
+            (onSelect)="onCalendarMonthChange.emit($event)"
+            view="month"
+            dateFormat="MM yy"
+            [readonlyInput]="true"
+            placeholder="Mese"
+            appendTo="body"
+            class="ts-month-picker"
+          />
 
-        <ng-template pTemplate="item" let-employee>
-          <div class="flex items-center justify-start w-full gap-2 text-xs">
-            <p-avatar
-              [label]="employee.name[0]"
-              class="!text-[10px]"
-            ></p-avatar>
-            <span [class.font-bold]="selectedEmployee.includes(employee)">{{ employee.name }}</span>
-          </div>
-        </ng-template>
-      </p-multiselect>
+          <button
+            type="button"
+            class="ts-stepper__arrow"
+            (click)="onCalendarNextMonth.emit()"
+            aria-label="Mese successivo"
+          >
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      }
 
-      <!-- RESET GENERALE -->
-      <button
-        *ngIf="hasFilters"
-        (click)="resetFilters()"
-        class="text-[10px] text-[var(--p-surface-400)] hover:text-white transition-colors uppercase font-bold tracking-widest px-2"
-      >
-        Reset
-      </button>
+      <!-- ─── Oggi (entrambe le viste) ───────────────────────────────────-->
+      <button type="button" class="ts-today" (click)="onTodayClick()">Oggi</button>
+
+      <!-- ─── Indicatore globale: chip "Azzera filtri" (solo se filtri attivi) -->
+      @if (hasActiveFilters) {
+        <button
+          type="button"
+          class="ts-clear-chip"
+          (click)="resetFilters()"
+          aria-label="Azzera tutti i filtri"
+        >
+          <i class="fa-solid fa-x"></i>
+          <span>Azzera filtri</span>
+        </button>
+      }
     </div>
   </ng-template>
 
-  <!-- Gruppo Controlli (End) -->
+  <!-- =====================================================================
+       CLUSTER DESTRO — invariante (toggle Vista + overflow)
+       ===================================================================== -->
   <ng-template #end>
-    <div class="flex items-center gap-2">
-      <p-datepicker
-        [(ngModel)]="calendarValue"
-        (ngModelChange)="handleDateRangeChange($event)"
-        (onClear)="clearDateRange()"
-        [iconDisplay]="'input'"
-        [showIcon]="true"
-        view="date"
-        [readonlyInput]="false"
-        dateFormat="dd/mm/yy"
-        selectionMode="range"
-        placeholder="Seleziona periodo"
-        class="w-70 !border-[var(--p-surface-400)] !text-xs"
-        #calendar
-      >
-        <!-- Template Header: Scorciatoie Periodo + Svuota -->
-        <ng-template #footer>
-          <div class="flex flex-col gap-2 mt-3">
-            <span
-              class="text-[10px] uppercase tracking-wider font-bold text-[var(--p-surface-400)]"
-            >
-              Scorciatoie Periodo
-            </span>
+    <div class="ts-cluster">
+      <!-- Vista timeline: mostra/nascondi le scadenze progetto -->
+      @if (displayMode === 'scheduler') {
+        <button
+          type="button"
+          class="ts-view-toggle"
+          [class.is-on]="showDeadlines"
+          (click)="onDeadlinesButtonClick($event)"
+          [attr.aria-pressed]="showDeadlines"
+          aria-label="Mostra scadenze progetti"
+          pTooltip="Scadenze progetti"
+          tooltipPosition="bottom"
+        >
+          <i class="fa-solid fa-flag"></i>
+          <span class="ts-pill__label">Scadenze</span>
+        </button>
 
-            <div class="flex gap-2 w-full">
-              <!-- Bottone Mese Corrente -->
-              <button
-                type="button"
-                (click)="toggleCurrentMonth()"
-                [ngClass]="
-                  isCurrentMonthSelected
-                    ? '!bg-primary-500/10 !text-primary-400 !border-primary-500/30'
-                    : '!bg-[var(--p-surface-800)] !text-white !border-white/10'
-                "
-                class="flex-1 text-[11px] px-2 py-1.5 rounded border transition-all font-medium flex items-center justify-center gap-1 hover:brightness-110"
-              >
-                <i
-                  class="pi"
-                  [ngClass]="isCurrentMonthSelected ? 'pi-calendar-minus' : 'pi-calendar-plus'"
-                ></i>
-                {{ isCurrentMonthSelected ? 'Mese On' : 'Seleziona Mese Corrente' }}
-              </button>
-
-              <!-- Bottone Svuota / Reset automatico -->
-              <button
-                type="button"
-                (click)="clearDateRange()"
-                [disabled]="!rangeDates"
-                class="
-                  text-[11px] 
-                  px-2 
-                  py-1.5 
-                  rounded 
-                  border 
-                  transition-all 
-                  font-medium 
-                  flex items-center 
-                  justify-center gap-1 !bg-red-500/10 !text-red-400 !border-red-500/20 hover:brightness-125 disabled:opacity-40 disabled:pointer-events-none"
-              >
-                <i class="pi pi-trash"></i>
-                Svuota
-              </button>
-            </div>
+        <p-popover #noDeadlinesPop styleClass="ts-no-deadlines-pop">
+          <div class="flex items-center gap-2 px-2 py-3">
+            <i class="fa-solid fa-circle-info text-amber-400"></i>
+            <span>Nessuna scadenza nel periodo visualizzato</span>
           </div>
-        </ng-template>
-      </p-datepicker>
+        </p-popover>
+      }
 
+      <span class="ts-divider"></span>
+
+      <!-- Toggle layout: Timeline (Gantt) ↔ Calendario mensile -->
       <p-selectbutton
-        [options]="computedStateOptions"
-        [(ngModel)]="viewValue"
-        (onChange)="onViewChange.emit($event.value)"
+        [options]="displayOptions"
+        [ngModel]="displayMode"
+        (onChange)="onDisplayModeChange.emit($event.value)"
         optionLabel="label"
         optionValue="value"
-        optionDisabled="disabled"
-        class="!border-[var(--p-surface-400)] !text-xs"
-      />
+        [allowEmpty]="false"
+        class="ts-segmented ts-segmented--sm"
+      >
+        <ng-template #item let-item>
+          <i [class]="item.icon"></i>
+          <span class="ts-segmented">{{ item.label }}</span>
+        </ng-template>
+      </p-selectbutton>
 
       <p-button
-        icon="pi pi-ellipsis-v"
+        icon="fa-solid fa-ellipsis-vertical"
         [text]="true"
         severity="secondary"
         (click)="menu.toggle($event)"
+        ariaLabel="Altre opzioni"
+        styleClass="ts-overflow"
       />
-      <p-menu #menu [model]="MenuItems" [popup]="true" appendTo="body"></p-menu>
+      <p-menu #menu [model]="displayOpt" [popup]="true" appendTo="body"></p-menu>
     </div>
   </ng-template>
 </p-toolbar>

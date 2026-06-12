@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SchedulerResource } from './scheduler-resource';
+import { Scheduler } from './scheduler';
 
-describe('SchedulerResource', () => {
-  let component: SchedulerResource;
-  let fixture: ComponentFixture<SchedulerResource>;
+describe('Scheduler', () => {
+  let component: Scheduler;
+  let fixture: ComponentFixture<Scheduler>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SchedulerResource],
+      imports: [Scheduler],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SchedulerResource);
+    fixture = TestBed.createComponent(Scheduler);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

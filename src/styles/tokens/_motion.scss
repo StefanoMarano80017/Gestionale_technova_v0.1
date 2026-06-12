@@ -1,0 +1,21 @@
+// =====================================================================
+// MOTION — durate, easing e transizione di default.
+//
+// L'audit ha trovato durate incoerenti (0.1 / 0.12 / 0.13 / 0.15 / 0.2 /
+// 0.25 / 0.4s) ed easing misti (ease vs cubic-bezier(.4,0,.2,1)).
+// Canonico = 0.13s ease (pattern hover di scheduler-toolbar).
+// =====================================================================
+:root {
+  --transition-fast: 0.12s;
+  --transition-base: 0.13s; // canonico
+  --transition-slow: 0.2s;
+
+  --ease-standard: ease;
+  --ease-emphasized: cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Transizione di default dei controlli (hover di pill/stepper/today):
+  // replica esattamente il pattern canonico della toolbar.
+  --transition-default:
+    background var(--transition-base) var(--ease-standard),
+    border-color var(--transition-base) var(--ease-standard);
+}

@@ -5,5 +5,96 @@
   border-radius: 50%;
   display: inline-block;
   flex-shrink: 0; /* Impedisce al pallino di schiacciarsi */
-  border: 1px solid rgba(0,0,0,0.1); /* Opzionale: un leggero bordo per i colori chiari */
+  border: 1px solid rgba(0, 0, 0, 0.1); /* Opzionale: un leggero bordo per i colori chiari */
+}
+
+/* ── CONTENITORE PRINCIPALE (WIDGET INTEGRATO) ── */
+.enterprise-minimap-trigger {
+  display: inline-flex;
+  align-items: center;
+  height: 28px; /* Compatto da toolbar */
+  border: 1px solid var(--p-surface-border, #e2e8f0);
+  border-radius: 6px; /* Curve geometriche enterprise */
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stato quando la minimappa è APERTA (attiva) */
+.enterprise-minimap-trigger.is-open {
+  border-color: color-mix(in srgb, var(--p-primary-500) 30%, transparent);
+}
+
+/* ── ZONA 1: ICONA FISSA ── */
+.trigger-icon-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  height: 100%;
+  color: var(--p-text-secondary-color, #64748b);
+  font-size: 15px;
+  background: transparent;
+  transition: color 0.2s;
+}
+
+/* L'icona si illumina col colore del brand se la mappa è aperta */
+.enterprise-minimap-trigger.is-open .trigger-icon-zone {
+  color: var(--p-primary-500);
+}
+
+/* ── DIVIDER INTERNO ── */
+.trigger-divider {
+  width: 1px;
+  height: 14px;
+  background-color: color-mix(in srgb, var(--p-text-secondary-color) 15%, transparent);
+}
+
+/* ── ZONA 2: BOTTONE CHEVRON (CLICKABLE) ── */
+.trigger-action-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--p-text-secondary-color, #64748b);
+  border-left: 1px solid var(--p-surface-border, #e2e8f0);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+/* L'azione di hover si concentra sulla zona del bottone */
+.trigger-action-zone:hover {
+  background: var(--p-surface-hover, #f1f5f9);
+  color: var(--p-text-color, #1e293b);
+}
+
+.trigger-action-zone.is-open {
+  border-color: color-mix(in srgb, var(--p-primary-500) 30%, transparent);
+}
+
+.enterprise-minimap-trigger.is-open .trigger-action-zone:hover {
+  background: color-mix(in srgb, var(--p-primary-500) 10%, transparent);
+  color: var(--p-primary-600);
+}
+
+/* ── ANIMAZIONE ROTAZIONE CHEVRON ── */
+.trigger-action-zone .icon-rotate {
+  font-size: 9px;
+  font-weight: bold;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+}
+
+/* Se la mappa è aperta, lo chevron ruota verso l'alto */
+.enterprise-minimap-trigger.is-open .icon-rotate {
+  transform: rotate(-180deg);
+}
+
+/* Focus outline per accessibilità tastiera */
+.trigger-action-zone:focus-visible {
+  outline: 2px solid var(--p-primary-500);
+  outline-offset: -2px;
 }

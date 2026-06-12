@@ -1,0 +1,46 @@
+<div class="card flex justify-center">
+  <p-popover #popover class="overflow-hidden" >
+    <div class="w-64 select-none py-1.5">
+      
+      <div class="px-2 pb-2">
+        <p class="text-[12px] font-black uppercase tracking-[0.12em] text-[var(--p-text-muted-color)] mb-2 pt-1 px-1">
+          Aspetto
+        </p>
+        <app-theme-slider></app-theme-slider>
+      </div>
+
+      <p-divider/>
+
+      <div class="px-1 flex flex-col gap-0.5">
+        <button
+          type="button"
+          class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[var(--p-text-color)] hover:bg-[var(--p-surface-hover)] transition-colors duration-150 cursor-pointer"
+        >
+          <i class="pi pi-cog text-[var(--p-text-muted-color)] text-xs"></i>
+          <span>Impostazioni account</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="logout()"
+          class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-[var(--p-text-muted-color)] hover:text-red-400 hover:bg-red-500/10 transition-colors duration-150 cursor-pointer"
+        >
+          <i class="pi pi-sign-out text-xs"></i>
+          <span>Disconnetti</span>
+        </button>
+      </div>
+
+    </div>
+  </p-popover>      
+
+  <button
+    appButton
+    type="button"
+    variant="ghost"
+    iconOnly
+    iconLeft="pi pi-cog"
+    ariaLabel="Impostazioni"
+    (click)="popover.toggle($event)"
+    class="w-full block"
+  ></button>
+</div>

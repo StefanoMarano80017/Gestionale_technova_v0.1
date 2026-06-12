@@ -1,0 +1,130 @@
+/* =====================================================================
+   HEADER Timeline — estratto da scheduler-timeline.
+   `:host` trasparente al layout: `.ts-head` resta figlio diretto della
+   griglia del genitore (stessa colonna/sticky/z-index di prima).
+   I token --ts-* sono ereditati dall'host della timeline.
+   ===================================================================== */
+:host {
+  display: contents;
+}
+
+/* posizionamento nella griglia + congelamento */
+.ts-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--p-content-background);
+  border-bottom: 1px solid var(--ts-gridline);
+  border-right: 1px solid var(--ts-gridline);
+  user-select: none;
+}
+
+.ts-head__row {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Macro Cella del Mese (Flottante sul punto di inizio) */
+.ts-head__macro-cell {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding-left: 8px; /* Allineamento elegante a inizio mese, non centrato */
+}
+
+/* Cella Standard (Giorno o Settimana) */
+.ts-head__cell {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.ts-head__cell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--ts-gridline);
+  z-index: 1;
+}
+/* Wrapper interno per mantenere giorno e giorno della settimana uniti e distanziati fissi */
+.ts-head__day-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7px; /* Spazio FISSO verticale tra il numero e la lettera del giorno */
+}
+
+/* ── TIPOGRAFIA ── */
+.ts-head__month {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ts-muted);
+}
+
+.ts-head__day {
+  font-family: var(--ts-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ts-text, #1e293b);
+  line-height: 1;
+}
+
+.ts-head__dow {
+  font-family:
+    ui-sans-serif, system-ui, sans-serif; /* Rende le lettere più leggibili dei caratteri mono */
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--ts-faint, #94a3b8);
+  line-height: 1;
+}
+
+.ts-head__week {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ts-text);
+}
+
+/* ── STATO FESTIVO (HOLIDAY) ── */
+.ts-head__cell--holiday {
+  background-color: color-mix(
+    in srgb,
+    var(--p-red-500) 4%,
+    transparent
+  ); /* Un leggero background colorato aiuta l'occhio */
+}
+.ts-head__cell--holiday .ts-head__day {
+  color: var(--p-red-500, #ef4444);
+  font-weight: 700;
+}
+.ts-head__cell--holiday .ts-head__dow {
+  color: var(--p-red-400, #f87171);
+}
+
+.ts-head__cell--weekend {
+  background-color: color-mix(
+    in srgb,
+    var(--ts-weekend-tint) 70%,
+    transparent
+  ); /* Un leggero background colorato aiuta l'occhio */
+  
+}
+.ts-head__cell--weekend .ts-head__day {
+  color: var(--p-red-500, #ef4444);
+  font-weight: 700;
+}
+.ts-head__cell--weekend .ts-head__dow {
+  color: var(--p-red-400, #f87171);
+}

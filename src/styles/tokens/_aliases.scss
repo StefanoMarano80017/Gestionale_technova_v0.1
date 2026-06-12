@@ -1,0 +1,53 @@
+// =====================================================================
+// ALIAS --ts-* — BACK-COMPAT (centralizzazione).
+//
+// Prima questa mappatura --ts-* → --p-* era COPIA-INCOLLATA nel :host di
+// scheduler-timeline, scheduler-toolbar e scheduler-minimap (e usata per
+// ereditarietà da deadline/header/…). Ora è definita UNA volta qui, su
+// :root, così tutti i componenti la ereditano. Valori IDENTICI agli
+// originali → nessun cambiamento visivo. Rimuovendo i :host duplicati si
+// elimina la ripetizione e si correggono i token mancanti (es. --ts-text
+// non era definito nel minimap → hover senza colore).
+//
+// I --ts-* puntano ai token semantici (--color-*/--radius-*/--font-*),
+// che a loro volta puntano a --p-*: la catena è risolta a runtime.
+// =====================================================================
+:root {
+  // Tipografia
+  --ts-mono: var(--font-mono);
+  --ts-sans: var(--font-sans);
+
+  // Forma
+  --ts-radius: var(--radius-md); // 7px, invariato
+
+  // Superfici / bordi
+  // NB: --ts-card è volutamente lasciato come override LOCALE in
+  // scheduler-timeline (var(--p-content-background)) e scheduler-toolbar
+  // (var(--p-surface-card)) perché i due file divergono storicamente.
+  // Qui forniamo solo un default sicuro per gli altri consumer.
+  --ts-card: var(--color-surface-card);
+  --ts-panel: var(--color-surface-panel);
+  --ts-sub: var(--color-surface-subpanel);
+  --ts-inset: var(--color-surface-inset);
+  --ts-border: var(--color-surface-border);
+  --ts-hover: var(--color-surface-hover);
+
+  // Testo
+  --ts-text: var(--color-text);
+  --ts-muted: var(--color-text-muted);
+  --ts-faint: var(--color-text-faint);
+
+  // Primary
+  --ts-primary: var(--color-primary-500);
+  --ts-primary-weak: color-mix(in srgb, var(--color-primary-500) 14%, transparent);
+  --ts-primary-border: color-mix(in srgb, var(--color-primary-500) 38%, transparent);
+
+  // Stati di dominio
+  --ts-today: var(--color-today);
+  --ts-hot: var(--color-danger-500);
+  --ts-warn: var(--color-warning);
+  --ts-gridline: var(--color-gridline);
+  --ts-gridline-week: var(--color-surface-border);
+  --ts-weekend-tint: var(--color-weekend-tint);
+  --ts-holiday-tint: var(--color-holiday-tint);
+}

@@ -119,6 +119,33 @@ export class SchedulerStatsService {
   }
 
   // -----------------------------------
+  // ROW (DOMINIO) → CARICO %
+  // -----------------------------------
+  /**
+   * Carico % di una riga calcolato DIRETTAMENTE dai task di DOMINIO
+   * (`SchedulerTaskData[]`), senza costruire i view-model. Serve all'ordinamento
+   * nella pipeline (prima della paginazione): è la stessa `percentage` che
+   * `getRowStats` + `finalizeStats` producono per il view-model, così l'ordine e
+   * il badge "Carico" restano coerenti.
+   */
+  getRowLoad(
+    tasks: SchedulerTaskData[],
+    calendarStart: Date,
+    calendarEnd: Date,
+  ): number {
+    let totalAllocated = 0;
+
+    for (const task of tasks) {
+      const c = this.getTaskContribution(task, calendarStart, calendarEnd);
+      totalAllocated += c.ricerca + c.sviluppo + c.ferieOre;
+    }
+
+    const capacity = CalendarUtils.countWorkingDays(calendarStart, calendarEnd) * 8;
+
+    return this.calculatePercent(totalAllocated, capacity);
+  }
+
+  // -----------------------------------
   // ROW → AGGREGATION STATS
   // -----------------------------------
   getRowStats(

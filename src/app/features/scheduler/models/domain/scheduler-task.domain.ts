@@ -25,6 +25,7 @@ export interface SchedulerTaskData {
 
 export interface SchedulerRow {
   resource: string;
+  role?: string;
   tasks: SchedulerTaskData[];
 }
 

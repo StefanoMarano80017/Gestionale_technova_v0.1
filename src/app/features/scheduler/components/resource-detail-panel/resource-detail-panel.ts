@@ -1,28 +1,23 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
-import { AvatarModule } from 'primeng/avatar';
-import { FormsModule } from '@angular/forms';
-import { DatePickerModule } from 'primeng/datepicker';
 import { SchedulerRowViewModel } from '../../models/index';
+import {
+  AppAvatarComponent,
+  AppTagComponent,
+  AppButtonComponent,
+} from '../../../../shared';
 
 @Component({
   selector: 'app-resource-detail-panel',
   standalone: true,
-  imports: [
-    CommonModule, 
-    ButtonModule, 
-    TagModule,
-    AvatarModule, 
-    FormsModule,
-    DatePickerModule
-  ],
+  imports: [CommonModule, AppAvatarComponent, AppTagComponent, AppButtonComponent],
   templateUrl: './resource-detail-panel.html',
 })
 export class ResourceDetailPanel {
   @Input() resource!: SchedulerRowViewModel;
   @Input() isCollapsed: boolean = false;
+  @Input() headerhigh: any;
+  
   @Output() onClose = new EventEmitter<void>();
 
   get projectBreakdown() {

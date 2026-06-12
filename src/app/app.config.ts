@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
-import Material from '@primeuix/themes/Material';
+import Aura from '@primeuix/themes/Aura';
 import { routes } from './app.routes';
 
 // Importa la localizzazione italiana
@@ -23,7 +23,7 @@ const baseTabs = {
   },
 };
 
-const MyPreset = definePreset(Material, {
+const MyPreset = definePreset(Aura, {
   semantic: {
     colorScheme: {
       light: {
@@ -32,20 +32,21 @@ const MyPreset = definePreset(Material, {
           panel: '{neutral.50}',
           subpanel: '{neutral.100}',
           hover: '{neutral.100}',
+          subtlehover: '{neutral.200}',
           border: '{neutral.400}',
         },
         primary: {
-          50: '{zinc.50}',
-          100: '{zinc.100}',
-          200: '{zinc.200}',
-          300: '{zinc.300}',
-          400: '{zinc.400}',
-          500: '{zinc.500}',
-          600: '{zinc.600}',
-          700: '{zinc.700}',
-          800: '{zinc.800}',
-          900: '{zinc.900}',
-          950: '{zinc.950}',
+          50: '{indigo.50}',
+          100: '{indigo.100}',
+          200: '{indigo.200}',
+          300: '{indigo.300}',
+          400: '{indigo.400}',
+          500: '{indigo.500}',
+          600: '{indigo.600}',
+          700: '{indigo.700}',
+          800: '{indigo.800}',
+          900: '{indigo.900}',
+          950: '{indigo.950}',
         },
       },
       dark: {
@@ -54,20 +55,21 @@ const MyPreset = definePreset(Material, {
           panel: '{surface.950}',
           subpanel: '{surface.900}',
           hover: '{surface.900}',
+          subtlehover: '{surface.700}',
           border: '{surface.700}',
         },
         primary: {
-          50: '{stone.50}',
-          100: '{stone.100}',
-          200: '{stone.200}',
-          300: '{stone.300}',
-          400: '{stone.400}',
-          500: '{stone.500}',
-          600: '{stone.600}',
-          700: '{stone.700}',
-          800: '{stone.800}',
-          900: '{stone.900}',
-          950: '{stone.950}',
+          50: '{indigo.50}',
+          100: '{indigo.100}',
+          200: '{indigo.200}',
+          300: '{indigo.300}',
+          400: '{indigo.400}',
+          500: '{indigo.500}',
+          600: '{indigo.600}',
+          700: '{indigo.700}',
+          800: '{indigo.800}',
+          900: '{indigo.900}',
+          950: '{indigo.950}',
         },
       },
     },
@@ -161,6 +163,21 @@ const MyPreset = definePreset(Material, {
         dark: {
           root: {
             background: '{surface-panel}',
+          },
+        },
+      },
+    },
+
+    tooltip: {
+      colorScheme: {
+        light: {
+          root: {
+            background: '{surface.panel}',
+          },
+        },
+        dark: {
+          root: {
+            background: '{surface.panel}',
           },
         },
       },

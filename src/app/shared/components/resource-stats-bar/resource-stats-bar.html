@@ -1,0 +1,38 @@
+<div class="flex items-center gap-1 w-full min-h-[1.75rem]">
+  <div class="grow flex stats-bar__track">
+    @for (segment of segments; track segment.label) {
+      <div
+        class="stats-bar__segment"
+        [class]="segment.barClass"
+        [style.flex-basis.%]="segment.percent"
+        [pTooltip]="tooltipContent"
+        tooltipPosition="top"
+      ></div>
+      <ng-template #tooltipContent>
+        <div class="flex flex-col gap-2 stats-tooltip">
+          <div class="flex items-center gap-2 pb-1.5 mb-0.5 stats-tooltip__header">
+            <i [class]="segment.icon" class="stats-tooltip__icon" [style.color]="segment.iconColor"></i>
+            <span class="stats-tooltip__label">{{ segment.label }}</span>
+          </div>
+          <div class="flex flex-col gap-1 stats-tooltip__body">
+            <div class="flex justify-between gap-4">
+              <span class="stats-tooltip__key">Tempo:</span>
+              <span class="stats-tooltip__val">{{ segment.hours }}h</span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="stats-tooltip__key">Carico:</span>
+              <span class="stats-tooltip__val" [style.color]="segment.iconColor"
+                >{{ segment.percent | number: '1.0-1' }}%</span
+              >
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    }
+  </div>
+
+  <div class="stats-bar__count">
+    <b>{{ stats.totalAllocated }}</b>
+    <span> /{{ stats.capacity }}h</span>
+  </div>
+</div>

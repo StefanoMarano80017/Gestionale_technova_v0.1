@@ -42,6 +42,7 @@ export class RowViewBuilder {
 
     return {
       resource: row.resource,
+      role: row.role,
       tasks,
       lanes,
       stats: rowStats,

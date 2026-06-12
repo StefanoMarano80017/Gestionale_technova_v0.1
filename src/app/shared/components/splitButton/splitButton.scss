@@ -1,0 +1,154 @@
+:host {
+  display: inline-block;
+}
+
+/* md default */
+.split-button {
+  height: 32px;
+
+  display: inline-flex;
+  align-items: center;
+
+  border: 1px solid var(--p-surface-border, #e2e8f0);
+  border-radius: 6px;
+
+  overflow: hidden;
+
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.is-open {
+    border-color: color-mix(
+      in srgb,
+      var(--p-primary-500) 30%,
+      transparent
+    );
+  }
+
+  &.is-disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+:host([data-size='sm']) .split-button {
+  height: 24px;
+}
+
+:host([data-size='md']) .split-button {
+  height: 32px;
+}
+
+:host([data-size='lg']) .split-button {
+  height: 40px;
+}
+
+:host([data-size='sm']) i {
+  font-size: 12px;
+}
+
+/* ──────────────────────────────
+   LEFT ZONE
+────────────────────────────── */
+
+.split-button__left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.35rem;
+
+  height: 100%;
+  padding: 0 8px;
+
+  color: var(--p-text-secondary-color, #64748b);
+  font-size: 15px;
+
+  transition: color 0.2s;
+}
+
+.split-button.is-open .split-button__left {
+  color: var(--p-primary-500);
+}
+
+:host([data-size='sm']) {
+  .split-button__left {
+    padding: 0 6px;
+    font-size: 12px;
+    gap: 0.25rem;
+  }
+}
+
+:host([data-size='md']) {
+  .split-button__left {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}
+
+:host([data-size='lg']) {
+  .split-button__left {
+    padding: 0 12px;
+    font-size: 15px;
+  }
+}
+
+
+/* ──────────────────────────────
+   DIVIDER
+────────────────────────────── */
+
+.split-button__divider {
+  width: 1px;
+  height: 14px;
+
+  background-color: color-mix(
+    in srgb,
+    var(--p-text-secondary-color) 15%,
+    transparent
+  );
+}
+
+:host([data-size='sm']) {
+  .split-button__divider {
+    height: 10px;
+  }
+}
+
+/* ──────────────────────────────
+   RIGHT ACTION
+────────────────────────────── */
+
+.split-button__right {
+  height: 100% !important;
+  border-radius: 0 !important;
+  border-left: 1px solid var(--p-surface-border, #e2e8f0);
+  transition: all 0.2s ease;
+}
+
+.split-button__right ::ng-deep i {
+  display: inline-block;
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: rotate(0deg);
+}
+
+.split-button__right.is-rotated ::ng-deep i {
+  transform: rotate(-180deg);
+}
+
+:host([data-size='sm']) {
+  .split-button__right {
+    padding: 0 6px;
+  }
+}
+/* ──────────────────────────────
+   OPTIONAL CHEVRON ROTATION
+────────────────────────────── */
+
+.icon-rotate {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.split-button.is-open .icon-rotate {
+  transform: rotate(-180deg);
+} 

@@ -1,0 +1,11 @@
+/* Host trasparente al layout: il <div> della lista chip resta un figlio
+   diretto della cella-giorno (.cal-cell), così la disposizione in flusso è
+   identica a prima dell'estrazione del componente. Il <p-popover> è un overlay
+   e non occupa spazio in-flow. */
+:host {
+  display: contents;
+}
+
+::ng-deep .p-popover-content {
+    padding: 0 !important;
+}

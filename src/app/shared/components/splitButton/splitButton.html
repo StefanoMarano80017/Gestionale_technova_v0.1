@@ -1,0 +1,25 @@
+<div class="split-button" [class.is-disabled]="disabled">
+  <div class="split-button__left" (click)="onLeftClick($event)">
+    @if (icon) {
+      <i [class]="icon"></i>
+    }
+
+    <ng-content select="[left]"></ng-content>
+  </div>
+
+  <div class="split-button__divider"></div>
+
+  <button
+    appButton
+    type="button"
+    variant="ghost"
+    [size]="size"
+    class="split-button__right"
+    [class.is-rotated]="isRotated"
+    [disabled]="disabled"
+    [ariaLabel]="ariaLabel"
+    (clicked)="onRightClick($event)"
+  >
+    <ng-content select="[right]"></ng-content>
+  </button>
+</div>

@@ -2,16 +2,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SchedulerFeature } from './SchedulerFeature';
 
-describe('Scheduler', () => {
-  let component: Scheduler;
-  let fixture: ComponentFixture<Scheduler>;
+describe('SchedulerFeature', () => {
+  let component: SchedulerFeature;
+  let fixture: ComponentFixture<SchedulerFeature>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Scheduler],
+      imports: [SchedulerFeature],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Scheduler);
+    fixture = TestBed.createComponent(SchedulerFeature);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

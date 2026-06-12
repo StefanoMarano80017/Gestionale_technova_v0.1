@@ -1,0 +1,97 @@
+<div
+  class="relative flex flex-col w-full h-full justify-center items-center transition-all duration-300"
+  [class.px-3]="!isCollapsed"
+  (mouseenter)="hoveredEmployee = true"
+  (mouseleave)="hoveredEmployee = false"
+>
+  <div class="flex items-center w-full justify-center" [class.flex-col]="isCollapsed">
+    <div
+      *ngIf="isCollapsed"
+      class="group relative w-[42px] h-[42px] flex items-center justify-center shrink-0 cursor-pointer"
+      [class.mb-1.5]="totalLanes > laneCap"
+    >
+      <app-avatar
+        [name]="row.resource"
+        [selected]="hoveredEmployee"
+        size="sm"
+        class="absolute inset-0 justify-center transition-all duration-200 opacity-100 group-hover:opacity-0 group-hover:scale-75 pointer-events-none"
+      />
+
+      <button
+        *ngIf="showOptions"
+        appButton
+        type="button"
+        size="sm"
+        iconLeft="fa-solid fa-ellipsis"
+        ariaLabel="Azioni risorsa"
+        (click)="menu.toggle($event)"
+        class="!w-[42px] !h-[42px] absolute inset-0 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200"
+      ></button>
+    </div>
+
+    <ng-container *ngIf="isCollapsed && totalLanes > laneCap">
+      <button
+        appButton
+        type="button"
+        class="mt-1"
+        size="sm"
+        [class.is-open]="expanded"
+        (click)="onToggleExpand.emit()"
+        [attr.aria-expanded]="expanded"
+      >
+        <i class="fa-solid fa-chevron-down icon-rotate"></i>
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="!isCollapsed">
+      <app-avatar [name]="row.resource" size="sm" class="shrink-0" [selected]="hoveredEmployee" />
+
+      <div class="ml-2 grow min-w-0 flex flex-col animate-fadein">
+        <span class="text-sm font-bold truncate" [title]="row.resource">
+          {{ row.resource }}
+        </span>
+
+        <span class="resource-subtitle truncate" [title]="'prova'"> prova </span>
+      </div>
+
+      @if (totalLanes > laneCap) {
+        <app-split-button
+          class="mx-1"
+          size="sm"
+          [rotateOnExpand]="true"
+          (rightClick)="onToggleExpand.emit()"
+          [attr.aria-expanded]="expanded"
+          [attr.aria-label]="expanded ? 'Comprimi' : 'Mostra di più'"
+          [title]="expanded ? 'Comprimi' : 'Mostra di più'"
+        >
+          <span left>
+            {{ !expanded ? '+' + hiddenTaskCount : 'chiudi' }}
+          </span>
+
+          <i right class="fa-solid fa-chevron-down"></i>
+        </app-split-button>
+      }
+
+      <button
+        *ngIf="showOptions"
+        appButton
+        type="button"
+        variant="ghost"
+        iconOnly
+        size="sm"
+        iconLeft="fa-solid fa-ellipsis"
+        ariaLabel="Azioni risorsa"
+        (click)="menu.toggle($event)"
+        class="ml-1 animate-fadein"
+      ></button>
+    </ng-container>
+
+    <p-menu #menu [model]="resourceMenuItems" [popup]="true" appendTo="body"></p-menu>
+  </div>
+
+  <div *ngIf="!isCollapsed && showStats" class="flex flex-col w-full mt-1.5 animate-fadein">
+    <div class="w-full animate-fadein">
+      <app-resource-stats-bar [stats]="row.stats"></app-resource-stats-bar>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<button
+  (click)="theme.toggleTheme()"
+  [ngClass]="variant === 'fixed'
+    ? 'fixed top-6 right-6 z-30 p-3 rounded-lg'
+    : 'p-2 rounded-lg'"
+  class="bg-[var(--p-surface-panel)] hover:bg-[var(--p-surface-hover)] transition-colors duration-200 flex items-center justify-center cursor-pointer"
+  [title]="theme.isDark() ? 'Attiva tema chiaro' : 'Attiva tema scuro'"
+  type="button">
+  <i
+    class="pi text-lg"
+    [class.pi-sun]="theme.isDark()"
+    [class.pi-moon]="!theme.isDark()"
+    [class.text-yellow-400]="theme.isDark()"
+    [class.text-blue-300]="!theme.isDark()"
+  ></i>
+</button>

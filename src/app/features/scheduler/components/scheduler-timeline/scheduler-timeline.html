@@ -1,167 +1,281 @@
-<!-- Contenitore Principale -->
 @if (vm) {
-  <div class="w-full h-full flex overflow-hidden bg-[var(--p-surface-panel)]">
-    <!-- Sidebar Risorse -->
-    <div
-      class="flex flex-col shrink-0 border-r border-[var(--p-surface-border)] z-40 transition-all duration-350"
-      [class.w-64]="!isSidebarCollapsed"
-      [class.w-16]="isSidebarCollapsed"
-    >
-      <!-- Header Sidebar -->
-      <div
-        class="h-[48px] px-3 border-b border-[var(--p-surface-border)] flex items-center overflow-hidden shrink-0"
-        [class.justify-between]="!isSidebarCollapsed"
-        [class.justify-center]="isSidebarCollapsed"
-      >
+  <div class="ts-root w-full h-full flex overflow-hidden bg-[var(--p-surface-panel)]">
+    <!-- ================================================================= -->
+    <!-- PANNELLO TIMELINE: un solo piano di scroll a 2 assi + mini-mappa   -->
+    <!-- ================================================================= -->
+    <div class="ts-pane flex-1 min-w-0 flex flex-col overflow-hidden relative">
+      <!--
+        EMPTY STATE: overlay di cortesia (pointer-events-none → la griglia resta
+        cliccabile/drag); pilotato dal flag pre-calcolato vm.hasTasks.
+      -->
+      @if (!vm.hasTasks) {
         <div
-          class="flex items-center gap-3 transition-all duration-500 overflow-hidden"
-          [class.w-0]="isSidebarCollapsed"
-          [class.opacity-0]="isSidebarCollapsed"
-          [class.w-40]="!isSidebarCollapsed"
+          class="absolute z-20 inset-0 flex items-center justify-center"
+          [style.top.px]="HEADER_H"
         >
-          <!-- KPI COUNT -->
           <div
-            class="h-7 min-w-7 px-2 rounded-md flex items-center justify-center bg-[var(--p-content-background)] border border-[var(--p-content-border-color)] shadow-sm"
+            class="flex flex-col items-center gap-2 px-6 py-5 rounded-xl border border-[var(--p-surface-border)] bg-[var(--p-surface-card)]/80 backdrop-blur-sm shadow-lg text-center"
           >
-            <span class="text-[11px] font-bold font-mono text-[var(--p-text-color)]">
-              {{ vm.rows.length }}
-            </span>
-          </div>
-
-          <!-- LABELS -->
-          <div class="flex flex-col min-w-0 leading-none">
-            <!-- MAIN LABEL -->
-            <span
-              class="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--p-text-muted-color)] truncate"
+            <i class="fa-solid fa-calendar-times text-2xl text-[var(--p-text-muted-color)]"></i>
+            <span class="text-sm font-semibold text-[var(--p-text-color)]"
+              >Nessun task assegnato</span
             >
-              Resources
+            <p-button
+              label="Azione Centrale"
+              icon="fa-solid fa-plus"
+              size="small"
+              [rounded]="true"
+              styleClass="transform scale-90"
+            />
+            <span class="text-[11px] text-[var(--p-text-muted-color)] max-w-[220px]">
+              Nessuna attività corrisponde ai filtri correnti. Clicca o trascina su una cella per
+              pianificare un nuovo task.
             </span>
           </div>
         </div>
+      }
 
-        <button
-          pButton
-          class="p-button-text !w-8 !h-8 p-0 text-[var(--p-surface-400)] hover:text-[var(--p-surface-0)] relative"
-          (click)="onToggleSidebar()"
-          severity="secondary"
-        >
-          <i
-            class="pi pi-chevron-left absolute transition-all duration-500 transform"
-            [class.opacity-0]="isSidebarCollapsed"
-            [class.scale-75]="isSidebarCollapsed"
-            [class.opacity-100]="!isSidebarCollapsed"
-            [class.scale-100]="!isSidebarCollapsed"
-          ></i>
-
-          <i
-            class="pi pi-chevron-right absolute transition-all duration-500 transform"
-            [class.opacity-0]="!isSidebarCollapsed"
-            [class.scale-75]="!isSidebarCollapsed"
-            [class.opacity-100]="isSidebarCollapsed"
-            [class.scale-100]="isSidebarCollapsed"
-          ></i>
-        </button>
-      </div>
-
-      <!-- Lista Risorse -->
-      <div
-        class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar pb-compensate"
-        #resourceSidePanel
-      >
+      <!-- UNICO scroller a due assi -->
+      <div class="ts-scroll custom-scrollbar" #scroll>
         <div
-          *ngFor="let row of vm.rows"
-          [style.height.px]="getRowHeight(row)"
-          class="border-[var(--p-surface-border)] border-b hover:bg-[var(--p-surface-hover)] transition-colors flex items-center"
+          class="ts-grid"
+          [style.--col-w.px]="colWidth()"
+          [style.--day-w.px]="unitWidth()"
+          [style.--hdr-h.px]="HEADER_H"
+          [style.--week-offset.px]="weekOffset()"
+          [style.grid-template-columns]="colWidth() + 'px ' + timelineW() + 'px'"
+          [style.width.px]="colWidth() + timelineW()"
         >
-          <app-scheduler-resource
-            class="w-full"
-            [row]="row"
-            [isCollapsed]="isSidebarCollapsed"
-            (onDetailOpen)="onResourceDetail(row)"
-            (onHide)="onResourceHide(row.resource)"
-          ></app-scheduler-resource>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scheduler Centrale -->
-    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
-      <!-- Wrapper scroll orizzontale nativo -->
-      <div
-        class="flex-1 overflow-x-auto overflow-y-hidden custom-scrollbar"
-        #schedulerScrollContainer
-      >
-        <!-- Content wrapper con larghezza totale fissa -->
-        <div class="relative flex flex-col h-full min-h-0 w-[1px]">
-          <!-- Header Giorni -->
-          <div
-            class="sticky top-0 z-30 min-h-[48px] h-[48px] border-[var(--p-surface-border)] border-b"
-            [style.width.px]="vm.timelineWidth"
-          >
-            <!-- Day cells -->
-            <ng-container *ngFor="let day of vm.days">
-              <div
-                class="absolute top-0 h-full flex flex-col items-center justify-center text-[11px] font-mono font-medium"
-                [style.left.px]="day.x"
-                [style.width.px]="day.unitWidth"
-                [ngClass]="{
-                  'border-r border-[var(--p-surface-border)]': day.limit !== 'endMonth',
-                  'border-r-2 border-[var(--p-surface-highlight)]': day.limit === 'endMonth',
-                  'text-red-400':
-                    day.viewType === 'day' &&
-                    (day.type === 'saturday' || day.type === 'sunday' || day.type === 'holiday'),
-                }"
+          <!-- ANGOLO congelato (top + left) -->
+          <div class="ts-corner" [style.height.px]="HEADER_H">
+            <div class="ts-corner__inner" [class.is-collapsed]="isSidebarCollapsed">
+              <!-- collapse colonna risorse (a sinistra) -->
+              <button
+                type="button"
+                class="ts-corner__toggle"
+                (click)="onToggleSidebar()"
+                [attr.aria-label]="
+                  isSidebarCollapsed ? 'Espandi colonna risorse' : 'Comprimi colonna risorse'
+                "
+                [title]="
+                  isSidebarCollapsed ? 'Espandi colonna risorse' : 'Comprimi colonna risorse'
+                "
               >
-                <span *ngIf="day.viewType === 'day' || day.viewType === 'week'">{{
-                  day.label
-                }}</span>
-                <span *ngIf="day.monthStart">{{ day.monthLabel }}</span>
-              </div>
-            </ng-container>
-          </div>
+                <i
+                  class="fa-solid"
+                  [class.fa-chevron-left]="!isSidebarCollapsed"
+                  [class.fa-chevron-right]="isSidebarCollapsed"
+                ></i>
+              </button>
 
-          <!-- Righe Scheduler -->
-          <div
-            *ngFor="let row of vm.rows"
-            class="relative group shrink-0 contain-layout contain-paint border-b border-[var(--p-surface-border)] hover:bg-[var(--p-surface-hover)]"
-            [style.height.px]="getRowHeight(row)"
-            [style.width.px]="vm.timelineWidth"
-          >
-            <!-- Griglia verticale -->
-            <ng-container *ngFor="let day of vm.days; let i = index">
-              <div
-                class="absolute top-0 h-full pointer-events-none"
-                [style.left.px]="day.x"
-                [style.width.px]="day.unitWidth"
-                [ngClass]="{
-                  'border-r border-[var(--p-surface-border)]': day.limit !== 'endMonth',
-                  'border-r-2 border-[var(--p-surface-highlight)]': day.limit === 'endMonth',
-                }"
-              ></div>
-            </ng-container>
+              @if (!isSidebarCollapsed) {
+                <span class="ts-corner__label">Risorse</span>
 
-            <!-- Tasks -->
-            <div class="absolute top-0 left-0 h-full w-full pointer-events-none">
-              <ng-container *ngFor="let lane of row.lanes; let laneIndex = index">
-                <div class="absolute w-full" [style.top.px]="laneIndex * row.laneHeight">
-                  <ng-container *ngFor="let task of lane">
-                    <app-scheduler-task
-                      [task]="task"
-                      [left]="task.layout.x"
-                      [width]="task.layout.width!"
-                      class="pointer-events-auto absolute"
-                    ></app-scheduler-task>
-                  </ng-container>
-                </div>
-              </ng-container>
+                <!-- indicatore d'ordine = trigger popover (a destra) -->
+                <app-split-button
+                  [ariaLabel]="
+                    'Ordina per ' +
+                    sortKeyLabel +
+                    (sortState().dir === 'asc' ? ', crescente' : ', decrescente')
+                  "
+                  (rightClick)="sortPop.toggle($event)"
+                  [size]="'sm'"
+                >
+                  <div left class="flex items-center gap-2">
+                    <span>{{ sortKeyLabel }}</span>
+
+                    <i
+                      class="fa"
+                      [class.fa-sort-amount-up-alt]="sortState().dir === 'asc'"
+                      [class.fa-sort-amount-down]="sortState().dir === 'desc'"
+                    ></i>
+                  </div>
+
+                  <i right class="fa-solid fa-chevron-down"></i>
+                </app-split-button>
+
+                <p-popover #sortPop styleClass="ts-sort-pop" appendTo="body">
+                  <div class="ts-pop" role="listbox" aria-label="Ordina risorse">
+                    <div class="ts-pop__head">Ordina per</div>
+                    <div class="ts-pop__list">
+                      <button
+                        type="button"
+                        class="ts-pop__opt"
+                        [class.sel]="sortState().key === 'name'"
+                        (click)="onSortKey('name')"
+                        role="option"
+                        [attr.aria-selected]="sortState().key === 'name'"
+                      >
+                        <span class="ts-pop__radio"></span>
+                        <i class="fa-solid fa-sort-alpha-down ts-pop__ico"></i>
+                        <span class="ts-pop__lbl">Nome (A→Z)</span>
+                        @if (sortState().key === 'name') {
+                          <i
+                            class="fa-solid ts-pop__dirmark"
+                            [class.fa-sort-amount-up-alt]="sortState().dir === 'asc'"
+                            [class.fa-sort-amount-down]="sortState().dir === 'desc'"
+                          ></i>
+                        }
+                      </button>
+
+                      <button
+                        type="button"
+                        class="ts-pop__opt"
+                        [class.sel]="sortState().key === 'load'"
+                        (click)="onSortKey('load')"
+                        role="option"
+                        [attr.aria-selected]="sortState().key === 'load'"
+                      >
+                        <span class="ts-pop__radio"></span>
+                        <i class="fa-solid fa-chart-bar ts-pop__ico"></i>
+                        <span class="ts-pop__lbl">Carico / saturazione %</span>
+                        @if (sortState().key === 'load') {
+                          <i
+                            class="fa-solid ts-pop__dirmark"
+                            [class.fa-sort-amount-up-alt]="sortState().dir === 'asc'"
+                            [class.fa-sort-amount-down]="sortState().dir === 'desc'"
+                          ></i>
+                        }
+                      </button>
+                    </div>
+
+                    <div class="ts-pop__dir">
+                      <span class="ts-pop__dirlabel">Direzione</span>
+                      <div class="ts-seg" role="group" aria-label="Direzione ordinamento">
+                        <button
+                          type="button"
+                          [class.on]="sortState().dir === 'asc'"
+                          (click)="onSortDir('asc')"
+                          aria-label="Crescente"
+                        >
+                          <i class="fa-solid fa-sort-amount-up-alt"></i> Cresc.
+                        </button>
+                        <button
+                          type="button"
+                          [class.on]="sortState().dir === 'desc'"
+                          (click)="onSortDir('desc')"
+                          aria-label="Decrescente"
+                        >
+                          <i class="fa-solid fa-sort-amount-down"></i> Decr.
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </p-popover>
+              }
             </div>
           </div>
+
+          <!-- HEADER date congelato in alto (componente dedicato) -->
+          <app-scheduler-timeline-header [days]="vm.days" [headerH]="HEADER_H" />
+
+          <!-- BANDA SCADENZE: angolo congelato + track che scorre col tempo -->
+          <app-scheduler-timeline-deadline
+            [vm]="vm"
+            [showDeadlines]="showDeadlines"
+            [deadlines]="deadlines"
+            [selectedProjectNames]="selectedProjectNames"
+            [isSidebarCollapsed]="isSidebarCollapsed"
+            (showDeadlinesChange)="onShowDeadlinesChange($event)"
+          ></app-scheduler-timeline-deadline>
+
+          <!-- RIGHE RISORSA: cella congelata (left) + corpo corsie.
+               itemsVM() alterna righe normali e intestazioni di gruppo ruolo. -->
+          @for (item of itemsVM(); track $index) {
+            @if (item.kind === 'group-header') {
+              <!-- ── Intestazione gruppo ruolo ── -->
+              <div class="ts-res ts-res--group" [style.height.px]="item.height">
+                <app-resource-group-header
+                  [role]="item.role"
+                  [employeeCount]="item.employeeCount"
+                  [isCollapsed]="isSidebarCollapsed"
+                />
+              </div>
+              <!-- Track vuoto: mantiene la griglia a 2 colonne + mostra bande -->
+              <div class="ts-track ts-track--group" [style.height.px]="item.height">
+                @for (b of bandsVM(); track b.x) {
+                  <div
+                    class="ts-band"
+                    [class.ts-band--weekend]="b.kind === 'weekend'"
+                    [class.ts-band--holiday]="b.kind === 'holiday'"
+                    [style.left.px]="b.x"
+                    [style.width.px]="b.width"
+                  ></div>
+                }
+              </div>
+            } @else {
+              <!-- ── Riga risorsa normale ── -->
+              <div class="ts-res" [style.height.px]="item.rowVM.height">
+                <app-resource-row
+                  class="ts-res__content"
+                  [row]="item.rowVM.rowRef"
+                  [isCollapsed]="isSidebarCollapsed"
+                  (onDetailOpen)="onResourceDetail(item.rowVM.rowRef)"
+                  (onHide)="onResourceHide(item.rowVM.resource)"
+                  [totalLanes]="item.rowVM.totalLanes"
+                  [hiddenTaskCount]="item.rowVM.hiddenTaskCount"
+                  [expanded]="item.rowVM.expanded"
+                  [laneCap]="LANE_CAP"
+                  (onToggleExpand)="toggleExpand(item.rowVM.resource)"
+                ></app-resource-row>
+              </div>
+
+              <!-- corpo riga: gridline + bande weekend + barre task -->
+              <div class="ts-track" [class.ts-track--day]="isDayMode" [style.height.px]="item.rowVM.height">
+                @for (b of bandsVM(); track b.x) {
+                  <div
+                    class="ts-band"
+                    [class.ts-band--weekend]="b.kind === 'weekend'"
+                    [class.ts-band--holiday]="b.kind === 'holiday'"
+                    [style.left.px]="b.x"
+                    [style.width.px]="b.width"
+                  ></div>
+                }
+                <div class="ts-bars">
+                  @for (bar of item.rowVM.bars; track bar.task.id) {
+                    <div class="ts-bar" [style.top.px]="bar.top">
+                      <app-scheduler-task
+                        class="pointer-events-auto absolute"
+                        [task]="bar.task"
+                        [left]="bar.left"
+                        [width]="bar.width"
+                      ></app-scheduler-task>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          }
+
+          <!-- LINEA OGGI: un solo elemento che attraversa tutte le righe, sotto la colonna risorse congelata -->
+          @if (overlayVM(); as ov) {
+            @if (ov.todayX !== null) {
+              <div
+                class="ts-today-line"
+                [style.left.px]="colWidth() + ov.todayX"
+                [style.top.px]="HEADER_H"
+              ></div>
+            }
+          }
+
+          <!-- LINEE SCADENZA: una per deadline, colore progetto, attraversa tutte le righe -->
+          @if (deadlineBand(); as band) {
+            @for (d of band.items; track d.id) {
+              <div
+                class="dl-line"
+                [class.is-passed]="d.passed"
+                [style.left.px]="colWidth() + d.x"
+                [style.top.px]="HEADER_H"
+                [style.--c]="d.color"
+              ></div>
+            }
+          }
         </div>
       </div>
     </div>
 
     <!-- ================================================================= -->
-    <!-- AREA SIDE PANELS                                                  -->
+    <!-- AREA SIDE PANELS (invariata)                                      -->
     <!-- ================================================================= -->
     <!-- 1. PANNELLO DETTAGLIO RISORSA SINGOLA -->
     <div
@@ -174,10 +288,10 @@
       [class.invisible]="activePanel !== 'resource'"
     >
       <div class="w-100 h-full">
-        <!-- Teniamo l'if solo sui dati interni per evitare rendering inutili di template vuoti -->
         @if (selectedResource) {
           <app-resource-detail-panel
             [resource]="selectedResource"
+            [headerhigh]="HEADER_H"
             (onClose)="closePanel.emit()"
           ></app-resource-detail-panel>
         }
@@ -195,7 +309,11 @@
       [class.invisible]="activePanel !== 'generalStats'"
     >
       <div class="w-100 h-full">
-        <app-stats-detail-panel [summary]="vm.summary" (onClose)="closePanel.emit()">
+        <app-stats-detail-panel
+          [summary]="vm.summary"
+          (onClose)="closePanel.emit()"
+          [headerhigh]="HEADER_H"
+        >
         </app-stats-detail-panel>
       </div>
     </div>

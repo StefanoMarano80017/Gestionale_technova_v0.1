@@ -1,0 +1,108 @@
+// AppAvatarComponent
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.app-avatar {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  background: var(--p-surface-subtlehover);
+  color: var(--ts-text);
+  user-select: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &--selected {
+    background: color-mix(in srgb, var(--color-primary-500) 18%, transparent);
+    color: var(--avatar-color, var(--color-primary-500));
+  }
+}
+
+.app-avatar__img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.app-avatar__initials {
+  line-height: 1;
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+// Dimensioni (px fissi: scala dedicata avatar; font-size dai token tipografici)
+.app-avatar[data-size='xs'] {
+  width: 24px;
+  height: 24px;
+  font-size: var(--font-size-xs);
+}
+.app-avatar[data-size='sm'] {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-base);
+}
+.app-avatar[data-size='md'] {
+  width: 40px;
+  height: 40px;
+  font-size: var(--font-size-xl);
+}
+.app-avatar[data-size='lg'] {
+  width: 48px;
+  height: 48px;
+  font-size: var(--font-size-2xl);
+}
+
+// Indicatore di stato (dot in basso a destra)
+.app-avatar__status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 30%;
+  min-width: 7px;
+  max-width: 12px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-surface-card);
+  box-sizing: border-box;
+}
+.app-avatar__status[data-status='online'] {
+  background: var(--color-success);
+}
+.app-avatar__status[data-status='offline'] {
+  background: var(--color-text-faint);
+}
+.app-avatar__status[data-status='busy'] {
+  background: var(--color-warning);
+}
+
+.app-avatar__name {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  white-space: nowrap;
+
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+    
+  &--selected {
+    font-weight: var(--font-weight-bold);
+    transform: translateX(2px);
+    color: var(--p-primary-500);
+  }
+}

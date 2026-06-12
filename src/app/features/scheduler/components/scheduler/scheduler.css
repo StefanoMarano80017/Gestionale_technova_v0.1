@@ -1,0 +1,3 @@
+/* Lo Scheduler è un orchestratore senza grafica propria: ogni view porta i
+   propri stili. Le due view riempiono lo spazio del contenitore tramite le
+   utility `block w-full h-full` applicate nel template. */
