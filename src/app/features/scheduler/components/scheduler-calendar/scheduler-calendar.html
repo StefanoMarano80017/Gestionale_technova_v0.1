@@ -1,5 +1,10 @@
-@if (month) {
-  <div class="flex flex-col h-full w-full bg-[var(--p-surface-panel)] overflow-hidden">
+@if (month) {                                                                                                     
+  <div
+    class="flex flex-col h-full w-full bg-[var(--p-surface-panel)] overflow-hidden calendar-wrapper"
+    (wheel)="onWheel($event)"
+    [class.month-enter]="animationClass === 'month-enter'"
+    [class.month-enter-2]="animationClass === 'month-enter-2'"
+  >
     @if (!month.hasResource) {
       <!-- EMPTY STATE -->
       <div class="flex-1 flex flex-col items-center justify-center gap-2 text-center p-8">
@@ -14,12 +19,7 @@
     } @else {
       <!-- ===================== INTESTAZIONI GIORNI ===================== -->
       <div
-        class="
-          grid 
-          grid-cols-7 
-          shrink-0 
-          border-b 
-          border-[var(--p-surface-border)] bg-[var(--p-surface-card)]"
+        class="grid grid-cols-7 shrink-0 border-b border-[var(--p-surface-border)] bg-[var(--p-surface-card)]"
       >
         @for (h of month.weekdayHeaders; track h; let i = $index) {
           <div
@@ -60,15 +60,9 @@
                   </span>
                 }
 
+                <!-- Bottoni -->
                 <div
-                  class="
-                    absolute right-1 bottom-0.5 flex items-center gap-1 h-full 
-                    opacity-0 translate-x-2 pointer-events-none 
-                    transition-all duration-250 ease-in-out delay-75 
-                    group-hover:opacity-100 group-hover:translate-x-0 
-                    group-hover:pointer-events-auto bg-[var(--p-surface-panel)] 
-                    group-hover:bg-[var(--p-surface-hover)]
-                  "
+                  class="absolute right-1 bottom-0.5 flex items-center gap-1 h-full opacity-0 translate-x-2 pointer-events-none transition-all duration-250 ease-in-out delay-75 group-hover:opacity-100 group-hover:translate-x-0 group-hover:pointer-events-auto bg-[var(--p-surface-panel)] group-hover:bg-[var(--p-surface-hover)]"
                 >
                   <button
                     appButton
@@ -109,7 +103,9 @@
                     size="sm"
                     iconLeft="pi pi-plus"
                     class="transform scale-90 opacity-0 transition-all duration-250 group-hover:opacity-100"
-                  >Azione Centrale</button>
+                  >
+                    Azione Centrale
+                  </button>
                 </div>
               }
             </div>

@@ -1,0 +1,113 @@
+/* Riga gruppo-ruolo. L'host È la riga flex; grp-name/gtot sono congelate. */
+:host {
+  display: flex;
+  height: 38px;
+  background: var(--subpanel);
+  border-bottom: 1px solid var(--grid-line-strong);
+  cursor: pointer;
+}
+:host(:hover) .grp-name {
+  background: var(--hover);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.faint {
+  color: var(--faint);
+}
+.nb {
+  font-weight: 400;
+}
+.c-ok {
+  color: var(--ok);
+}
+.c-warn {
+  color: var(--warn);
+}
+.c-hot {
+  color: var(--hot);
+}
+.c-muted {
+  color: var(--muted);
+}
+
+.grp-name {
+  position: sticky;
+  left: 0;
+  z-index: 21;
+  width: var(--col-w);
+  flex-shrink: 0;
+  background: var(--subpanel);
+  border-right: 1px solid var(--grid-line-strong);
+  box-shadow: var(--freeze-shadow);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+}
+.grp-name i.chev {
+  font-size: 11px;
+  color: var(--muted);
+  transition: transform 0.16s;
+}
+:host(.collapsed) .grp-name i.chev {
+  transform: rotate(-90deg);
+}
+.grp-name .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.grp-name .gl {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.grp-name .gc {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+  background: var(--inset);
+  border-radius: var(--r-pill);
+  padding: 1px 6px;
+}
+
+.gcell {
+  flex: 1 0 var(--cell-w);
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-right: 1px solid var(--grid-line);
+}
+.gcell .gv {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gtot {
+  position: sticky;
+  right: 0;
+  z-index: 21;
+  width: var(--tot-w);
+  flex-shrink: 0;
+  background: var(--subpanel);
+  border-left: 1px solid var(--grid-line-strong);
+  box-shadow: var(--freeze-shadow-l);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.gtot .gv {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}

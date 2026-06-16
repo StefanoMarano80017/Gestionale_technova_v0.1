@@ -1,4 +1,95 @@
-.active-link {
-    border-left: 6px solid var(--p-primary-500);
-    color: var(--p-text-color);
+:host {
+  display: block;
+}
+
+.rail {
+  width: 56px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  background: var(--p-content-background);
+  border-right: 1px solid var(--p-surface-border);
+  color: var(--p-text-color);
+}
+
+/* brand */
+.rail-brand {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: var(--p-primary-color);
+  color: var(--p-primary-contrast-color, #fff);
+}
+
+.rail-brand__mark {
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.rail-spacer {
+  flex: 1;
+}
+
+.rail-divider {
+  width: 24px;
+  height: 1px;
+  margin: 8px 0;
+  background: var(--p-surface-border);
+  opacity: 0.8;
+}
+
+.rail-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+}
+
+/* voce del rail (nav + notifiche) */
+.rail-item {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+.rail-item:hover {
+  background: var(--p-surface-100);
+  color: var(--p-text-color);
+}
+.rail-item i {
+  font-size: 17px;
+}
+.rail-item.is-active {
+  background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+  color: var(--p-primary-color);
+}
+
+.rail-avatar {
+  margin-top: 4px;
 }

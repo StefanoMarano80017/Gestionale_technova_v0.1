@@ -54,6 +54,30 @@
   color: var(--p-red-500);
 }
 
-/* I micro-bottoni delle celle ora usano <button appButton iconOnly size="sm">
-   (libreria condivisa): le vecchie regole ::ng-deep .btn-cell-action sono
-   state rimosse con la migrazione (FASE 5). */
+/* rombo */
+.diamond {
+  transform: rotate(45deg);
+  border-radius: 4px;
+}
+
+/* icona dentro il rombo */
+.diamond i {
+  transform: rotate(-45deg);
+}
+
+
+.month-enter,
+.month-enter-2 {
+  animation: month-enter 220ms ease-out;
+}
+
+@keyframes month-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

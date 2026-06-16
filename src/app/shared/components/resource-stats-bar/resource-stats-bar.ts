@@ -1,11 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, computed, Input } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 import { Tooltip } from 'primeng/tooltip';
 import { DividerModule } from 'primeng/divider';
 
-
-import { ResourceStats } from '../../../features/scheduler/models/index';
+import { ResourceStats } from '../../domain';
 
 interface StatSegment {
   label: string;
@@ -26,6 +25,15 @@ export class ResourceStatsBar {
   @Input({ required: true })
   stats!: ResourceStats;
 
+  @Input() totalPosition: 'inline' | 'stacked' = 'inline';
+
+  /** Colore semaforo del contatore ore (verde/arancio/rosso). `null` = nessun colore. */
+  @Input() countStatus: 'ok' | 'warn' | 'hot' | null = null;
+
+  get visibleSegments(): StatSegment[] {
+    return this.segments.filter((s) => s.hours > 0);
+  }
+  
   get segments(): StatSegment[] {
     return [
       {

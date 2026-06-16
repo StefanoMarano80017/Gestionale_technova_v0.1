@@ -1,0 +1,245 @@
+:host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.pt-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ── Tabella ── */
+.pt {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-lg);
+  color: var(--ts-text, var(--text));
+}
+
+.pt thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: start;
+  padding: 9px 14px;
+  background: var(--ts-sub, var(--subpanel));
+  border-bottom: 1px solid var(--ts-border, var(--border));
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ts-muted, var(--muted));
+  white-space: nowrap;
+}
+
+.pt tbody td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--ts-gridline, var(--border));
+  vertical-align: middle;
+}
+.pt tbody tr {
+  transition: background 0.1s ease;
+}
+.pt tbody tr:hover {
+  background: var(--ts-hover, var(--hover));
+}
+
+/* ── Larghezze colonne (densità compatta) ── */
+.pt-col-name { width: 30%; }
+.pt-col-customer { width: 15%; }
+.pt-col-team { width: 110px; }
+.pt-col-status { width: 110px; }
+.pt-col-budget { width: 140px; }
+.pt-col-progress { width: 150px; }
+.pt-col-actions { width: 104px; }
+
+/* ── Colonna Progetto ── */
+.pt-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pt-name__dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--ts-muted, var(--muted));
+}
+.pt-name__dot[data-cat='sviluppo'] { background: var(--p-purple-400, var(--color-info)); }
+.pt-name__dot[data-cat='ricerca'] { background: var(--color-info); }
+.pt-name__dot[data-cat='altro'] { background: var(--ts-muted, var(--muted)); }
+.pt-name__text {
+  min-width: 0;
+}
+.pt-name__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pt-name__title {
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pt-code {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--ts-inset, var(--inset));
+  border: 1px solid var(--ts-border, var(--border));
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--ts-muted, var(--muted));
+}
+.pt-name__sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: var(--font-size-base);
+  color: var(--ts-muted, var(--muted));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pt-name__sub i {
+  font-size: 9px;
+  opacity: 0.8;
+}
+.pt-sep { opacity: 0.5; }
+.pt-dates {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Cliente ── */
+.pt-customer {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Team ── */
+.pt-team {
+  display: inline-flex;
+  align-items: center;
+}
+.pt-team__a {
+  margin-inline-end: -7px;
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 0 2px var(--ts-card, var(--card));
+  transition: transform 0.1s ease;
+}
+.pt tbody tr:hover .pt-team__a {
+  box-shadow: 0 0 0 2px var(--ts-hover, var(--hover));
+}
+.pt-team__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 5px;
+  margin-inline-start: 1px;
+  border-radius: var(--radius-pill);
+  background: var(--ts-inset, var(--inset));
+  border: 1px solid var(--ts-border, var(--border));
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--ts-muted, var(--muted));
+}
+
+/* ── Barre (budget + avanzamento) ── */
+.pt-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--ts-inset, var(--inset));
+  overflow: hidden;
+}
+.pt-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ts-primary, var(--primary));
+  transition: width 0.3s ease;
+}
+.pt-bar__fill.is-hot { background: var(--color-danger-500); }
+.pt-bar__fill[data-status='on-track'] { background: var(--color-success); }
+.pt-bar__fill[data-status='at-risk'] { background: var(--color-warning); }
+.pt-bar__fill[data-status='overdue'] { background: var(--color-danger-500); }
+
+/* ── Budget ── */
+.pt-budget {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pt-budget__nums {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pt-budget__spent {
+  font-weight: var(--font-weight-semibold);
+}
+.pt-budget__spent.is-hot { color: var(--color-danger-500); }
+.pt-budget__total {
+  font-size: var(--font-size-base);
+  color: var(--ts-muted, var(--muted));
+}
+
+/* ── Avanzamento ── */
+.pt-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pt-progress__val {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Azioni ── */
+.pt-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.45;
+  transition: opacity 0.12s ease;
+}
+.pt tbody tr:hover .pt-actions {
+  opacity: 1;
+}
+.pt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ts-muted, var(--muted));
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.pt-icon-btn i { font-size: 12px; }
+.pt-icon-btn:hover {
+  background: var(--ts-card, var(--card));
+  color: var(--ts-primary, var(--primary));
+  box-shadow: var(--shadow-sm);
+}
+.pt-icon-btn:focus-visible {
+  outline: 2px solid var(--ts-primary, var(--primary));
+  outline-offset: 1px;
+}

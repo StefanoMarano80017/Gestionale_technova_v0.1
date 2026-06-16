@@ -1,0 +1,36 @@
+<div class="es">
+  <!-- Illustrazione: cartella + cards che "volano dentro", costruita con i token -->
+  <div class="es__art" aria-hidden="true">
+    <span class="es__glow"></span>
+    <span class="es__card es__card--a"></span>
+    <span class="es__card es__card--b"></span>
+    <div class="es__folder">
+      <i class="fa-regular fa-folder-open"></i>
+    </div>
+    @if (variant() === 'no-result') {
+      <span class="es__badge"><i class="fa-solid fa-magnifying-glass"></i></span>
+    } @else {
+      <span class="es__badge es__badge--plus"><i class="fa-solid fa-plus"></i></span>
+    }
+  </div>
+
+  @if (variant() === 'no-result') {
+    <h2 class="es__title">Nessun progetto trovato</h2>
+    <p class="es__text">
+      Nessun progetto corrisponde ai filtri impostati. Prova a modificare la ricerca
+      o ad azzerare i filtri per vedere tutto il portfolio.
+    </p>
+    <button appButton variant="secondary" iconLeft="fa-solid fa-filter-circle-xmark" (clicked)="clearFilters.emit()">
+      Azzera filtri
+    </button>
+  } @else {
+    <h2 class="es__title">Nessun progetto, ancora</h2>
+    <p class="es__text">
+      Crea il tuo primo progetto per iniziare a pianificare attività, monitorare il
+      budget e riconciliare le ore del team.
+    </p>
+    <button appButton variant="primary" iconLeft="fa-solid fa-plus" (clicked)="create.emit()">
+      Crea primo progetto
+    </button>
+  }
+</div>

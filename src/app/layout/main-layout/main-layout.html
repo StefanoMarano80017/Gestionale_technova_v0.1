@@ -1,18 +1,8 @@
-<main class="flex w-full h-screen overflow-hidden bg-[var(--p-surface-panel)]">
-  <app-sidebar-menu class="flex-shrink-0 border-r border-[var(--p-surface-border)]">
-  </app-sidebar-menu>
+<div class="app">
+  <app-sidebar-menu class="rail" />
 
-  <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-    @if (isBreadcrumbVisible$ | async) {
-      <p-breadcrumb
-        [home]="home"
-        [model]="(breadcrumbs$ | async) ?? []"
-        styleClass="bg-transparent"
-      />
-    }
-
-    <div class="flex-1 flex flex-col overflow-hidden">
-      <router-outlet></router-outlet>
-    </div>
+  <div class="main">
+    <app-top-bar />
+    <router-outlet />
   </div>
-</main>
+</div>

@@ -1,0 +1,103 @@
+<p-dialog
+  [visible]="visible()"
+  (visibleChange)="onVisibleChange($event)"
+  [modal]="true"
+  [showHeader]="false"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [closeOnEscape]="true"
+  [style]="{ width: '460px', maxWidth: '94vw' }"
+  [contentStyle]="{ padding: '0' }"
+  styleClass="cd-dialog"
+>
+  @if (d(); as detail) {
+    <div class="cd">
+      <div class="so-head">
+        <div class="so-top">
+          <span class="so-av">{{ detail.person.in }}</span>
+          <div class="so-id">
+            <div class="nm">{{ detail.person.nm }}</div>
+            <div class="ti">{{ detail.person.title }} · {{ detail.role.label }}</div>
+          </div>
+          <button class="so-close" (click)="onClose()" title="Chiudi (Esc)" aria-label="Chiudi">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="so-ctx">
+          <span class="so-chip"><i class="fa-solid fa-folder"></i><span class="code">{{ detail.project.code }}</span></span>
+          <span class="so-chip"><i class="fa-solid fa-calendar"></i>{{ detail.periodLabel }}</span>
+          <span class="so-chip ver"><i class="fa-solid fa-layer-group"></i>OdS {{ detail.version.label }}</span>
+        </div>
+      </div>
+
+      <div class="so-body">
+        <div class="so-stats">
+          <div class="stat">
+            <div class="k">Budget OdS</div>
+            <div class="v">{{ detail.cell.b }}<span class="u">h</span></div>
+          </div>
+          <div class="stat">
+            <div class="k">Consuntivo</div>
+            <div class="v">{{ detail.cell.a }}<span class="u">h</span></div>
+          </div>
+          <div class="stat" [class]="statKind()">
+            <div class="k">Delta</div>
+            <div class="v">{{ delta() > 0 ? '+' : '' }}{{ delta() }}<span class="u">h</span></div>
+          </div>
+        </div>
+
+        @if (detail.sim && budgetDiff() !== 0) {
+          <div class="sim-note">
+            <i class="fa-solid fa-right-left"></i>
+            <span>In <b>{{ detail.fromVersion.label }}</b> il budget era <b class="mono">{{ detail.cell.b0 }}h</b>
+              · variazione <b class="mono">{{ budgetDiff() > 0 ? '+' : '' }}{{ budgetDiff() }}h</b> verso {{ detail.version.label }}</span>
+          </div>
+        }
+
+        <div class="so-section">Righe OdS · piano <span class="ln"></span></div>
+        @if (detail.cell.lines.length === 0) {
+          <div class="empty">Nessuna riga pianificata in questo periodo.</div>
+        }
+        @for (l of detail.cell.lines; track $index) {
+          <div class="line-row">
+            <span class="sw" [style.background]="wpInfo(l.wp).color"></span>
+            <span class="lc">{{ l.wp }}</span>
+            <span class="ln2">{{ wpInfo(l.wp).name }}</span>
+            @if (detail.sim && l.budget0 !== l.budget) {
+              <span class="bwas mono">{{ l.budget0 }}</span>
+            }
+            <span class="bh">{{ l.budget }}<span class="un"> h</span></span>
+          </div>
+        }
+
+        <div class="so-section mt">Timesheet · consuntivo <span class="ln"></span>
+          <span class="count">{{ detail.cell.entries.length }} voci</span>
+        </div>
+        @if (detail.cell.entries.length === 0) {
+          <div class="empty">Nessuna ora rendicontata.</div>
+        }
+        @for (e of detail.cell.entries; track $index) {
+          <div class="entry">
+            <span class="date tnum">{{ e.date }}</span>
+            <span class="wp" [style.background]="wpInfo(e.wp).color">{{ e.wp }}</span>
+            <span class="tk">{{ e.task }}</span>
+            <span class="hh">{{ e.hours }}<span class="un">h</span></span>
+          </div>
+        }
+      </div>
+
+      <div class="so-foot">
+        <div class="tot">
+          <span class="k">Tot. consuntivo</span>
+          <span class="v" [class]="statusTextClass()">{{ detail.cell.a }} h</span>
+        </div>
+        <span class="spacer"></span>
+        <div class="so-note" [class]="noteKind()">
+          <i class="fa-solid" [class.fa-check]="status() === 'ok'" [class.fa-triangle-exclamation]="status() !== 'ok'"></i>
+          <span>{{ verdict() }}</span>
+        </div>
+      </div>
+    </div>
+  }
+</p-dialog>

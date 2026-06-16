@@ -1,0 +1,21 @@
+<div class="res-cell">
+  <app-resource-row [row]="resourceRow()" [showStats]="false" [showOptions]="false" />
+</div>
+
+@for (col of columns(); track col.key; let i = $index) {
+  <app-recon-pivot-cell
+    [cell]="row().cells[i]"
+    [isCurrent]="col.isCurrent"
+    [selected]="selectedColKey() === col.key"
+    [sim]="sim()"
+    (open)="openCell.emit({ col, cell: row().cells[i] })"
+  />
+}
+
+<div class="tot-cell">
+  <app-resource-stats-bar
+    [stats]="row().stats"
+    [countStatus]="countStatus()"
+    totalPosition="stacked"
+  />
+</div>

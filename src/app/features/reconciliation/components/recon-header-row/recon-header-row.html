@@ -1,0 +1,13 @@
+<div class="corner">
+  <span class="rl">Risorsa / Ruolo</span>
+  <span class="rc tnum">{{ peopleCount() }}</span>
+</div>
+
+@for (col of columns(); track col.key) {
+  <div class="mhead" [class.cur]="col.isCurrent">
+    <span class="mn">{{ col.label }}</span>
+    <span class="my">{{ col.sub }}</span>
+  </div>
+}
+
+<div class="thead">Totale</div>

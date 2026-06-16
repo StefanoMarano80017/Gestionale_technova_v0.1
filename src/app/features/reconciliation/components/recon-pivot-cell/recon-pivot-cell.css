@@ -1,0 +1,140 @@
+/* Host = cella-periodo. `min-width: 0` è essenziale: impedisce che il
+   contenuto (numeri/badge) gonfi la cella oltre `--cell-w`, mantenendo le
+   colonne allineate tra header / gruppo / persone / footer. */
+:host {
+  position: relative;
+  flex: 1 0 var(--cell-w);
+  min-width: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--grid-line);
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background 0.1s;
+}
+:host(:hover) { background: var(--hover); }
+:host(.cur) { background: color-mix(in srgb, var(--primary-weak) 50%, transparent); }
+:host(.sel) {
+  box-shadow: inset 0 0 0 2px var(--primary);
+  background: var(--primary-weak);
+}
+
+:host(.none) .dash {
+  color: var(--faint);
+  font-size: 18px; /* Aumentato da 14px per renderlo più visibile */
+  opacity: 0.5;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+.accent {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+}
+
+.cell-body {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+
+/* --- BLOCCO ORE --- (può ridursi; il badge trend non si comprime) */
+.hours-block {
+  display: flex;
+  align-items: baseline;
+  gap: 5px; /* Leggermente aumentato per far respirare i font più grandi */
+  min-width: 0;
+}
+.hours-block .a {
+  font-family: var(--mono);
+  font-size: 15px; /* Aumentato da 13px */
+  font-weight: 600;
+  color: var(--text);
+}
+.hours-block .sl {
+  color: var(--faint);
+  font-size: 13px; /* Aumentato da 11px */
+}
+.hours-block .b {
+  font-family: var(--mono);
+  font-size: 13px; /* Aumentato da 11px */
+  color: var(--muted);
+}
+.bwas {
+  font-family: var(--mono);
+  font-size: 11.5px; /* Aumentato da 9.5px */
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+.trend-block {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0; /* Evita che il badge venga schiacciato se lo spazio scarseggia */
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 12px; /* Aumentato da 10px */
+  font-weight: 600;
+  padding: 4px 8px; /* Aumentato per proporzione col font */
+  border-radius: 4px;
+}
+.delta i {
+  font-size: 12px; /* Aumentato da 10px */
+}
+
+/* Colori calcolati in base allo stato dell'host (invariati, ma applicati al nuovo badge) */
+:host(.ok) .accent { background: var(--ok); }
+:host(.ok) .delta { color: var(--ok); background: var(--ok-wash); }
+
+:host(.warn) .accent { background: var(--warn); }
+:host(.warn) .delta { color: var(--warn); background: var(--warn-wash); }
+
+:host(.hot) .accent { background: var(--hot); }
+:host(.hot) .delta { color: var(--hot); background: var(--hot-wash); }
+
+:host(.extra) .accent { background: var(--primary); }
+:host(.extra) .delta { color: var(--primary-text); background: var(--primary-weak); }
+
+/* Nessun dato */
+:host(.none) {
+  cursor: default;
+  align-items: center;
+  justify-content: center;
+}
+:host(.none:hover) { background: transparent; }
+:host(.none) .dash {
+  color: var(--faint);
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+/* Indicatore di budget modificato. Spostato leggermente in alto a destra per non coprire il badge del trend. */
+.simtag {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-family: var(--mono);
+  font-size: 10px; /* Aumentato da 8px */
+  font-weight: 700;
+  padding: 2px 4px; /* Aumentato per proporzione */
+  border-radius: 2px;
+  background: var(--primary);
+  color: #fff;
+  line-height: 1;
+  opacity: 0.9;
+}

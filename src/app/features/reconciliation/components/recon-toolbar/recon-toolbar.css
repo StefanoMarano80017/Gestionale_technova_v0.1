@@ -1,0 +1,138 @@
+/* Toolbar della matrice (identica allo Scheduler). L'host È la barra. */
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 14px;
+  flex-shrink: 0;
+  background: var(--p-surface-subpanel, var(--subpanel));
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.ts-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.ts-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--ts-border, var(--border));
+  margin: 0 2px;
+  flex: 0 0 auto;
+}
+
+/* segmented (Orizzonte) */
+.r-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--ts-border, var(--border));
+  border-radius: var(--ts-radius, var(--r-md));
+  background: var(--ts-inset, var(--inset));
+  height: var(--ts-h);
+}
+.r-seg button {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ts-muted, var(--muted));
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.r-seg button i {
+  font-size: 11px;
+}
+.r-seg button:hover:not(.on) {
+  color: var(--ts-text, var(--text));
+  background: var(--ts-hover, var(--hover));
+}
+.r-seg button.on {
+  background: var(--ts-primary, var(--primary));
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* separatore "confronta con" tra le due versioni OdS in simulazione */
+.r-vs {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ts-primary, var(--primary));
+  font-size: 11px;
+}
+
+/* date-range PrimeNG (Periodo) — pill mono con icona calendario, come .ts-range dello Scheduler */
+:host ::ng-deep .r-range input.p-datepicker-input {
+  height: var(--ts-h);
+  min-width: 190px;
+  border: 1px solid var(--ts-border, var(--border));
+  border-radius: var(--ts-radius, var(--r-md));
+  background: var(--ts-card, var(--card));
+  color: var(--ts-text, var(--text));
+  font-family: var(--mono);
+  font-size: 12px;
+  box-shadow: none;
+}
+:host ::ng-deep .r-range input.p-datepicker-input:hover {
+  border-color: var(--ts-muted, var(--muted));
+}
+:host ::ng-deep .r-range .p-datepicker-input-icon {
+  color: var(--ts-muted, var(--muted));
+  inset-inline-start: 11px;
+  font-size: 12px;
+}
+:host ::ng-deep .r-range input.p-datepicker-input:focus-visible {
+  outline: 2px solid var(--ts-primary, var(--primary));
+  outline-offset: 2px;
+}
+
+/* toggle on/off (Simulazione / Export) */
+.ts-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ts-h);
+  padding: 0 12px;
+  border: 1px solid var(--ts-border, var(--border));
+  border-radius: var(--ts-radius, var(--r-md));
+  background: var(--ts-card, var(--card));
+  color: var(--ts-muted, var(--muted));
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+.ts-view-toggle:hover {
+  background: var(--ts-hover, var(--hover));
+  color: var(--ts-text, var(--text));
+}
+.ts-view-toggle.is-on {
+  color: var(--ts-primary, var(--primary));
+  border-color: var(--ts-primary-border, var(--primary-border));
+  background: var(--ts-primary-weak, var(--primary-weak));
+}
+.ts-view-toggle i {
+  font-size: 12px;
+}
+.r-seg button:focus-visible,
+.ts-view-toggle:focus-visible {
+  outline: 2px solid var(--ts-primary, var(--primary));
+  outline-offset: 2px;
+}

@@ -1,0 +1,125 @@
+/* Topbar full-bleed (50px) — chrome condivisa sopra ogni vista.
+   Usa i token PrimeNG (--p-*) per essere theme-aware come il resto della shell. */
+:host {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  flex-shrink: 0;
+  padding: 0 14px;
+  background: var(--p-content-background);
+  border-bottom: 1px solid var(--p-surface-border);
+  z-index: 20;
+}
+
+.tb-crumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.tb-ic {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+  color: var(--p-primary-color);
+  font-size: 13px;
+}
+.tb-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--p-text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-spacer {
+  flex: 1;
+}
+
+/* ricerca globale (visuale) */
+.tb-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  min-width: 240px;
+  padding: 0 11px;
+  border: 1px solid var(--p-surface-border);
+  border-radius: 7px;
+  background: var(--p-content-background);
+  color: var(--p-text-muted-color);
+  cursor: text;
+  transition: border-color 0.14s ease;
+}
+.tb-search:hover {
+  border-color: var(--p-text-muted-color);
+}
+.tb-search .pi {
+  font-size: 13px;
+  color: var(--p-text-muted-color);
+}
+.tb-search .ph {
+  flex: 1;
+  font-size: 12px;
+  color: var(--p-text-muted-color);
+}
+.tb-search .kbd {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--p-text-muted-color);
+  border: 1px solid var(--p-surface-border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* icona azione (notifiche) */
+.tb-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--p-surface-border);
+  border-radius: 7px;
+  background: var(--p-content-background);
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease;
+}
+.tb-icon:hover {
+  color: var(--p-text-color);
+  border-color: var(--p-text-muted-color);
+}
+
+/* user chip */
+.tb-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 3px;
+  border: 1px solid var(--p-surface-border);
+  border-radius: 999px;
+  background: var(--p-content-background);
+}
+.tb-user__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p-text-color);
+  white-space: nowrap;
+}
+
+/* responsive: nascondi la ricerca su viewport stretti */
+@media (max-width: 1180px) {
+  .tb-search,
+  .tb-user__name {
+    display: none;
+  }
+}

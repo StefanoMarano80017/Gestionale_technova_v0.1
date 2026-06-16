@@ -1,0 +1,72 @@
+/* Stepper mese condiviso — look identico alla toolbar Scheduler.
+   Usa i token globali --ts-* (definiti su :root in styles/tokens). */
+:host {
+  display: inline-flex;
+  align-items: center;
+  height: var(--ts-h);
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-card);
+  overflow: hidden;
+}
+
+.ts-stepper__arrow {
+  width: 30px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ts-muted);
+  cursor: pointer;
+  transition:
+    background 0.13s ease,
+    color 0.13s ease;
+}
+.ts-stepper__arrow:hover:not(:disabled) {
+  background: var(--ts-hover);
+  color: var(--ts-text);
+}
+.ts-stepper__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ts-stepper__arrow i {
+  font-size: 11px;
+}
+.ts-stepper__arrow:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: -2px;
+}
+
+/* Datepicker (vista-mese) incassato: niente bordo/box-shadow propri, look mono
+   centrato; i divisori laterali vengono dai bordi dello stepper. */
+:host ::ng-deep .ts-month-picker.p-datepicker {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+:host ::ng-deep .ts-month-picker .p-datepicker-input {
+  height: 100%;
+  width: 118px;
+  min-width: 118px;
+  padding: 0 10px;
+  border: none;
+  border-left: 1px solid var(--ts-border);
+  border-right: 1px solid var(--ts-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--ts-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ts-text);
+  text-align: center;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+:host ::ng-deep .ts-month-picker .p-datepicker-input:hover {
+  background: var(--ts-hover);
+}

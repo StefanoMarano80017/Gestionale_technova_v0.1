@@ -1,4 +1,4 @@
-import { ResourceStats } from '../domain/scheduler-task.domain';
+import { ResourceStats } from '../../../../shared/domain';
 import { DayType, SchedulerTaskViewModel } from './scheduler-view.model';
 
 /**

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  HostListener,
+  Input,
+  Output,
+  inject,
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -12,6 +22,7 @@ import { CalendarDayTasks } from '../calendar-day-tasks/calendar-day-tasks';
 import { AppButtonComponent } from '../../../../shared';
 
 import { CalendarMonthViewModel } from '../../models/index';
+import { Subject, throttleTime } from 'rxjs';
 
 /**
  * Vista calendario mensile mono-risorsa (stile Google Calendar).
@@ -37,10 +48,23 @@ import { CalendarMonthViewModel } from '../../models/index';
     AppButtonComponent,
   ],
   templateUrl: './scheduler-calendar.html',
-  styleUrl: './scheduler-calendar.css',
+  styleUrl: './scheduler-calendar.scss',
 })
 export class SchedulerCalendar {
-  @Input() month: CalendarMonthViewModel | null = null;
+  private _month: CalendarMonthViewModel | null = null;
+
+  @Input()
+  set month(value: CalendarMonthViewModel | null) {
+    this._month = value;
+
+    if (value) {
+      this.triggerAnimation();
+    }
+  }
+
+  get month(): CalendarMonthViewModel | null {
+    return this._month;
+  }
   /** Elenco nomi risorse selezionabili nel dropdown / con le frecce. */
   @Input() resources: string[] = [];
 
@@ -84,5 +108,36 @@ export class SchedulerCalendar {
       // Sopra le 6 ore: Rosso
       return `text-red-600 dark:text-red-400`;
     }
+  }
+
+  private wheel$ = new Subject<number>();
+
+  constructor() {
+    this.wheel$.pipe(throttleTime(300)).subscribe((delta) => {
+      if (delta < 0) {
+        this.nextMonth.emit();
+      } else {
+        this.prevMonth.emit();
+      }
+    });
+  }
+
+  onWheel(event: WheelEvent): void {
+    event.preventDefault();
+    this.wheel$.next(event.deltaY);
+  }
+
+  private cdr = inject(ChangeDetectorRef);
+
+  animationClass = '';
+
+  private triggerAnimation(): void {
+    this.animationClass = '';
+    this.cdr.markForCheck();
+
+    requestAnimationFrame(() => {
+      this.animationClass = this.animationClass === 'month-enter' ? 'month-enter-2' : 'month-enter';
+      this.cdr.markForCheck();
+    });
   }
 }

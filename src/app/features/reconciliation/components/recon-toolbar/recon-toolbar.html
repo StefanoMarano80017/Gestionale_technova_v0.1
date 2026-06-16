@@ -1,0 +1,106 @@
+<div class="ts-cluster">
+  <!-- Progetto (selettore condiviso, single) -->
+  <app-project-selector
+    mode="single"
+    [projects]="projects()"
+    [active]="activeProject()"
+    (activeChange)="projectPick.emit($event)"
+    (prev)="projectPrev.emit()"
+    (next)="projectNext.emit()"
+  />
+
+  <!-- Versione OdS base (stesso selettore condiviso, single) -->
+  <app-project-selector
+    mode="single"
+    [projects]="versions()"
+    [active]="activeVersion()"
+    (activeChange)="versionPick.emit($event)"
+    (prev)="versionPrev.emit()"
+    (next)="versionNext.emit()"
+  />
+
+  <!-- Versione OdS di confronto (solo in simulazione) -->
+  @if (sim()) {
+    <span class="r-vs" title="confronta con"><i class="fa-solid fa-right-left"></i></span>
+    <app-project-selector
+      mode="single"
+      [projects]="versions()"
+      [active]="activeCompareVersion()"
+      (activeChange)="compareVersionPick.emit($event)"
+      (prev)="compareVersionPrev.emit()"
+      (next)="compareVersionNext.emit()"
+    />
+  }
+
+  <!-- Orizzonte (segmented) -->
+  <div class="r-seg" role="group" aria-label="Orizzonte">
+    <button type="button" [class.on]="horizon() === 'mese'" (click)="horizonChange.emit('mese')">
+      <i class="fa-solid fa-calendar"></i>Mese
+    </button>
+    <button type="button" [class.on]="horizon() === 'anno'" (click)="horizonChange.emit('anno')">
+      Anno
+    </button>
+  </div>
+
+  <!-- Stepper mese (solo orizzonte Mese): componente condiviso con lo Scheduler -->
+  @if (horizon() === 'mese') {
+    <app-month-stepper
+      [value]="monthDate()"
+      [minDate]="monthMin()"
+      [maxDate]="monthMax()"
+      (prev)="prevMonth.emit()"
+      (next)="nextMonth.emit()"
+      (monthChange)="monthPick.emit($event)"
+    />
+  }
+
+  <!-- Range periodo (solo orizzonte Anno): date-range PrimeNG, anche pluriennale -->
+  @if (horizon() === 'anno') {
+    <p-datepicker
+      [(ngModel)]="rangeModel"
+      (ngModelChange)="onRangeDates($event)"
+      selectionMode="range"
+      view="month"
+      dateFormat="dd/mm/yy"
+      [readonlyInput]="true"
+      [iconDisplay]="'input'"
+      [showIcon]="true"
+      placeholder="Periodo"
+      appendTo="body"
+      class="r-range"
+    >
+      <ng-template #inputicon>
+        <i class="fa-solid fa-calendar-week"></i>
+      </ng-template>
+    </p-datepicker>
+  }
+</div>
+
+<div class="ts-cluster">
+  <!-- Simulazione (toggle on/off) -->
+  <button
+    type="button"
+    class="ts-view-toggle"
+    [class.is-on]="sim()"
+    (click)="toggleSim.emit()"
+    [attr.aria-pressed]="sim()"
+    [title]="simTitle()"
+  >
+    <i class="fa-solid fa-right-left"></i>
+    <span>Simulazione</span>
+  </button>
+
+  <span class="ts-divider"></span>
+
+  <!-- Export -->
+  <button
+    type="button"
+    class="ts-view-toggle"
+    aria-label="Esporta riconciliazione"
+    title="Esporta riconciliazione"
+    (click)="exportData.emit()"
+  >
+    <i class="fa-solid fa-download"></i>
+    <span>Esporta</span>
+  </button>
+</div>

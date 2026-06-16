@@ -73,39 +73,15 @@
           class="ts-segmented ts-segmented--sm"
         />
       } @else {
-        <!-- Selettore mese (ex header del calendario): datepicker vista-mese.
-             Le frecce restano per il salto rapido ±1; il campo centrale apre il
-             pannello mese/anno per la selezione diretta (clic sul mese → onSelect). -->
-        <div class="ts-stepper ts-stepper--month">
-          <button
-            type="button"
-            class="ts-stepper__arrow"
-            (click)="onCalendarPrevMonth.emit()"
-            aria-label="Mese precedente"
-          >
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-
-          <p-datepicker
-            [ngModel]="calendarMonthDate"
-            (onSelect)="onCalendarMonthChange.emit($event)"
-            view="month"
-            dateFormat="MM yy"
-            [readonlyInput]="true"
-            placeholder="Mese"
-            appendTo="body"
-            class="ts-month-picker"
-          />
-
-          <button
-            type="button"
-            class="ts-stepper__arrow"
-            (click)="onCalendarNextMonth.emit()"
-            aria-label="Mese successivo"
-          >
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-        </div>
+        <!-- Selettore mese (ex header del calendario): stepper mese condiviso.
+             Le frecce fanno il salto ±1; il campo centrale apre il pannello
+             mese/anno per la selezione diretta. -->
+        <app-month-stepper
+          [value]="calendarMonthDate"
+          (prev)="onCalendarPrevMonth.emit()"
+          (next)="onCalendarNextMonth.emit()"
+          (monthChange)="onCalendarMonthChange.emit($event)"
+        />
       }
 
       <!-- ─── Oggi (entrambe le viste) ───────────────────────────────────-->

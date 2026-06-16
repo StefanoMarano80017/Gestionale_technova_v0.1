@@ -51,7 +51,7 @@
           {{ row.resource }}
         </span>
 
-        <span class="resource-subtitle truncate" [title]="'prova'"> prova </span>
+        <span class="resource-subtitle truncate" [title]="row.role ?? ''">{{ row.role }}</span>
       </div>
 
       @if (totalLanes > laneCap) {

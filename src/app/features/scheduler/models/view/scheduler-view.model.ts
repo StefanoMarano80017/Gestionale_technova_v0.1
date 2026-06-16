@@ -1,4 +1,4 @@
-import { ResourceStats, TaskCategory, TaskType, TaskLog } from '../domain/scheduler-task.domain';
+import { ResourceStats, TaskCategory, TaskType, TaskLog } from '../../../../shared/domain';
 
 export interface SchedulerViewModel {
   days: SchedulerDay[];

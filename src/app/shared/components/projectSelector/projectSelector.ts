@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { Popover, PopoverModule } from 'primeng/popover';
 
-import { Project } from '../../../features/scheduler/models/index';
+import { Project } from '../../domain';
 import { colorUtils } from '../../../features/scheduler/services/utils/color.utils';
 
 export type ProjectSelectorMode = 'multi' | 'single';

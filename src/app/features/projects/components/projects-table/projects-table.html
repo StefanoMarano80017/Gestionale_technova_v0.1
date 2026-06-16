@@ -1,0 +1,123 @@
+<div class="pt-scroll custom-scrollbar">
+  <table class="pt">
+    <thead>
+      <tr>
+        <th class="pt-col-name">Progetto</th>
+        <th class="pt-col-customer">Cliente</th>
+        <th class="pt-col-team">Team</th>
+        <th class="pt-col-status">Stato</th>
+        <th class="pt-col-budget">Budget</th>
+        <th class="pt-col-progress">Avanzamento</th>
+        <th class="pt-col-actions" aria-label="Azioni"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of projects(); track trackById($index, p)) {
+        <tr>
+          <!-- Progetto: nome + codice + bando + date -->
+          <td class="pt-col-name">
+            <div class="pt-name">
+              <span class="pt-name__dot" [attr.data-cat]="p.category"></span>
+              <div class="pt-name__text">
+                <div class="pt-name__top">
+                  <span class="pt-name__title" [title]="p.name">{{ p.name }}</span>
+                  <span class="pt-code">{{ p.code }}</span>
+                </div>
+                <div class="pt-name__sub">
+                  <i class="fa-solid fa-award" aria-hidden="true"></i>
+                  <span [title]="p.bando">{{ p.bando }}</span>
+                  <span class="pt-sep">·</span>
+                  <span class="pt-dates">{{ dateRange(p) }}</span>
+                </div>
+              </div>
+            </div>
+          </td>
+
+          <!-- Cliente -->
+          <td class="pt-col-customer">
+            <span class="pt-customer" [title]="p.customer">{{ p.customer }}</span>
+          </td>
+
+          <!-- Team: avatar sovrapposti + overflow -->
+          <td class="pt-col-team">
+            <div class="pt-team">
+              @for (member of visibleTeam(p); track member) {
+                <app-avatar class="pt-team__a" [name]="member" size="xs" [pTooltip]="member" tooltipPosition="top" />
+              }
+              @if (extraTeam(p) > 0) {
+                <span class="pt-team__more" [pTooltip]="p.team.join(', ')" tooltipPosition="top">+{{ extraTeam(p) }}</span>
+              }
+            </div>
+          </td>
+
+          <!-- Stato -->
+          <td class="pt-col-status">
+            <app-tag [color]="statusMeta(p).color" [iconLeft]="statusMeta(p).icon">
+              {{ statusMeta(p).label }}
+            </app-tag>
+          </td>
+
+          <!-- Budget: speso/totale + barra -->
+          <td class="pt-col-budget">
+            <div class="pt-budget">
+              <div class="pt-budget__nums">
+                <span class="pt-budget__spent" [class.is-hot]="budgetHot(p)">{{ money(p.budgetSpent) }}</span>
+                <span class="pt-budget__total">/ {{ money(p.budget) }}</span>
+              </div>
+              <div class="pt-bar" role="progressbar" [attr.aria-valuenow]="budgetPercent(p)" aria-valuemin="0" aria-valuemax="100">
+                <span class="pt-bar__fill" [class.is-hot]="budgetHot(p)" [style.width.%]="budgetPercent(p)"></span>
+              </div>
+            </div>
+          </td>
+
+          <!-- Avanzamento: % + barra colorata per stato -->
+          <td class="pt-col-progress">
+            <div class="pt-progress">
+              <span class="pt-progress__val">{{ p.progress }}%</span>
+              <div class="pt-bar" role="progressbar" [attr.aria-valuenow]="p.progress" aria-valuemin="0" aria-valuemax="100">
+                <span class="pt-bar__fill" [attr.data-status]="p.status" [style.width.%]="p.progress"></span>
+              </div>
+            </div>
+          </td>
+
+          <!-- Azioni: quick-open + menu ⋮ -->
+          <td class="pt-col-actions">
+            <div class="pt-actions">
+              <button
+                type="button"
+                class="pt-icon-btn"
+                pTooltip="Apri in Riconciliazione"
+                tooltipPosition="top"
+                aria-label="Apri in Riconciliazione"
+                (click)="openRecon.emit(p)"
+              >
+                <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="pt-icon-btn"
+                pTooltip="Apri nello Scheduler"
+                tooltipPosition="top"
+                aria-label="Apri nello Scheduler"
+                (click)="openScheduler.emit(p)"
+              >
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="pt-icon-btn"
+                aria-label="Altre azioni"
+                aria-haspopup="true"
+                (click)="menuTarget.set(p); rowMenu.toggle($event)"
+              >
+                <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<p-menu #rowMenu [model]="menuItems()" [popup]="true" appendTo="body" styleClass="pt-menu" />

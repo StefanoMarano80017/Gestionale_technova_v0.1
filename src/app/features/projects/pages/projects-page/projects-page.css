@@ -1,0 +1,101 @@
+:host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ts-panel, var(--panel));
+}
+
+/* ── Header ── */
+.pp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  flex-shrink: 0;
+}
+.pp-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.pp-title h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  color: var(--ts-text, var(--text));
+}
+.pp-count {
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-muted, var(--muted));
+}
+.pp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pp-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--ts-border, var(--border));
+  margin: 0 2px;
+}
+
+/* ── Pager ── */
+.pp-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 18px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--ts-border, var(--border));
+  background: var(--ts-sub, var(--subpanel));
+}
+.pp-pager__info {
+  font-size: var(--font-size-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-muted, var(--muted));
+}
+.pp-pager__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pp-pager__page {
+  font-size: var(--font-size-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-text, var(--text));
+  min-width: 120px;
+  text-align: center;
+}
+.pp-pager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ts-border, var(--border));
+  border-radius: var(--ts-radius, var(--radius-md));
+  background: var(--ts-card, var(--card));
+  color: var(--ts-text, var(--text));
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.pp-pager__btn i { font-size: 11px; }
+.pp-pager__btn:hover:not(:disabled) {
+  background: var(--ts-hover, var(--hover));
+  border-color: var(--ts-muted, var(--muted));
+}
+.pp-pager__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pp-pager__btn:focus-visible {
+  outline: 2px solid var(--ts-primary, var(--primary));
+  outline-offset: 1px;
+}

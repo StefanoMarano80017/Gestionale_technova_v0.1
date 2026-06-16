@@ -1,3 +1,10 @@
+/* host: riempie lo stage full-bleed (il contenuto interno usa h-full) */
+:host {
+  flex: 1;
+  min-height: 0;
+  display: block;
+}
+
 /* Stile per il pallino colorato */
 .project-dot {
   width: 10px;

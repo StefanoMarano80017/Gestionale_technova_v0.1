@@ -1,0 +1,91 @@
+/* ============================================================
+   CellDetail — slide-over (port di cell-detail.jsx / recon.css).
+   Usa i token definiti sul :host della matrice (cascade via DOM).
+   ============================================================ */
+
+:host {
+  --mono-fallback: ui-monospace, "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.mono { font-family: var(--mono, var(--mono-fallback)); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Shell del dialog PrimeNG: superficie/raggi/ombra dai token della matrice. */
+:host ::ng-deep .cd-dialog.p-dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg, 14px);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+:host ::ng-deep .cd-dialog .p-dialog-content {
+  padding: 0;
+  background: var(--panel);
+  color: var(--text);
+  border-radius: inherit;
+}
+
+/* Contenitore interno: header fisso, corpo scrollabile, footer fisso. */
+.cd { display: flex; flex-direction: column; max-height: 82vh; }
+
+.so-head { flex-shrink: 0; padding: 16px 18px 14px; border-bottom: 1px solid var(--border); }
+.so-top { display: flex; align-items: flex-start; gap: 12px; }
+.so-av { width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0; background: var(--primary-weak); color: var(--primary-text); display: grid; place-items: center; font-family: var(--mono, var(--mono-fallback)); font-size: 12px; font-weight: 700; }
+.so-id { flex: 1; min-width: 0; }
+.so-id .nm { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.so-id .ti { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.so-close { width: 30px; height: 30px; border-radius: var(--r-sm); border: 0; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 16px; }
+.so-close:hover { background: var(--hover); color: var(--text); }
+.so-ctx { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.so-chip { display: inline-flex; align-items: center; gap: 6px; height: 25px; padding: 0 9px; border-radius: var(--r-pill); background: var(--inset); font-family: var(--mono, var(--mono-fallback)); font-size: 10.5px; color: var(--muted); }
+.so-chip i { font-size: 12px; }
+.so-chip .code { color: var(--primary-text); font-weight: 600; }
+.so-chip.ver { background: var(--primary); color: #fff; }
+
+.so-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px 20px; }
+.so-section { font-family: var(--mono, var(--mono-fallback)); font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin: 4px 2px 9px; display: flex; align-items: center; gap: 8px; }
+.so-section.mt { margin-top: 22px; }
+.so-section .ln { flex: 1; height: 1px; background: var(--border); }
+.so-section .count { color: var(--muted); letter-spacing: 0; text-transform: none; font-family: var(--mono, var(--mono-fallback)); }
+.empty { font-size: 12px; color: var(--faint); padding: 4px 2px 14px; }
+
+.so-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+.stat { border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 11px; background: var(--card); }
+.stat .k { font-family: var(--mono, var(--mono-fallback)); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.stat .v { font-family: var(--mono, var(--mono-fallback)); font-size: 19px; font-weight: 700; margin-top: 4px; }
+.stat .u { font-size: 11px; color: var(--muted); font-weight: 500; }
+.stat.delta-ok { border-color: var(--ok-border); background: var(--ok-wash); } .stat.delta-ok .v { color: var(--ok); }
+.stat.delta-warn { border-color: var(--warn-border); background: var(--warn-wash); } .stat.delta-warn .v { color: var(--warn); }
+.stat.delta-hot { border-color: var(--hot-border); background: var(--hot-wash); } .stat.delta-hot .v { color: var(--hot); }
+.stat.delta-extra { border-color: var(--primary-border); background: var(--primary-weak); } .stat.delta-extra .v { color: var(--primary-text); }
+
+.sim-note { margin-top: -10px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--primary-text); }
+.sim-note i { font-size: 14px; }
+.sim-note b { font-weight: 600; }
+
+.line-row { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--grid-line); }
+.line-row .sw { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+.line-row .lc { font-family: var(--mono, var(--mono-fallback)); font-size: 11px; font-weight: 600; color: var(--text); width: 48px; flex-shrink: 0; }
+.line-row .ln2 { flex: 1; min-width: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line-row .bwas { font-size: 9.5px; color: var(--faint); text-decoration: line-through; margin-right: 2px; }
+.line-row .bh { font-family: var(--mono, var(--mono-fallback)); font-size: 11.5px; font-weight: 600; color: var(--text); }
+.line-row .bh .un { color: var(--faint); font-weight: 400; font-size: 10px; }
+
+.entry { display: flex; align-items: center; gap: 11px; padding: 9px 2px; border-bottom: 1px solid var(--grid-line); }
+.entry .date { font-family: var(--mono, var(--mono-fallback)); font-size: 10.5px; color: var(--faint); width: 38px; flex-shrink: 0; text-align: right; }
+.entry .wp { font-family: var(--mono, var(--mono-fallback)); font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: var(--r-sm); color: #fff; flex-shrink: 0; }
+.entry .tk { flex: 1; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entry .hh { font-family: var(--mono, var(--mono-fallback)); font-size: 12px; font-weight: 600; color: var(--text); }
+.entry .hh .un { color: var(--faint); font-weight: 400; font-size: 10px; }
+
+.so-foot { flex-shrink: 0; border-top: 1px solid var(--border); padding: 13px 18px; background: var(--subpanel); display: flex; align-items: center; gap: 12px; }
+.so-foot .tot { display: flex; flex-direction: column; }
+.so-foot .tot .k { font-family: var(--mono, var(--mono-fallback)); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.so-foot .tot .v { font-family: var(--mono, var(--mono-fallback)); font-size: 15px; font-weight: 700; }
+.so-foot .spacer { flex: 1; }
+.so-note { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); max-width: 200px; line-height: 1.3; }
+.so-note i { flex-shrink: 0; font-size: 14px; }
+.so-note.ok i { color: var(--ok); } .so-note.warn i { color: var(--warn); } .so-note.hot i { color: var(--hot); }
+
+.c-ok { color: var(--ok); } .c-warn { color: var(--warn); } .c-hot { color: var(--hot); } .c-muted { color: var(--muted); }

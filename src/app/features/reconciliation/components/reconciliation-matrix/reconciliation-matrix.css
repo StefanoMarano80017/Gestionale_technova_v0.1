@@ -1,0 +1,140 @@
+/* ============================================================
+   MATRICE DI RICONCILIAZIONE — OdS ↔ Timesheet (orchestratore)
+   Aspetto coerente con lo Scheduler: token globali --ts e --color,
+   solo bordi (niente ombre). I custom-properties sul :host cascadano
+   via DOM nei sotto-componenti (toolbar, righe, celle) e nel dialog
+   di dettaglio (cell-detail).
+   ============================================================ */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--text);
+
+  --ts-h: 32px; /* altezza controlli toolbar (come scheduler-toolbar) */
+  --r-sm: 5px;
+  --r-md: 7px;
+  --r-lg: 6px;
+  --r-pill: 999px;
+  --mono: var(--ts-mono, ui-monospace, 'Cascadia Code', SFMono-Regular, Menlo, monospace);
+  --sans: var(--ts-sans, ui-sans-serif, system-ui, sans-serif);
+
+  /* superfici (catena --color-* verso --p-*, identica allo Scheduler) */
+  --bg: var(--p-surface-panel);
+  --panel: var(--p-content-background);
+  --card: var(--p-content-background);
+  --subpanel: var(--color-surface-subpanel, var(--p-surface-subpanel));
+  --inset: var(--color-surface-inset, var(--p-surface-100));
+
+  /* linee e bordi */
+  --grid-line: var(
+    --color-gridline,
+    color-mix(in srgb, var(--p-content-border-color) 55%, transparent)
+  );
+  --grid-line-strong: var(--color-surface-border, var(--p-content-border-color));
+  --border: var(--color-surface-border, var(--p-content-border-color));
+  --border-strong: var(--color-surface-border, var(--p-content-border-color));
+
+  /* testo */
+  --text: var(--color-text, var(--p-text-color));
+  --muted: var(--color-text-muted, var(--p-text-muted-color));
+  --faint: var(--color-text-faint, color-mix(in srgb, var(--p-text-muted-color) 65%, transparent));
+
+  /* primary */
+  --primary: var(--color-primary-500, var(--p-primary-color));
+  --primary-text: var(--primary);
+  --primary-weak: color-mix(in srgb, var(--primary) 14%, transparent);
+  --primary-border: color-mix(in srgb, var(--primary) 38%, transparent);
+
+  /* semaforo */
+  --ok: var(--color-success, var(--p-green-500));
+  --ok-wash: color-mix(in srgb, var(--ok) 12%, transparent);
+  --ok-border: color-mix(in srgb, var(--ok) 30%, transparent);
+  --warn: var(--color-warning, var(--p-amber-500));
+  --warn-wash: color-mix(in srgb, var(--warn) 14%, transparent);
+  --warn-border: color-mix(in srgb, var(--warn) 32%, transparent);
+  --hot: var(--color-danger-500, var(--p-red-500));
+  --hot-wash: color-mix(in srgb, var(--hot) 12%, transparent);
+  --hot-border: color-mix(in srgb, var(--hot) 30%, transparent);
+
+  --hover: var(--color-surface-hover, color-mix(in srgb, var(--p-text-color) 5%, transparent));
+  /* nessuna ombra: coerente con lo Scheduler (solo bordi) */
+  --shadow: none;
+  --shadow-pop: 0 10px 34px rgba(0, 0, 0, 0.22);
+  --freeze-shadow: none;
+  --freeze-shadow-l: none;
+  --scrim: color-mix(in srgb, #000 38%, transparent);
+}
+
+/* filterbar (toolbar della vista): non si comprime, resta in cima allo stage */
+.filterbar {
+  flex-shrink: 0;
+}
+
+/* banner simulazione */
+.sim-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+  background: var(--primary-weak);
+  border-bottom: 1px solid var(--primary-border);
+  color: var(--primary-text);
+  font-size: 12px;
+}
+.sim-banner i {
+  font-size: 15px;
+}
+.sim-banner b {
+  font-weight: 600;
+}
+.sim-banner .vchip {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--primary);
+  color: #fff;
+}
+.sim-banner .vchip.alt {
+  background: var(--muted);
+}
+.sim-banner .arrow {
+  opacity: 0.7;
+}
+
+/* ============ STAGE: pivot full-bleed (scroller + griglia) ============ */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--panel);
+  scrollbar-width: thin;
+}
+.scroller::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.scroller::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+  border: 3px solid var(--panel);
+}
+.grid {
+  position: relative;
+  min-width: max-content;
+  width: 100%;
+}

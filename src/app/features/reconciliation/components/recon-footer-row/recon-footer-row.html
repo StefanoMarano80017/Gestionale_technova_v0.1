@@ -1,0 +1,21 @@
+@let t = totals();
+
+<div class="foot-name">Totale progetto</div>
+
+@for (ct of t.colTotals; track $index; let i = $index) {
+  <div class="fcell">
+    <app-resource-stats-bar
+      [stats]="t.colStats[i]"
+      [countStatus]="countStatus(ct)"
+      totalPosition="stacked"
+    />
+  </div>
+}
+
+<div class="ftot">
+  <app-resource-stats-bar
+    [stats]="t.stats"
+    [countStatus]="countStatus(t.grandTotal)"
+    totalPosition="stacked"
+  />
+</div>

@@ -1,0 +1,81 @@
+<!-- filterbar (toolbar della vista) -->
+<app-recon-toolbar
+  class="filterbar"
+  [projects]="projectOpts"
+  [activeProject]="activeProjectOpt()"
+  [versions]="versionOpts"
+  [activeVersion]="activeVersionOpt()"
+  [activeCompareVersion]="activeCompareVersionOpt()"
+  [horizon]="horizon()"
+  [monthDate]="monthDate()"
+  [monthMin]="monthMin"
+  [monthMax]="monthMax"
+  [sim]="sim()"
+  [simTitle]="simTitle()"
+  [rangeStart]="range().start"
+  [rangeEnd]="range().end"
+  (projectPick)="onProjectPick($event)"
+  (projectPrev)="cycleProject(-1)"
+  (projectNext)="cycleProject(1)"
+  (versionPick)="onVersionPick($event)"
+  (versionPrev)="cycleVersion(-1)"
+  (versionNext)="cycleVersion(1)"
+  (compareVersionPick)="onCompareVersionPick($event)"
+  (compareVersionPrev)="cycleCompareVersion(-1)"
+  (compareVersionNext)="cycleCompareVersion(1)"
+  (horizonChange)="setHorizon($event)"
+  (prevMonth)="prevMonth()"
+  (nextMonth)="nextMonth()"
+  (monthPick)="onMonthPick($event)"
+  (rangeChange)="setRange($event)"
+  (toggleSim)="toggleSim()"
+  (exportData)="onExport()"
+/>
+
+<!-- banner simulazione -->
+@if (sim()) {
+  <div class="sim-banner">
+    <i class="fa-solid fa-right-left"></i>
+    <span
+      >Simulazione attiva — budget mostrato per
+      <span class="vchip">{{ version().label }}</span>
+      <span class="arrow">confrontato con</span>
+      <span class="vchip alt">{{ fromVersion().label }}</span
+      >. Le celle con <b>Δ</b> hanno un budget OdS modificato tra le due versioni.</span
+    >
+  </div>
+}
+
+<!-- ============ stage: pivot full-bleed ============ -->
+<div class="stage">
+  <div class="scroller custom-scrollbar">
+    <div class="grid" [style.--col-w.px]="236" [style.--cell-w.px]="cellW()" [style.--tot-w.px]="118">
+      <app-recon-header-row [columns]="view().columns" [peopleCount]="view().peopleCount" />
+
+      @for (grp of view().roleGroups; track grp.role.id) {
+        <app-recon-group-row
+          [group]="grp"
+          [collapsed]="isCollapsed(grp.role.id)"
+          (toggle)="toggleGroup(grp.role.id)"
+        />
+
+        @if (!isCollapsed(grp.role.id)) {
+          @for (row of grp.rows; track row.person.id) {
+            <app-recon-person-row
+              [row]="row"
+              [columns]="view().columns"
+              [resourceRow]="resourceRow(row.person.id)"
+              [sim]="sim()"
+              [selectedColKey]="selectedColKeyFor(row.person.id)"
+              (openCell)="openCell(row.person, grp.role, $event.col, $event.cell)"
+            />
+          }
+        }
+      }
+
+      <app-recon-footer-row [totals]="view().totals" />
+    </div>
+  </div>
+</div>
+
+<app-cell-detail [detail]="detail()" (close)="closeDetail()" />

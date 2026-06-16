@@ -1,6 +1,6 @@
-import { Employee } from './domain/scheduler-employee.domain';
-import { Project, ProjectMilestone } from './domain/scheduler-project.domain';
-import { SchedulerRow } from './domain/scheduler-task.domain';
+import { Employee } from './employee.domain';
+import { Project, ProjectMilestone } from './project.domain';
+import { SchedulerRow } from './task.domain';
 
 export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
   {

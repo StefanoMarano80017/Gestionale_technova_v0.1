@@ -1,0 +1,24 @@
+@let grp = group();
+
+<div class="grp-name flex justify-between">
+  <div class="flex justify-between items-center gap-2">
+    <i class="fa-solid fa-chevron-down chev"></i>
+    <span class="dot" [style.background]="grp.color"></span>
+    <span class="gl">{{ grp.role.label }}</span>
+  </div>
+  <span class="gc tnum">{{ grp.role.people.length }}</span>
+</div>
+
+@for (t of grp.colTotals; track $index) {
+  <div class="gcell">
+    <span class="gv" [class]="statusClass(t)"
+      >{{ t.a }}<span class="faint">/{{ t.b }}</span></span
+    >
+  </div>
+}
+
+<div class="gtot">
+  <span class="gv" [class]="statusClass(grp.grandTotal)"
+    >{{ grp.grandTotal.a }}<span class="faint nb"> / {{ grp.grandTotal.b }}h</span></span
+  >
+</div>

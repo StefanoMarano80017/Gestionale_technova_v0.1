@@ -1,0 +1,61 @@
+/* Footer totali di progetto. L'host È la riga sticky-bottom. */
+:host {
+  display: flex;
+  height: 52px;
+  background: var(--card);
+  border-top: 2px solid var(--grid-line-strong);
+  position: sticky;
+  bottom: 0;
+  z-index: 22;
+}
+
+.foot-name {
+  position: sticky;
+  left: 0;
+  z-index: 23;
+  width: var(--col-w);
+  flex-shrink: 0;
+  background: var(--card);
+  border-right: 1px solid var(--grid-line-strong);
+  box-shadow: var(--freeze-shadow);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.fcell {
+  flex: 1 0 var(--cell-w);
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-right: 1px solid var(--grid-line);
+}
+.fcell app-resource-stats-bar {
+  width: 100%;
+}
+
+.ftot {
+  position: sticky;
+  right: 0;
+  z-index: 23;
+  width: var(--tot-w);
+  flex-shrink: 0;
+  background: var(--card);
+  border-left: 1px solid var(--grid-line-strong);
+  box-shadow: var(--freeze-shadow-l);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+.ftot app-resource-stats-bar {
+  width: 100%;
+}

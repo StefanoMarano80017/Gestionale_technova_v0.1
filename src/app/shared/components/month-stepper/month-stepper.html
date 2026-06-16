@@ -1,0 +1,32 @@
+<button
+  type="button"
+  class="ts-stepper__arrow"
+  [disabled]="prevDisabled()"
+  (click)="prev.emit()"
+  aria-label="Mese precedente"
+>
+  <i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<p-datepicker
+  [ngModel]="value()"
+  (onSelect)="monthChange.emit($event)"
+  view="month"
+  dateFormat="MM yy"
+  [readonlyInput]="true"
+  [minDate]="minDate()"
+  [maxDate]="maxDate()"
+  placeholder="Mese"
+  appendTo="body"
+  class="ts-month-picker"
+/>
+
+<button
+  type="button"
+  class="ts-stepper__arrow"
+  [disabled]="nextDisabled()"
+  (click)="next.emit()"
+  aria-label="Mese successivo"
+>
+  <i class="fa-solid fa-chevron-right"></i>
+</button>

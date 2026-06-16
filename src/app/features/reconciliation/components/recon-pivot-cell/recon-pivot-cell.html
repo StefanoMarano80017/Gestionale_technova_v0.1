@@ -1,0 +1,36 @@
+@if (empty()) {
+  <span class="dash">·</span>
+} @else {
+  @let c = cell();
+  @let st = status();
+  @let d = delta();
+
+  <span class="accent"></span>
+
+  @if (budgetChanged()) {
+    <span class="simtag" title="Budget modificato">Δ</span>
+  }
+
+  <div class="cell-body">
+    <div class="hours-block">
+      <span class="a tnum">{{ c.a }}</span>
+      <span class="sl">/</span>
+      @if (budgetChanged()) {
+        <span class="bwas tnum">{{ c.b0 }}</span>
+      }
+      <span class="b tnum">{{ c.b }}h</span>
+    </div>
+
+    <div class="trend-block">
+      @if (st === 'extra') {
+        <span class="delta"><i class="fa-solid fa-arrow-trend-up"></i>+{{ c.a }}h</span>
+      } @else if (d === 0) {
+        <span class="delta"><i class="fa-solid fa-check"></i>in linea</span>
+      } @else if (d > 0) {
+        <span class="delta"><i class="fa-solid fa-arrow-trend-up"></i>+{{ d }}h</span>
+      } @else {
+        <span class="delta"><i class="fa-solid fa-arrow-trend-down"></i>{{ d }}h</span>
+      }
+    </div>
+  </div>
+}

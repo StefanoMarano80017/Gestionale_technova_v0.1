@@ -1,0 +1,47 @@
+/* Riga persona. L'host È la riga flex; res-cell/tot-cell sono congelate. */
+:host {
+  display: flex;
+  height: 60px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.res-cell {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  width: var(--col-w);
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--grid-line-strong);
+  box-shadow: var(--freeze-shadow);
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  transition: background 0.12s;
+}
+.res-cell app-resource-row {
+  width: 100%;
+}
+:host(:hover) .res-cell {
+  background: var(--hover);
+}
+
+.tot-cell {
+  position: sticky;
+  right: 0;
+  z-index: 20;
+  width: var(--tot-w);
+  flex-shrink: 0;
+  background: var(--subpanel);
+  border-left: 1px solid var(--grid-line-strong);
+  box-shadow: var(--freeze-shadow-l);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+.tot-cell app-resource-stats-bar {
+  width: 100%;
+}
+:host(:hover) .tot-cell {
+  background: color-mix(in srgb, var(--subpanel) 70%, var(--hover));
+}

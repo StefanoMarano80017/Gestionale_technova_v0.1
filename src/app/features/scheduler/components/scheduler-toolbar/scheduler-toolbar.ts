@@ -34,6 +34,7 @@ import {
 
 import { EmployeeSelectorComponent } from '../../../../shared/components/employeeSelector/employeeSelector';
 import { ProjectSelectorComponent } from '../../../../shared/components/projectSelector/projectSelector';
+import { MonthStepper } from '../../../../shared/components/month-stepper/month-stepper';
 
 @Component({
   selector: 'app-scheduler-toolbar',
@@ -53,7 +54,8 @@ import { ProjectSelectorComponent } from '../../../../shared/components/projectS
     OverlayBadgeModule,
     PopoverModule,
     EmployeeSelectorComponent,
-    ProjectSelectorComponent
+    ProjectSelectorComponent,
+    MonthStepper
 ],
   templateUrl: './scheduler-toolbar.html',
   styleUrl: './scheduler-toolbar.css',
