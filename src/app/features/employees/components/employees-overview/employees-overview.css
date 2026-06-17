@@ -1,0 +1,18 @@
+/* ============================================================
+   Vista Dipendenti (orchestratore). Lo scheletro (colonna flex, superficie,
+   overflow) è di <app-feature-shell>; lo split master|detail è di
+   <app-master-detail-workspace>. Qui restano solo l'host (altezza canonica dei
+   controlli di barra) e l'eventuale tuning della larghezza master.
+   ============================================================ */
+:host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  /* altezza canonica dei controlli barra/filtri (come projects/reconciliation) */
+  --ts-h: 32px;
+
+  /* larghezza colonna master del workspace (override della default) */
+  --mdw-master-width: clamp(300px, 30%, 380px);
+}

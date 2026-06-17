@@ -1,81 +1,99 @@
-<!-- filterbar (toolbar della vista) -->
-<app-recon-toolbar
-  class="filterbar"
-  [projects]="projectOpts"
-  [activeProject]="activeProjectOpt()"
-  [versions]="versionOpts"
-  [activeVersion]="activeVersionOpt()"
-  [activeCompareVersion]="activeCompareVersionOpt()"
-  [horizon]="horizon()"
-  [monthDate]="monthDate()"
-  [monthMin]="monthMin"
-  [monthMax]="monthMax"
-  [sim]="sim()"
-  [simTitle]="simTitle()"
-  [rangeStart]="range().start"
-  [rangeEnd]="range().end"
-  (projectPick)="onProjectPick($event)"
-  (projectPrev)="cycleProject(-1)"
-  (projectNext)="cycleProject(1)"
-  (versionPick)="onVersionPick($event)"
-  (versionPrev)="cycleVersion(-1)"
-  (versionNext)="cycleVersion(1)"
-  (compareVersionPick)="onCompareVersionPick($event)"
-  (compareVersionPrev)="cycleCompareVersion(-1)"
-  (compareVersionNext)="cycleCompareVersion(1)"
-  (horizonChange)="setHorizon($event)"
-  (prevMonth)="prevMonth()"
-  (nextMonth)="nextMonth()"
-  (monthPick)="onMonthPick($event)"
-  (rangeChange)="setRange($event)"
-  (toggleSim)="toggleSim()"
-  (exportData)="onExport()"
-/>
+<app-feature-shell>
+  <!-- filterbar (toolbar della vista) -->
+  <app-recon-toolbar
+    class="filterbar"
+    [projects]="facade.projectOpts"
+    [activeProject]="facade.activeProjectOpt()"
+    [versions]="facade.versionOpts"
+    [activeVersion]="facade.activeVersionOpt()"
+    [activeCompareVersion]="facade.activeCompareVersionOpt()"
+    [horizon]="facade.horizon()"
+    [monthDate]="facade.monthDate()"
+    [monthMin]="facade.monthMin"
+    [monthMax]="facade.monthMax"
+    [sim]="facade.sim()"
+    [simTitle]="facade.simTitle()"
+    [rangeStart]="facade.range().start"
+    [rangeEnd]="facade.range().end"
+    (projectPick)="facade.onProjectPick($event)"
+    (projectPrev)="facade.cycleProject(-1)"
+    (projectNext)="facade.cycleProject(1)"
+    (versionPick)="facade.onVersionPick($event)"
+    (versionPrev)="facade.cycleVersion(-1)"
+    (versionNext)="facade.cycleVersion(1)"
+    (compareVersionPick)="facade.onCompareVersionPick($event)"
+    (compareVersionPrev)="facade.cycleCompareVersion(-1)"
+    (compareVersionNext)="facade.cycleCompareVersion(1)"
+    (horizonChange)="facade.setHorizon($event)"
+    (prevMonth)="facade.prevMonth()"
+    (nextMonth)="facade.nextMonth()"
+    (monthPick)="facade.onMonthPick($event)"
+    (rangeChange)="facade.setRange($event)"
+    (toggleSim)="facade.toggleSim()"
+    (exportData)="onExport()"
+  />
 
-<!-- banner simulazione -->
-@if (sim()) {
-  <div class="sim-banner">
-    <i class="fa-solid fa-right-left"></i>
-    <span
-      >Simulazione attiva — budget mostrato per
-      <span class="vchip">{{ version().label }}</span>
-      <span class="arrow">confrontato con</span>
-      <span class="vchip alt">{{ fromVersion().label }}</span
-      >. Le celle con <b>Δ</b> hanno un budget OdS modificato tra le due versioni.</span
-    >
-  </div>
-}
+  <!-- chip filtro dipendente (deep-link /reconciliation/:employeeId) -->
+  @if (facade.selectedName(); as empName) {
+    <div class="emp-filter">
+      <i class="fa-solid fa-user-tag" aria-hidden="true"></i>
+      <span>Filtro dipendente: <b>{{ empName }}</b></span>
+      <button
+        type="button"
+        class="emp-filter__clear"
+        (click)="facade.clear()"
+        aria-label="Rimuovi filtro dipendente"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+  }
 
-<!-- ============ stage: pivot full-bleed ============ -->
-<div class="stage">
-  <div class="scroller custom-scrollbar">
-    <div class="grid" [style.--col-w.px]="236" [style.--cell-w.px]="cellW()" [style.--tot-w.px]="118">
-      <app-recon-header-row [columns]="view().columns" [peopleCount]="view().peopleCount" />
+  <!-- banner simulazione -->
+  @if (facade.sim()) {
+    <div class="sim-banner">
+      <i class="fa-solid fa-right-left"></i>
+      <span
+        >Simulazione attiva — budget mostrato per
+        <span class="vchip">{{ facade.version().label }}</span>
+        <span class="arrow">confrontato con</span>
+        <span class="vchip alt">{{ facade.fromVersion().label }}</span
+        >. Le celle con <b>Δ</b> hanno un budget OdS modificato tra le due versioni.</span
+      >
+    </div>
+  }
 
-      @for (grp of view().roleGroups; track grp.role.id) {
-        <app-recon-group-row
-          [group]="grp"
-          [collapsed]="isCollapsed(grp.role.id)"
-          (toggle)="toggleGroup(grp.role.id)"
-        />
+  <!-- ============ stage: pivot full-bleed ============ -->
+  <app-content-stage>
+    <div class="scroller custom-scrollbar">
+      <div class="grid" [style.--col-w.px]="236" [style.--cell-w.px]="facade.cellW()" [style.--tot-w.px]="118">
+        <app-recon-header-row [columns]="facade.displayView().columns" [peopleCount]="facade.displayView().peopleCount" />
 
-        @if (!isCollapsed(grp.role.id)) {
-          @for (row of grp.rows; track row.person.id) {
-            <app-recon-person-row
-              [row]="row"
-              [columns]="view().columns"
-              [resourceRow]="resourceRow(row.person.id)"
-              [sim]="sim()"
-              [selectedColKey]="selectedColKeyFor(row.person.id)"
-              (openCell)="openCell(row.person, grp.role, $event.col, $event.cell)"
-            />
+        @for (grp of facade.displayView().roleGroups; track grp.role.id) {
+          <app-recon-group-row
+            [group]="grp"
+            [collapsed]="isCollapsed(grp.role.id)"
+            (toggle)="toggleGroup(grp.role.id)"
+          />
+
+          @if (!isCollapsed(grp.role.id)) {
+            @for (row of grp.rows; track row.person.id) {
+              <app-recon-person-row
+                [row]="row"
+                [columns]="facade.displayView().columns"
+                [resourceRow]="facade.resourceRow(row.person.id)"
+                [sim]="facade.sim()"
+                [selectedColKey]="selectedColKeyFor(row.person.id)"
+                (openCell)="openCell(row.person, grp.role, $event.col, $event.cell)"
+              />
+            }
           }
         }
-      }
 
-      <app-recon-footer-row [totals]="view().totals" />
+        <app-recon-footer-row [totals]="facade.displayView().totals" />
+      </div>
     </div>
-  </div>
-</div>
+  </app-content-stage>
 
-<app-cell-detail [detail]="detail()" (close)="closeDetail()" />
+  <app-cell-detail [detail]="detail()" (close)="closeDetail()" />
+</app-feature-shell>

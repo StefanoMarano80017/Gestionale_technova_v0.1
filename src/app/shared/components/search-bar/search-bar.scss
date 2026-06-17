@@ -1,0 +1,160 @@
+// AppSearchBarComponent
+// Sizing is driven by CSS custom properties scoped to the host so that
+// every descendant (icon, input, clear button, spinner) inherits the same
+// scale without additional selectors.
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+
+  // Default (md) — overridden per size below.
+  --_h: 32px;
+  --_font: var(--font-size-lg);
+  --_icon: 11px;
+}
+
+// ── Sizes ──────────────────────────────────────────────────────────────
+:host([data-size='sm']) {
+  --_h: 24px;
+  --_font: var(--font-size-base);
+  --_icon: 10px;
+}
+
+:host([data-size='md']) {
+  --_h: 32px;
+  --_font: var(--font-size-lg);
+  --_icon: 11px;
+}
+
+:host([data-size='lg']) {
+  --_h: 40px;
+  --_font: var(--font-size-2xl);
+  --_icon: 13px;
+}
+
+// ── Full-width ─────────────────────────────────────────────────────────
+:host(.search-bar--full) {
+  width: 100%;
+
+  .search-bar__field {
+    flex: 1 1 auto;
+  }
+}
+
+// ── Field wrapper ──────────────────────────────────────────────────────
+.search-bar__field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--_h);
+  min-width: 160px;
+}
+
+// ── Icon / Spinner ─────────────────────────────────────────────────────
+.search-bar__icon {
+  position: absolute;
+  inset-inline-start: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--_icon);
+  color: var(--ts-muted, var(--color-text-muted));
+  pointer-events: none;
+  z-index: 1;
+}
+
+// ── Input ──────────────────────────────────────────────────────────────
+.search-bar__input {
+  height: var(--_h);
+  width: 100%;
+  min-width: 160px;
+  // 30px left padding reserves space for the icon.
+  // Right padding is extended to 28px when the clear button is present (:has below).
+  padding: 0 var(--spacing-2) 0 30px;
+  border: 1px solid var(--ts-border, var(--color-surface-border));
+  border-radius: var(--ts-radius, var(--radius-md));
+  background: var(--ts-card, var(--color-surface-card));
+  color: var(--ts-text, var(--color-text));
+  font-family: var(--font-sans);
+  font-size: var(--_font);
+  line-height: 1;
+  appearance: none;
+  transition: border-color var(--transition-base) var(--ease-standard);
+
+  &::placeholder {
+    color: var(--ts-faint, var(--color-text-faint));
+  }
+
+  &:hover:not(:disabled):not([readonly]) {
+    border-color: var(--ts-muted, var(--color-text-muted));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ts-primary, var(--color-primary-500));
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// When the clear button is visible, extend right padding to avoid overlap.
+.search-bar__field:has(.search-bar__clear) .search-bar__input {
+  padding-right: 28px;
+}
+
+// ── Clear button ───────────────────────────────────────────────────────
+.search-bar__clear {
+  position: absolute;
+  inset-inline-end: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--ts-muted, var(--color-text-muted));
+  font-size: var(--_icon);
+  cursor: pointer;
+  transition:
+    background var(--transition-base) var(--ease-standard),
+    color var(--transition-base) var(--ease-standard);
+
+  &:hover {
+    background: var(--ts-hover, var(--color-surface-hover));
+    color: var(--ts-text, var(--color-text));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ts-primary, var(--color-primary-500));
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+// ── Loading spinner ────────────────────────────────────────────────────
+.search-bar__spinner {
+  width: var(--_icon);
+  height: var(--_icon);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-round);
+  animation: search-bar-spin 0.6s linear infinite;
+}
+
+@keyframes search-bar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

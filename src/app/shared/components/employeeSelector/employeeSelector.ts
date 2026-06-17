@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 import { Popover, PopoverModule } from 'primeng/popover';
 
 import { AppAvatarComponent } from '../avatar/avatar';
+import { EmployeePopoverListComponent } from '../employee-popover-list/employee-popover-list';
 import { Employee } from '../../../features/scheduler/models/index';
 
 export type EmployeeSelectorMode = 'multi' | 'single';
@@ -20,7 +20,7 @@ export type EmployeeSelectorMode = 'multi' | 'single';
 @Component({
   selector: 'app-employee-selector',
   standalone: true,
-  imports: [CommonModule, PopoverModule, AppAvatarComponent],
+  imports: [PopoverModule, AppAvatarComponent, EmployeePopoverListComponent],
   templateUrl: './employeeSelector.html',
   styleUrl: './employeeSelector.scss',
 })
@@ -58,39 +58,11 @@ export class EmployeeSelectorComponent {
   }
 
   // -----------------------------
-  // MULTI
-  // -----------------------------
-  isSelected(emp: Employee): boolean {
-    return this.selected?.some((e) => e.id === emp.id) ?? false;
-  }
-
-  toggle(emp: Employee): void {
-    if (this.mode === 'single') {
-      this.setActive(emp);
-      return;
-    }
-
-    const updated = this.isSelected(emp)
-      ? this.selected.filter((e) => e.id !== emp.id)
-      : [...(this.selected ?? []), emp];
-
-    this.selectedChange.emit(updated);
-  }
-
-  clear(): void {
-    this.selectedChange.emit([]);
-  }
-
-  // -----------------------------
-  // SINGLE
+  // SINGLE — hides popover after selection (list component handles emission)
   // -----------------------------
   setActive(emp: Employee): void {
     this.activeChange.emit(emp);
     this.pop?.hide();
-  }
-
-  isActive(emp: Employee): boolean {
-    return this.active?.id === emp.id;
   }
 
   // -----------------------------

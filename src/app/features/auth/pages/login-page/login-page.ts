@@ -7,12 +7,12 @@ import {
   ViewChild,
   inject,
 } from '@angular/core';
-import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
 
+import { AppNavigationService } from '../../../../shared/navigation';
 import { AuthService } from '../../../../core/services/auth.service';
-import { ThemeToggle } from '../../../../shared/theme-toggle/theme-toggle';
+import { ThemeToggle } from '../../../../shared/components/theme-toggle/theme-toggle';
 import {
   AppFormFieldComponent,
   AppInputDirective,
@@ -38,7 +38,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('shaderCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
   private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
+  private readonly nav = inject(AppNavigationService);
 
   private orbsShader = new LoginOrbsShader();
   private readonly resizeHandler = () => this.onResize();
@@ -50,7 +50,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     if (this.auth.isAuthenticated()) {
-      this.router.navigate(['/']);
+      this.nav.toDashboard();
     }
   }
 
@@ -75,7 +75,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
     this.username = this.username.trim();
 
     this.auth.login({ username: this.username, password: this.password }).subscribe({
-      next: () => this.router.navigate(['/']),
+      next: () => this.nav.toDashboard(),
       error: (err: Error) => {
         this.loading = false;
         this.errorMessage = err.message;

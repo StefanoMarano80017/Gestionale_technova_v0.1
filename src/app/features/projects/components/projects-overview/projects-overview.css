@@ -1,0 +1,94 @@
+/* ============================================================
+   Vista elenco Progetti (orchestratore). Lo scheletro (colonna flex,
+   superficie, overflow) è di <app-feature-shell>; qui restano solo l'host
+   (che fissa l'altezza dei controlli di barra) e gli stili di header e pager.
+   ============================================================ */
+:host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  /* altezza canonica dei controlli barra/filtri (come reconciliation-matrix) */
+  --ts-h: 32px;
+}
+
+/* ── Header ── */
+.pj-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  flex-shrink: 0;
+}
+.pj-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.pj-title h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  color: var(--ts-text);
+}
+.pj-count {
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-muted);
+}
+.pj-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Pager (contenuto proiettato in <app-footer-bar>) ── */
+.pj-pager__info {
+  font-size: var(--font-size-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-muted);
+}
+.pj-pager__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pj-pager__page {
+  font-size: var(--font-size-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-text);
+  min-width: 120px;
+  text-align: center;
+}
+.pj-pager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-card);
+  color: var(--ts-text);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.pj-pager__btn i {
+  font-size: 11px;
+}
+.pj-pager__btn:hover:not(:disabled) {
+  background: var(--ts-hover);
+  border-color: var(--ts-muted);
+}
+.pj-pager__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pj-pager__btn:focus-visible {
+  outline: 2px solid var(--ts-primary);
+  outline-offset: 1px;
+}

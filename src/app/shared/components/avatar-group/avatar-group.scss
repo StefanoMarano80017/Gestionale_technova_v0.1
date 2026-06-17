@@ -1,0 +1,108 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+}
+
+// =====================================================================
+// GROUP CONTAINER
+// Acts as a single interactive unit: hover on any child highlights all.
+// =====================================================================
+.app-avatar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-xl);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-base) var(--ease-standard),
+    background var(--transition-base) var(--ease-standard);
+
+  // Size-specific gaps
+  &[data-size='md'],
+  &[data-size='lg'] {
+    gap: var(--spacing-2);
+  }
+
+  // Unified hover highlight — any child hover triggers this via CSS
+  &:hover,
+  &--hovered {
+    background: color-mix(in srgb, var(--ts-primary) 12%, transparent);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// =====================================================================
+// OVERFLOW INDICATOR  (+N)
+// Styled as an avatar-shaped pill: same size tokens as AppAvatarComponent.
+// =====================================================================
+.app-avatar-group__overflow {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--p-surface-subtlehover);
+  color: var(--ts-muted);
+  font-family: var(--ts-mono);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition:
+    background var(--transition-base) var(--ease-standard),
+    color var(--transition-base) var(--ease-standard);
+
+  &:focus-visible {
+    outline: 2px solid var(--ts-primary);
+    outline-offset: 2px;
+  }
+
+  // Hover: own hover + group hover propagated from container
+  &:hover,
+  .app-avatar-group--hovered &,
+  .app-avatar-group:hover & {
+    background: color-mix(in srgb, var(--ts-primary) 12%, transparent);
+    color: var(--ts-primary);
+  }
+
+  // Mirror exact avatar size tokens
+  &[data-size='xs'] {
+    width: 24px;
+    height: 24px;
+    font-size: var(--font-size-xs);
+  }
+  &[data-size='sm'] {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-sm);
+  }
+  &[data-size='md'] {
+    width: 40px;
+    height: 40px;
+    font-size: var(--font-size-base);
+  }
+  &[data-size='lg'] {
+    width: 48px;
+    height: 48px;
+    font-size: var(--font-size-lg);
+  }
+}
+
+// =====================================================================
+// EXPAND CHEVRON BUTTON
+// AppButtonComponent host — only layout overrides, no style duplication.
+// =====================================================================
+.app-avatar-group__expand {
+  flex-shrink: 0;
+  &:hover,
+  &--hovered {
+    background: color-mix(in srgb, var(--ts-primary) 12%, transparent);
+    color: var(--ts-primary);
+  }
+}

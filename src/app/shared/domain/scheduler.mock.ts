@@ -5,6 +5,7 @@ import { SchedulerRow } from './task.domain';
 export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
   {
     resource: 'Mario Rossi',
+    resourseId: '1',
     role: 'Frontend Developer',
     tasks: [
       {
@@ -188,6 +189,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Luigi Verdi',
+    resourseId: '2',
     role: 'AI Researcher',
     tasks: [
       {
@@ -321,6 +323,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Giovanni Gialli',
+    resourseId: '3',
     role: 'Backend Developer',
     tasks: [
       {
@@ -429,6 +432,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Anna Bianchi',
+    resourseId: '4',
     role: 'UX/UI Designer',
     tasks: [
       {
@@ -558,6 +562,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Francesca Neri',
+    resourseId: '5',
     role: 'Backend Developer',
     tasks: [
       {
@@ -676,6 +681,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Paolo Blu',
+    resourseId: '6',
     role: 'Data Engineer',
     tasks: [
       {
@@ -811,6 +817,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
   },
   {
     resource: 'Marco Esposito',
+    resourseId: '7',
     role: 'Security Engineer',
     tasks: [
       {
@@ -909,6 +916,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Sara Romano',
+    resourseId: '8',
     role: 'UX/UI Designer',
     tasks: [
       {
@@ -988,6 +996,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Elena Ferri',
+    resourseId: '9',
     role: 'Full Stack Developer',
     tasks: [
       {
@@ -1069,6 +1078,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Luca Costa',
+    resourseId: '10',
     role: 'DevOps Engineer',
     tasks: [
       {
@@ -1149,6 +1159,7 @@ export const MOCK_SCHEDULER_DATA: SchedulerRow[] = [
 
   {
     resource: 'Marta Conti',
+    resourseId: '11',
     role: 'AI Researcher',
     tasks: [
       {
@@ -1281,17 +1292,17 @@ export const MOCK_PROJECTS: Project[] = [
 ];
 
 export const MOCK_EMPLOYEES: Employee[] = [
-  { id: 1,  name: 'Mario Rossi',      role: 'Frontend Developer'  },
-  { id: 2,  name: 'Luigi Verdi',      role: 'AI Researcher'       },
-  { id: 3,  name: 'Giovanni Gialli',  role: 'Backend Developer'   },
-  { id: 4,  name: 'Anna Bianchi',     role: 'UX/UI Designer'      },
-  { id: 5,  name: 'Francesca Neri',   role: 'Backend Developer'   },
-  { id: 6,  name: 'Paolo Blu',        role: 'Data Engineer'       },
-  { id: 7,  name: 'Marco Esposito',   role: 'Security Engineer'   },
-  { id: 8,  name: 'Sara Romano',      role: 'UX/UI Designer'      },
+  { id: 1,  name: 'Mario Rossi',      role: 'Frontend Developer' },
+  { id: 2,  name: 'Luigi Verdi',      role: 'AI Researcher' },
+  { id: 3,  name: 'Giovanni Gialli',  role: 'Backend Developer' },
+  { id: 4,  name: 'Anna Bianchi',     role: 'UX/UI Designer' },
+  { id: 5,  name: 'Francesca Neri',   role: 'Backend Developer' },
+  { id: 6,  name: 'Paolo Blu',        role: 'Data Engineer' },
+  { id: 7,  name: 'Marco Esposito',   role: 'Security Engineer' },
+  { id: 8,  name: 'Sara Romano',      role: 'UX/UI Designer' },
   { id: 9,  name: 'Elena Ferri',      role: 'Full Stack Developer' },
-  { id: 10, name: 'Luca Costa',       role: 'DevOps Engineer'     },
-  { id: 11, name: 'Marta Conti',      role: 'AI Researcher'       },
+  { id: 10, name: 'Luca Costa',       role: 'DevOps Engineer' },
+  { id: 11, name: 'Marta Conti',      role: 'AI Researcher' },
 ];
 
 /**
@@ -1300,12 +1311,37 @@ export const MOCK_EMPLOYEES: Employee[] = [
  * e filtro Progetti restino coerenti con le barre.
  */
 export const MOCK_PROJECT_MILESTONES: ProjectMilestone[] = [
-  { id: 'ms-vbi-report',   projectName: 'Vision BI',     label: 'Consegna report BI',    date: '2026-06-05' }, // conclusa
-  { id: 'ms-alpha-go',     projectName: 'Alpha Pro',     label: 'Go-live Dashboard',     date: '2026-06-09' }, // oggi
-  { id: 'ms-nport-beta',   projectName: 'Next Portal',   label: 'Beta pubblica',         date: '2026-06-12' }, // a breve
-  { id: 'ms-crm-sql',      projectName: 'CRM Evolution', label: 'Rilascio modulo SQL',   date: '2026-06-15' }, // a breve
-  { id: 'ms-nport-a11y',   projectName: 'Next Portal',   label: 'Audit accessibilità',   date: '2026-06-15' }, // stessa data → impilamento
-  { id: 'ms-vbi-chat',     projectName: 'Vision BI',     label: 'Demo chatbot',          date: '2026-06-18' },
-  { id: 'ms-dhub-kick',    projectName: 'DataHub',       label: 'Kickoff pipeline dati', date: '2026-06-26' },
-  { id: 'ms-slab-pentest', projectName: 'SecureLab',     label: 'Milestone pen-test',    date: '2026-07-03' },
+  {
+    id: 'ms-vbi-report',
+    projectName: 'Vision BI',
+    label: 'Consegna report BI',
+    date: '2026-06-05',
+  }, // conclusa
+  { id: 'ms-alpha-go', projectName: 'Alpha Pro', label: 'Go-live Dashboard', date: '2026-06-09' }, // oggi
+  { id: 'ms-nport-beta', projectName: 'Next Portal', label: 'Beta pubblica', date: '2026-06-12' }, // a breve
+  {
+    id: 'ms-crm-sql',
+    projectName: 'CRM Evolution',
+    label: 'Rilascio modulo SQL',
+    date: '2026-06-15',
+  }, // a breve
+  {
+    id: 'ms-nport-a11y',
+    projectName: 'Next Portal',
+    label: 'Audit accessibilità',
+    date: '2026-06-15',
+  }, // stessa data → impilamento
+  { id: 'ms-vbi-chat', projectName: 'Vision BI', label: 'Demo chatbot', date: '2026-06-18' },
+  {
+    id: 'ms-dhub-kick',
+    projectName: 'DataHub',
+    label: 'Kickoff pipeline dati',
+    date: '2026-06-26',
+  },
+  {
+    id: 'ms-slab-pentest',
+    projectName: 'SecureLab',
+    label: 'Milestone pen-test',
+    date: '2026-07-03',
+  },
 ];

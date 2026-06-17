@@ -1,0 +1,19 @@
+// =====================================================================
+// FOOTER-BAR — barra inferiore (host paginator/azioni).
+//
+// Modella il footer dello Scheduler: bordo superiore, padding compatto e una
+// regione centrale espandibile (`__main`, flex:1) tra due cluster laterali
+// proiettati. Token del design system (nessun valore arbitrario).
+// =====================================================================
+:host {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: var(--spacing-2);
+  border-top: 1px solid var(--ts-border);
+}
+
+.footer-bar__main {
+  flex: 1;
+  min-width: 0;
+}

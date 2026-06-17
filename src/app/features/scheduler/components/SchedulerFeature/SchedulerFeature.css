@@ -1,8 +1,10 @@
-/* host: riempie lo stage full-bleed (il contenuto interno usa h-full) */
+/* host: riempie lo spazio della feature; <app-feature-shell> (flex:1) si
+   estende al suo interno e possiede colonna flex, overflow e superficie. */
 :host {
   flex: 1;
   min-height: 0;
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Stile per il pallino colorato */

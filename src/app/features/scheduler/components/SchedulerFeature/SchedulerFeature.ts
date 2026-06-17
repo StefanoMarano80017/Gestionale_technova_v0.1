@@ -31,10 +31,14 @@ import {
 import { Observable } from 'rxjs/internal/Observable';
 import { map } from 'rxjs/internal/operators/map';
 import { SplitButtonComponent } from "../../../../shared/components/splitButton/splitButton";
+import { ContentStage, FeatureShell, FooterBar } from '../../../../shared/layouts';
 
 @Component({
   selector: 'app-SchedulerFeature',
   imports: [
+    FeatureShell,
+    ContentStage,
+    FooterBar,
     AsyncPipe,
     Scheduler,
     SchedulerToolbar,

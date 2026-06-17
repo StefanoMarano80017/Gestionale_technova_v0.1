@@ -1,5 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/Aura';
@@ -188,7 +189,11 @@ const MyPreset = definePreset(Aura, {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    // `withComponentInputBinding`: i parametri/data di rotta arrivano ai componenti
+    // di pagina come `input()`, abilitando l'inizializzazione dello stato da URL.
+    provideRouter(routes, withComponentInputBinding()),
+    // Toast globale per le notifiche (vedi `NotificationService`).
+    MessageService,
     providePrimeNG({
       theme: {
         preset: MyPreset,

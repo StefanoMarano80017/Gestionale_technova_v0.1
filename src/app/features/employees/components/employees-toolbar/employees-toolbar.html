@@ -1,0 +1,92 @@
+<div class="ts-cluster">
+  <!-- Ricerca (SharedSearchBar) -->
+  <app-search-bar
+    size="md"
+    [value]="search()"
+    (valueChange)="searchChange.emit($event)"
+    placeholder="Cerca dipendente, ruolo, matricola…"
+    ariaLabel="Cerca dipendente, ruolo, matricola…"
+    title="Cerca dipendente, ruolo, matricola…"
+  />
+
+  <!-- Reparto (popover single-select) -->
+  <div>
+    <button
+      type="button"
+      class="pj-pill"
+      [class.is-active]="department() !== null"
+      (click)="depPop.toggle($event)"
+      aria-haspopup="true"
+    >
+      <i class="fa-solid fa-building" aria-hidden="true"></i>
+      <span>{{ department() ?? 'Reparto' }}</span>
+      <i class="fa-solid fa-chevron-down pj-pill__caret" aria-hidden="true"></i>
+    </button>
+    <p-popover #depPop>
+      <div class="pj-pop">
+        <button
+          type="button"
+          class="pj-pop__row"
+          [class.on]="department() === null"
+          (click)="departmentChange.emit(null); depPop.hide()"
+        >
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+          <span>Tutti i reparti</span>
+        </button>
+        <div class="pj-pop__sep"></div>
+        @for (d of departments(); track d) {
+          <button
+            type="button"
+            class="pj-pop__row"
+            [class.on]="department() === d"
+            (click)="departmentChange.emit(d); depPop.hide()"
+          >
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <span>{{ d }}</span>
+          </button>
+        }
+      </div>
+    </p-popover>
+  </div>
+
+  <!-- Stato contrattuale (segmented multi-toggle) -->
+  <div class="emp-seg" role="group" aria-label="Filtra per stato contrattuale">
+    @for (opt of statusOptions; track opt.value) {
+      <button
+        type="button"
+        [class.on]="isStatusOn(opt.value)"
+        [attr.data-status]="opt.value"
+        [attr.aria-pressed]="isStatusOn(opt.value)"
+        (click)="statusToggle.emit(opt.value)"
+      >
+        <i [class]="opt.icon" aria-hidden="true"></i>
+        <span>{{ opt.label }}</span>
+      </button>
+    }
+  </div>
+
+  @if (hasActiveFilters()) {
+    <button
+      type="button"
+      class="ts-clear-chip"
+      (click)="resetFilters.emit()"
+      aria-label="Azzera tutti i filtri"
+    >
+      <i class="fa-solid fa-x" aria-hidden="true"></i>
+      <span>Azzera filtri</span>
+    </button>
+  }
+</div>
+
+<div class="ts-cluster">
+  <span class="pj-divider"></span>
+  <button
+    appButton
+    variant="primary"
+    size="sm"
+    iconLeft="fa-solid fa-user-plus"
+    (clicked)="addEmployee()"
+  >
+    Nuovo dipendente
+  </button>
+</div>

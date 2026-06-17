@@ -11,9 +11,11 @@
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
-  background: var(--panel);
   color: var(--text);
+
+  /* overflow + superficie sono delegati ad <app-feature-shell>; qui passiamo
+     la superficie storica della matrice (--p-content-background) allo shell. */
+  --feature-shell-bg: var(--panel);
 
   --ts-h: 32px; /* altezza controlli toolbar (come scheduler-toolbar) */
   --r-sm: 5px;
@@ -109,14 +111,45 @@
   opacity: 0.7;
 }
 
-/* ============ STAGE: pivot full-bleed (scroller + griglia) ============ */
-.stage {
-  flex: 1;
-  min-height: 0;
+/* chip filtro dipendente (deep-link /reconciliation/:employeeId) */
+.emp-filter {
   display: flex;
-  flex-direction: column;
-  position: relative;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  flex-shrink: 0;
+  background: var(--primary-weak);
+  border-bottom: 1px solid var(--primary-border);
+  color: var(--primary-text);
+  font-size: 12px;
 }
+.emp-filter i {
+  font-size: 14px;
+}
+.emp-filter b {
+  font-weight: 600;
+}
+.emp-filter__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.emp-filter__clear:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ============ STAGE: pivot full-bleed (scroller + griglia) ============ */
+/* Il contenitore .stage è ora <app-content-stage> (flex:1; min-height:0;
+   position:relative). Qui restano solo scroller e griglia interni. */
 .scroller {
   flex: 1;
   min-height: 0;

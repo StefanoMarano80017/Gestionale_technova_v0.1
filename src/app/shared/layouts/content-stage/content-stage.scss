@@ -1,0 +1,24 @@
+// =====================================================================
+// CONTENT-STAGE — regione di contenuto scrollabile/posizionata.
+//
+// `flex:1; min-height:0` = il pattern di contenimento dello scroll usato da
+// entrambe le feature (la matrice ha uno scroller interno, lo Scheduler una
+// timeline `height:100%`). `position:relative` ancora gli elementi sticky o
+// assoluti dei sotto-componenti. La primitiva NON scrolla in proprio: delega
+// al figlio proiettato.
+// =====================================================================
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+// Bordo superiore opzionale: risolve la divergenza storica tra le feature
+// (lo Scheduler separa toolbar/contenuto con un bordo sul contenuto, la
+// matrice con il bordo inferiore della toolbar). Token del design system.
+:host(.content-stage--bordered) {
+  border-top: 1px solid var(--ts-border);
+}

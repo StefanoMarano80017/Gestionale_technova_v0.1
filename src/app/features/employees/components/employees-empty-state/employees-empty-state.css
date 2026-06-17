@@ -1,0 +1,88 @@
+:host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.es {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 380px;
+}
+
+/* ── Illustrazione ── */
+.es__art {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 20px;
+}
+.es__glow {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 130px;
+  height: 130px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-round);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ts-primary, var(--primary)) 22%, transparent) 0%,
+    transparent 68%
+  );
+  filter: blur(6px);
+}
+.es__disc {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: var(--radius-round);
+  background: var(--ts-card, var(--card));
+  border: 1px solid var(--ts-border, var(--border));
+  box-shadow: var(--shadow-lg);
+}
+.es__disc i {
+  font-size: 38px;
+  color: var(--ts-primary, var(--primary));
+}
+.es__badge {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-round);
+  background: var(--ts-primary, var(--primary));
+  color: var(--color-on-primary, #fff);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--ts-card, var(--card));
+}
+.es__badge i {
+  font-size: 12px;
+}
+
+/* ── Testi ── */
+.es__title {
+  margin: 0 0 8px;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--ts-text, var(--text));
+}
+.es__text {
+  margin: 0 0 20px;
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+  color: var(--ts-muted, var(--muted));
+}

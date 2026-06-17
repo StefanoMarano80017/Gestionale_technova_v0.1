@@ -1,0 +1,74 @@
+<div
+  class="pop"
+  role="listbox"
+  [attr.aria-label]="
+    mode() === 'multi'
+      ? 'Filtra per dipendenti'
+      : mode() === 'single'
+        ? 'Seleziona risorsa'
+        : 'Lista dipendenti'
+  "
+>
+  <!-- HEADER -->
+  <div class="pop-head">
+    <span class="t">DIPENDENTI · {{ headerCount }}</span>
+    @if (mode() === 'multi') {
+      <button type="button" class="clr" (click)="onClear()">Reset</button>
+    }
+  </div>
+
+  <!-- LIST -->
+  <div class="pop-list">
+    @for (emp of employees(); track emp.id) {
+      @let rowSelected = isRowSelected(emp);
+      <div
+        class="opt"
+        [class.sel]="rowSelected"
+        [class.justify-between]="ActiveAction()"
+        role="option"
+        [attr.aria-selected]="rowSelected"
+        [tabindex]="mode() !== 'readonly' ? 0 : -1"
+        (click)="onRowClick(emp)"
+        (keydown.enter)="onRowClick(emp)"
+        (keydown.space)="$event.preventDefault(); onRowClick(emp)"
+        (mouseenter)="onMouseEnter(emp)"
+        (mouseleave)="onMouseLeave()"
+      >
+        @if (mode() !== 'readonly') {
+          <span class="cb" [class.cb--radio]="mode() === 'single'"></span>
+        }
+        <app-avatar
+          [name]="emp.name"
+          size="xs"
+          [selected]="rowSelected || isHovered(emp)"
+          [showName]="true"
+        />
+
+        @if (ActiveAction()) {
+          <div class="flex justify-between items-center">
+            <button
+              appButton
+              [iconOnly]="true"
+              iconLeft="fa-solid fa-user-group"
+              size="sm"
+              variant="ghost"
+              (click)="openEmployee(emp)"
+              [attr.aria-label]="'Apri in Dipendenti'"
+              [title]="'Apri in Dipendenti'"
+            ></button>
+            <button
+              appButton
+              [iconOnly]="true"
+              iconLeft="fa-regular fa-calendar"
+              size="sm"
+              variant="ghost"
+              (click)="openScheduler(emp)"
+              [attr.aria-label]="'Apri in Scheduler'"
+              [title]="'Apri in Scheduler'"
+            ></button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

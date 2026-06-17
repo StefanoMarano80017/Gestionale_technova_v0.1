@@ -42,6 +42,7 @@ export interface ProjectStatsViewModel {
 
 export interface SchedulerRowViewModel {
   resource: string;
+  resourceId?: string;
   role?: string;
   tasks: SchedulerTaskViewModel[];
   lanes: SchedulerTaskViewModel[][];

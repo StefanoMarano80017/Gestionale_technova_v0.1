@@ -1,73 +1,53 @@
 <div class="ts-cluster">
   <!-- Ricerca testuale -->
-  <div class="p-search">
-    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-    <input
-      type="text"
-      [value]="search()"
-      (input)="onSearchInput($any($event.target).value)"
-      placeholder="Cerca progetto, codice, cliente…"
-      aria-label="Cerca progetto"
-    />
-    @if (search()) {
-      <button type="button" class="p-search__clear" aria-label="Pulisci ricerca" (click)="onSearchInput('')">
-        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-      </button>
-    }
-  </div>
+  <app-search-bar
+    size="md"
+    [value]="search()"
+    (valueChange)="searchChange.emit($event)"
+    placeholder="Cerca progetto, codice, bando…"
+    ariaLabel="Cerca progetto, codice, bando…"
+    title="Cerca progetto, codice, bando…"
+  />
 
-  <!-- Stato (segmented multi-toggle) -->
-  <div class="p-seg" role="group" aria-label="Filtra per stato">
-    @for (opt of statusOptions; track opt.value) {
-      <button
-        type="button"
-        [class.on]="isStatusOn(opt.value)"
-        [attr.data-status]="opt.value"
-        [attr.aria-pressed]="isStatusOn(opt.value)"
-        (click)="statusToggle.emit(opt.value)"
-      >
-        <i [class]="opt.icon" aria-hidden="true"></i>{{ opt.label }}
-      </button>
-    }
-  </div>
-
-  <!-- Cliente (popover single-select) -->
-  <button
-    type="button"
-    class="p-pill"
-    [class.is-active]="customer() !== null"
-    (click)="custPop.toggle($event)"
-    aria-haspopup="true"
-  >
-    <i class="fa-solid fa-building" aria-hidden="true"></i>
-    <span>{{ customer() ?? 'Cliente' }}</span>
-    <i class="fa-solid fa-chevron-down p-pill__caret" aria-hidden="true"></i>
-  </button>
-  <p-popover #custPop>
-    <div class="p-pop">
-      <button
-        type="button"
-        class="p-pop__row"
-        [class.on]="customer() === null"
-        (click)="customerChange.emit(null); custPop.hide()"
-      >
-        <i class="fa-solid fa-check" aria-hidden="true"></i>
-        <span>Tutti i clienti</span>
-      </button>
-      <div class="p-pop__sep"></div>
-      @for (c of customers(); track c) {
+  <!-- Bando (popover single-select) -->
+  <div>
+    <button
+      type="button"
+      class="pj-pill"
+      [class.is-active]="bando() !== null"
+      (click)="bandoPop.toggle($event)"
+      aria-haspopup="true"
+    >
+      <i class="fa-solid fa-award" aria-hidden="true"></i>
+      <span>{{ bando() ?? 'Bando' }}</span>
+      <i class="fa-solid fa-chevron-down pj-pill__caret" aria-hidden="true"></i>
+    </button>
+    <p-popover #bandoPop>
+      <div class="pj-pop">
         <button
           type="button"
-          class="p-pop__row"
-          [class.on]="customer() === c"
-          (click)="customerChange.emit(c); custPop.hide()"
+          class="pj-pop__row"
+          [class.on]="bando() === null"
+          (click)="bandoChange.emit(null); bandoPop.hide()"
         >
           <i class="fa-solid fa-check" aria-hidden="true"></i>
-          <span>{{ c }}</span>
+          <span>Tutti i bandi</span>
         </button>
-      }
-    </div>
-  </p-popover>
+        <div class="pj-pop__sep"></div>
+        @for (b of bandi(); track b) {
+          <button
+            type="button"
+            class="pj-pop__row"
+            [class.on]="bando() === b"
+            (click)="bandoChange.emit(b); bandoPop.hide()"
+          >
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <span>{{ b }}</span>
+          </button>
+        }
+      </div>
+    </p-popover>
+  </div>
 
   <!-- Team (multi-select condiviso) -->
   <app-employee-selector
@@ -76,13 +56,46 @@
     [selected]="selectedTeam()"
     (selectedChange)="teamChange.emit($event)"
   />
-</div>
 
-<div class="ts-cluster">
+  <!-- Stato (segmented multi-toggle) -->
+  <div class="pj-seg" role="group" aria-label="Filtra per stato">
+    @for (opt of statusOptions; track opt.value) {
+      <button
+        appButton
+        type="button"
+        [class.on]="isStatusOn(opt.value)"
+        [attr.data-status]="opt.value"
+        [attr.aria-pressed]="isStatusOn(opt.value)"
+        (click)="statusToggle.emit(opt.value)"
+      >
+        <i [class]="opt.icon" aria-hidden="true"></i>
+        <span> {{ opt.label }} </span>
+      </button>
+    }
+  </div>
+
   @if (hasActiveFilters()) {
-    <button type="button" class="p-reset" (click)="resetFilters.emit()">
-      <i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i>
+    <button
+      type="button"
+      class="ts-clear-chip"
+      (click)="resetFilters.emit()"
+      aria-label="Azzera tutti i filtri"
+    >
+      <i class="fa-solid fa-x"></i>
       <span>Azzera filtri</span>
     </button>
   }
+</div>
+
+<div class="ts-cluster">
+  <span class="pj-divider"></span>
+  <button
+    appButton
+    variant="primary"
+    size="md"
+    iconLeft="fa-solid fa-plus"
+    (clicked)="createProject()"
+  >
+    Nuovo progetto
+  </button>
 </div>

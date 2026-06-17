@@ -73,52 +73,12 @@
      POPOVER (SHARED)
 ========================= -->
 <p-popover #pop styleClass="pop-filter" appendTo="body">
-  <div
-    class="pop"
-    role="listbox"
-    [attr.aria-label]="mode === 'multi' ? 'Filtra per dipendenti' : 'Seleziona risorsa'"
-  >
-    <!-- HEADER -->
-    <div class="pop-head">
-      <span class="t">
-        DIPENDENTI ·
-        {{
-          mode === 'multi'
-            ? selected.length + '/' + employees.length
-            : (active ? 1 : 0) + '/' + employees.length
-        }}
-      </span>
-
-      @if (mode === 'multi') {
-        <button type="button" class="clr" (click)="clear()">Reset</button>
-      }
-    </div>
-
-    <!-- LIST (UNIFICATA) -->
-    <div class="pop-list">
-      @for (emp of employees; track emp.id) {
-        @let SelectedRow = mode === 'multi' ? isSelected(emp) : isActive(emp);
-
-        <div
-          class="opt"
-          [class.sel]="SelectedRow"
-          (click)="mode === 'multi' ? toggle(emp) : setActive(emp)"
-          role="option"
-          [attr.aria-selected]="SelectedRow"
-          tabindex="0"
-          (keydown.enter)="mode === 'multi' ? toggle(emp) : setActive(emp)"
-          (keydown.space)="$event.preventDefault(); mode === 'multi' ? toggle(emp) : setActive(emp)"
-        >
-          <span class="cb"></span>
-
-          <app-avatar
-            [name]="emp.name"
-            size="xs"
-            [selected]="SelectedRow"
-            [showName]="true"
-          ></app-avatar>
-        </div>
-      }
-    </div>
-  </div>
+  <app-employee-popover-list
+    [employees]="employees"
+    [selected]="selected"
+    [active]="active"
+    [mode]="mode"
+    (selectedChange)="selectedChange.emit($event)"
+    (activeChange)="setActive($event)"
+  />
 </p-popover>

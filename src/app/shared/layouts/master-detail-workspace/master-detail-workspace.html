@@ -1,0 +1,32 @@
+<div class="mdw__master">
+  <ng-content select="[master]" />
+</div>
+
+@if (hasSelection()) {
+  <div class="mdw__backdrop" (click)="detailClose.emit()" aria-hidden="true"></div>
+}
+
+<aside
+  class="mdw__detail"
+  [class.mdw__detail--open]="hasSelection()"
+  role="region"
+  [attr.aria-label]="detailLabel()"
+>
+  <button type="button" class="mdw__back" (click)="detailClose.emit()" aria-label="Chiudi dettaglio">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    <span>Indietro</span>
+  </button>
+
+  <ng-content select="[detail]" />
+
+  @if (!hasSelection()) {
+    <div class="mdw__empty">
+      <ng-content select="[detail-empty]">
+        <div class="mdw__empty-default">
+          <span class="mdw__empty-icon"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i></span>
+          <p class="mdw__empty-text">{{ detailLabel() }}</p>
+        </div>
+      </ng-content>
+    </div>
+  }
+</aside>

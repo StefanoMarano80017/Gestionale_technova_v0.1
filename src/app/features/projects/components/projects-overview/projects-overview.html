@@ -1,0 +1,40 @@
+<app-feature-shell>
+  @if (facade.view() !== 'empty') {
+    <app-projects-toolbar
+      [search]="facade.search()"
+      [statuses]="facade.statuses()"
+      [bando]="facade.bando()"
+      [bandi]="facade.bandi"
+      [employees]="facade.employees"
+      [selectedTeam]="facade.team()"
+      (searchChange)="facade.setSearch($event)"
+      (statusToggle)="facade.toggleStatus($event)"
+      (bandoChange)="facade.setBando($event)"
+      (teamChange)="facade.setTeam($event)"
+      (resetFilters)="facade.resetFilters()"
+    />
+  }
+
+  <app-content-stage [topBorder]="true">
+    @switch (facade.view()) {
+      @case ('list') {
+        <app-projects-table
+          [projects]="facade.filtered()"
+          [expandedId]="facade.selectedId()"
+          (toggle)="onToggle($event)"
+          (openRecon)="openRecon($event)"
+          (openScheduler)="openScheduler($event)"
+          (edit)="edit($event)"
+          (archive)="facade.archive($event)"
+          (remove)="facade.remove($event)"
+        />
+      }
+      @case ('no-result') {
+        <app-projects-empty-state variant="no-result" (clearFilters)="facade.resetFilters()" />
+      }
+      @case ('empty') {
+        <app-projects-empty-state variant="empty" />
+      }
+    }
+  </app-content-stage>
+</app-feature-shell>

@@ -1,0 +1,56 @@
+<div class="search-bar__field">
+
+  <!-- Icona / Spinner ───────────────────────────────────────── -->
+  <span class="search-bar__icon" aria-hidden="true">
+    @if (loading()) {
+      <span class="search-bar__spinner"></span>
+    } @else {
+      <i class="fa-solid fa-magnifying-glass"></i>
+    }
+  </span>
+
+  <!-- Input ────────────────────────────────────────────────── -->
+  <input
+    #inputEl
+    class="search-bar__input"
+    type="text"
+    autocomplete="off"
+    [value]="_value()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [attr.readonly]="readonly() ? '' : null"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-describedby]="ariaDescribedBy() || null"
+    (input)="onInput($any($event.target).value)"
+    (keydown.enter)="onEnter()"
+  />
+
+  <!-- Clear ────────────────────────────────────────────────── -->
+  @if (showClearButton() && _value() && !readonly()) {
+    <button
+      type="button"
+      class="search-bar__clear"
+      aria-label="Cancella ricerca"
+      [disabled]="disabled()"
+      (click)="onClear()"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  }
+
+</div>
+
+<!-- Bottone "Cerca" (opzionale) ──────────────────────────────── -->
+@if (showSearchButton()) {
+  <button
+    appButton
+    type="button"
+    variant="primary"
+    [size]="buttonSize()"
+    [loading]="loading()"
+    [disabled]="disabled() || readonly()"
+    (clicked)="onSearchClick()"
+  >
+    Cerca
+  </button>
+}

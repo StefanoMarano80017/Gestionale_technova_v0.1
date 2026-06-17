@@ -5,57 +5,70 @@
   flex-direction: column;
 }
 
-.pt-scroll {
+/* La p-table riempie lo stage (scrollHeight="flex"). */
+.pt {
   flex: 1;
   min-height: 0;
-  overflow: auto;
 }
 
-/* ── Tabella ── */
-.pt {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: var(--font-size-lg);
-  color: var(--ts-text, var(--text));
-}
-
-.pt thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  text-align: start;
-  padding: 9px 14px;
-  background: var(--ts-sub, var(--subpanel));
-  border-bottom: 1px solid var(--ts-border, var(--border));
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--ts-muted, var(--muted));
+/* Solo per screen reader (intestazione colonna toggle). */
+.pt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
 }
 
-.pt tbody td {
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--ts-gridline, var(--border));
-  vertical-align: middle;
+/* ── Larghezze colonne ── */
+.pt-col-exp { width: 3rem; }
+.pt-col-team { width: 150px; }
+.pt-col-actions { width: 116px; }
+
+/* ── Toggle espansione ── */
+.pt-exp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ts-muted, var(--muted));
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
 }
-.pt tbody tr {
-  transition: background 0.1s ease;
-}
-.pt tbody tr:hover {
+.pt-exp:hover {
   background: var(--ts-hover, var(--hover));
+  color: var(--ts-primary, var(--primary));
+}
+.pt-exp i { font-size: 11px; }
+
+/* ── Riga (cursore + selezione) ── */
+.pt-row { cursor: pointer; }
+
+/* Riga espansa/selezionata: evidenziata con il colore primario + barra a sinistra. */
+:host ::ng-deep .pt .p-datatable-tbody > tr.is-selected > td {
+  background: var(--ts-subtlehover, var(--subtlehover, var(--hover)));
+}
+:host ::ng-deep .pt .p-datatable-tbody > tr.is-selected > td:first-child {
+  box-shadow: inset 3px 0 0 0 var(--ts-primary, var(--primary));
 }
 
-/* ── Larghezze colonne (densità compatta) ── */
-.pt-col-name { width: 30%; }
-.pt-col-customer { width: 15%; }
-.pt-col-team { width: 110px; }
-.pt-col-status { width: 110px; }
-.pt-col-budget { width: 140px; }
-.pt-col-progress { width: 150px; }
-.pt-col-actions { width: 104px; }
+/* ── Riga di espansione: scheda full-width, nessun padding di cella ── */
+.pt-exp-cell {
+  padding: 0 !important;
+  background: var(--ts-sub, var(--subpanel));
+}
+
+/* ── Empty message ── */
+.pt-empty {
+  padding: var(--space-5, 1.25rem);
+  text-align: center;
+  color: var(--ts-muted, var(--muted));
+}
 
 /* ── Colonna Progetto ── */
 .pt-name {
@@ -68,14 +81,8 @@
   width: 8px;
   height: 8px;
   border-radius: var(--radius-round);
-  background: var(--ts-muted, var(--muted));
 }
-.pt-name__dot[data-cat='sviluppo'] { background: var(--p-purple-400, var(--color-info)); }
-.pt-name__dot[data-cat='ricerca'] { background: var(--color-info); }
-.pt-name__dot[data-cat='altro'] { background: var(--ts-muted, var(--muted)); }
-.pt-name__text {
-  min-width: 0;
-}
+.pt-name__text { min-width: 0; }
 .pt-name__top {
   display: flex;
   align-items: center;
@@ -99,62 +106,14 @@
   font-weight: var(--font-weight-semibold);
   color: var(--ts-muted, var(--muted));
 }
-.pt-name__sub {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 2px;
-  font-size: var(--font-size-base);
-  color: var(--ts-muted, var(--muted));
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pt-name__sub i {
-  font-size: 9px;
-  opacity: 0.8;
-}
-.pt-sep { opacity: 0.5; }
-.pt-dates {
-  font-variant-numeric: tabular-nums;
-}
+.pt-dates { font-variant-numeric: tabular-nums; }
 
-/* ── Cliente ── */
-.pt-customer {
+/* ── bando ── */
+.pt-bando {
   display: block;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* ── Team ── */
-.pt-team {
-  display: inline-flex;
-  align-items: center;
-}
-.pt-team__a {
-  margin-inline-end: -7px;
-  border-radius: var(--radius-round);
-  box-shadow: 0 0 0 2px var(--ts-card, var(--card));
-  transition: transform 0.1s ease;
-}
-.pt tbody tr:hover .pt-team__a {
-  box-shadow: 0 0 0 2px var(--ts-hover, var(--hover));
-}
-.pt-team__more {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 22px;
-  min-width: 22px;
-  padding: 0 5px;
-  margin-inline-start: 1px;
-  border-radius: var(--radius-pill);
-  background: var(--ts-inset, var(--inset));
-  border: 1px solid var(--ts-border, var(--border));
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--ts-muted, var(--muted));
 }
 
 /* ── Barre (budget + avanzamento) ── */
@@ -189,9 +148,7 @@
   gap: 4px;
   font-variant-numeric: tabular-nums;
 }
-.pt-budget__spent {
-  font-weight: var(--font-weight-semibold);
-}
+.pt-budget__spent { font-weight: var(--font-weight-semibold); }
 .pt-budget__spent.is-hot { color: var(--color-danger-500); }
 .pt-budget__total {
   font-size: var(--font-size-base);
@@ -217,9 +174,8 @@
   opacity: 0.45;
   transition: opacity 0.12s ease;
 }
-.pt tbody tr:hover .pt-actions {
-  opacity: 1;
-}
+:host ::ng-deep .pt .p-datatable-tbody > tr:hover .pt-actions { opacity: 1; }
+.pt-col-actions .pt-actions { opacity: 0.45; }
 .pt-icon-btn {
   display: inline-flex;
   align-items: center;

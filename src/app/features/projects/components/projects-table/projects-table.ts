@@ -1,40 +1,87 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 
+import { TableModule } from 'primeng/table';
 import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
 import { TooltipModule } from 'primeng/tooltip';
 
-import { AppAvatarComponent, AppTagComponent } from '../../../../shared';
+import { AppTagComponent, AppAvatarGroupComponent, AppButtonComponent } from '../../../../shared';
 import { PROJECT_STATUS_META, ProjectListItem } from '../../models';
-
-/** Numero massimo di avatar mostrati nella colonna Team prima del "+N". */
-const TEAM_AVATAR_LIMIT = 3;
+import { colorUtils } from '../../../scheduler/services/utils/color.utils';
+import { ProjectWorkspace } from '../project-workspace/project-workspace';
 
 /**
- * Tabella compatta dei progetti (densità "timeline": massima info per viewport).
- * Presentazionale: riceve la pagina corrente di righe ed emette le azioni
- * (apri in Riconciliazione/Scheduler, edita, archivia, elimina). Il menu ⋮ è un
- * `p-menu` popup unico, ri-ancorato alla riga attiva al click.
+ * Tabella Progetti su PrimeNG `p-table` (presentazionale).
+ *
+ * Colonne ordinabili e righe espandibili: l'espansione mostra la scheda completa
+ * del progetto (`app-project-workspace`), la stessa che prima viveva nel side
+ * panel. La riga espansa è pilotata da `expandedId` (sorgente di verità nel
+ * Facade), così il deep-link `/projects/:projectId` apre direttamente la riga
+ * espansa; il toggle dell'utente emette `toggle` verso l'orchestratore.
  */
 @Component({
   selector: 'app-projects-table',
   standalone: true,
-  imports: [MenuModule, TooltipModule, AppAvatarComponent, AppTagComponent],
+  imports: [
+    TableModule,
+    MenuModule,
+    TooltipModule,
+    AppTagComponent,
+    AppAvatarGroupComponent,
+    ProjectWorkspace,
+    AppButtonComponent
+],
   templateUrl: './projects-table.html',
   styleUrl: './projects-table.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsTable {
-  readonly projects = input<ProjectListItem[]>([]);
+  private readonly host = inject(ElementRef<HTMLElement>);
 
-  readonly openRecon = output<ProjectListItem>();
+  //------------- INPUT ----------------------------------------
+  readonly projects = input<ProjectListItem[]>([]);
+  /** Id del progetto con riga espansa (null = nessuna). */
+  readonly expandedId = input<number | null>(null);
+  //------------- OUTPUT --------------------------------------
+  /** Richiesta di apertura/chiusura della riga (espansione). */
+  readonly toggle        = output<ProjectListItem>();
+  readonly openRecon     = output<ProjectListItem>();
   readonly openScheduler = output<ProjectListItem>();
-  readonly edit = output<ProjectListItem>();
-  readonly archive = output<ProjectListItem>();
-  readonly remove = output<ProjectListItem>();
+  readonly edit          = output<ProjectListItem>();
+  readonly archive       = output<ProjectListItem>();
+  readonly remove        = output<ProjectListItem>();
+
+  /** Mappa righe espanse per `p-table` (`dataKey="id"`). */
+  protected readonly expandedKeys = computed<Record<string, boolean>>(() => {
+    const id = this.expandedId();
+    return id == null ? {} : { [id]: true };
+  });
 
   /** Riga su cui è ancorato il menu ⋮ (per costruire le command). */
   protected readonly menuTarget = signal<ProjectListItem | null>(null);
+
+  constructor() {
+    // Deep-link: porta la riga espansa in vista (progressive enhancement).
+    effect(() => {
+      const id = this.expandedId();
+      if (id == null) return;
+      setTimeout(() => {
+        this.host.nativeElement
+          .querySelector(`[data-row-id="${id}"]`)
+          ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
+    });
+  }
 
   protected readonly menuItems = computed<MenuItem[]>(() => {
     const p = this.menuTarget();
@@ -67,14 +114,6 @@ export class ProjectsTable {
     return PROJECT_STATUS_META[p.status];
   }
 
-  protected visibleTeam(p: ProjectListItem): string[] {
-    return p.team.slice(0, TEAM_AVATAR_LIMIT);
-  }
-
-  protected extraTeam(p: ProjectListItem): number {
-    return Math.max(0, p.team.length - TEAM_AVATAR_LIMIT);
-  }
-
   protected budgetPercent(p: ProjectListItem): number {
     if (p.budget <= 0) return 0;
     return Math.min(100, Math.round((p.budgetSpent / p.budget) * 100));
@@ -104,7 +143,7 @@ export class ProjectsTable {
     return p.category.charAt(0).toUpperCase() + p.category.slice(1);
   }
 
-  protected trackById(_: number, p: ProjectListItem): number {
-    return p.id;
+  protected projectColor(p: ProjectListItem): string {
+    return colorUtils.generateProjectColor(p.name);
   }
 }

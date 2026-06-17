@@ -16,9 +16,9 @@ export class ProjectsService {
   private readonly _projects = signal<ProjectListItem[]>(MOCK_PROJECT_LIST);
   readonly projects = this._projects.asReadonly();
 
-  /** Clienti distinti, ordinati, per il filtro Cliente. */
-  customers(): string[] {
-    return [...new Set(this._projects().map((p) => p.customer))].sort((a, b) =>
+  /** Bandi distinti, ordinati, per il filtro Bando. */
+  bandi(): string[] {
+    return [...new Set(this._projects().map((p) => p.bando))].sort((a, b) =>
       a.localeCompare(b, 'it'),
     );
   }

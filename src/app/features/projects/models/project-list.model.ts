@@ -1,4 +1,4 @@
-import { ProjectCategory } from '../../../shared/domain';
+import { Employee, ProjectCategory } from '../../../shared/domain';
 
 /**
  * Stato di salute del progetto (semaforo): derivato da scadenza + avanzamento.
@@ -20,9 +20,8 @@ export interface ProjectListItem {
   id: number;
   name: string;
   code: string;
-  customer: string;
   category: ProjectCategory;
-  /** Bando / linea di finanziamento di riferimento. */
+  /** Bando / linea di finanziamento a cui il progetto appartiene. */
   bando: string;
   startDate: string;
   endDate: string;
@@ -33,8 +32,8 @@ export interface ProjectListItem {
   /** Avanzamento lavori 0–100. */
   progress: number;
   status: ProjectStatus;
-  /** Nomi delle risorse coinvolte (combaciano con Employee.name). */
-  team: string[];
+  /** Risorse coinvolte nel progetto. */
+  team: Employee[];
   /** Progetto archiviato: escluso dalla vista attiva di default. */
   archived?: boolean;
 }
@@ -64,15 +63,15 @@ export interface ProjectFilters {
   search: string;
   /** Stati inclusi; vuoto = tutti. */
   statuses: ProjectStatus[];
-  /** Cliente selezionato; `null` = tutti. */
-  customer: string | null;
-  /** Nomi risorse selezionate (match con `ProjectListItem.team`); vuoto = tutti. */
-  team: string[];
+  /** Bando selezionato; `null` = tutti. */
+  bando: string | null;
+  /** Risorse selezionate per il filtro; vuoto = tutti. */
+  team: Employee[];
 }
 
 export const EMPTY_PROJECT_FILTERS: ProjectFilters = {
   search: '',
   statuses: [],
-  customer: null,
+  bando: null,
   team: [],
 };

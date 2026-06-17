@@ -1,0 +1,64 @@
+<div class="es">
+  <!-- Illustrazione token-only: badge utente + indicatore di contesto -->
+  <div class="es__art" aria-hidden="true">
+    <span class="es__glow"></span>
+    <div class="es__disc">
+      @switch (variant()) {
+        @case ('no-result') {
+          <i class="fa-solid fa-user-slash"></i>
+        }
+        @case ('empty') {
+          <i class="fa-solid fa-user-group"></i>
+        }
+        @default {
+          <i class="fa-solid fa-hand-pointer"></i>
+        }
+      }
+    </div>
+    <span class="es__badge">
+      @switch (variant()) {
+        @case ('no-result') {
+          <i class="fa-solid fa-magnifying-glass"></i>
+        }
+        @case ('empty') {
+          <i class="fa-solid fa-plus"></i>
+        }
+        @default {
+          <i class="fa-solid fa-arrow-left"></i>
+        }
+      }
+    </span>
+  </div>
+
+  @switch (variant()) {
+    @case ('no-result') {
+      <h2 class="es__title">Nessun dipendente trovato</h2>
+      <p class="es__text">
+        Nessun dipendente corrisponde ai filtri impostati. Modifica la ricerca o azzera
+        i filtri per rivedere l'intero organico.
+      </p>
+      <button
+        appButton
+        variant="secondary"
+        iconLeft="fa-solid fa-filter-circle-xmark"
+        (clicked)="clearFilters.emit()"
+      >
+        Azzera filtri
+      </button>
+    }
+    @case ('empty') {
+      <h2 class="es__title">Nessun dipendente</h2>
+      <p class="es__text">
+        Non risultano dipendenti registrati. Una volta caricati appariranno qui con la
+        loro situazione contrattuale e operativa.
+      </p>
+    }
+    @default {
+      <h2 class="es__title">Seleziona un dipendente</h2>
+      <p class="es__text">
+        Scegli un dipendente dall'elenco per aprirne la scheda operativa: contratto,
+        presenze, assenze e coinvolgimento nei progetti.
+      </p>
+    }
+  }
+</div>

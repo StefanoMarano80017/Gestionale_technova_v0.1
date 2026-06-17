@@ -1,0 +1,110 @@
+@let e = employee();
+
+<div class="ews">
+  <!-- ── Riepilogo ── -->
+  <header class="ews__header">
+    <app-avatar [name]="e.name" [status]="availabilityMeta().avatarStatus" size="lg" />
+    <div class="ews__id">
+      <div class="ews__name-row">
+        <h2 class="ews__name">{{ e.name }}</h2>
+        <app-tag [color]="statusMeta().color" [iconLeft]="statusMeta().icon">{{ statusMeta().label }}</app-tag>
+      </div>
+      <p class="ews__role">{{ e.role }} · {{ e.department }}</p>
+      <div class="ews__chips">
+        <span class="ews__chip"><i class="fa-solid fa-id-badge" aria-hidden="true"></i>{{ e.employeeCode }}</span>
+        <span class="ews__chip"><i class="fa-solid fa-signal" aria-hidden="true"></i>{{ availabilityMeta().label }}</span>
+      </div>
+    </div>
+    <div class="ews__actions">
+      <button appButton variant="secondary" size="sm" iconLeft="fa-regular fa-calendar" (clicked)="openScheduler.emit()">
+        Scheduler
+      </button>
+    </div>
+  </header>
+
+  <div class="ews__grid">
+    <!-- ── Contratto ── -->
+    <section class="ews__card">
+      <h3 class="ews__card-title"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> Contratto</h3>
+      <dl class="ews__kv">
+        <div class="ews__kv-row"><dt>Tipo</dt><dd>{{ contractTypeLabel() }}</dd></div>
+        <div class="ews__kv-row"><dt>Inizio</dt><dd>{{ formatDate(e.contract.start) }}</dd></div>
+        <div class="ews__kv-row"><dt>Fine</dt><dd>{{ formatDate(e.contract.end) }}</dd></div>
+        <div class="ews__kv-row"><dt>Ore settimanali</dt><dd>{{ e.contract.weeklyHours }} h</dd></div>
+        <div class="ews__kv-row">
+          <dt>Stato</dt>
+          <dd><app-tag [color]="statusMeta().color" [iconLeft]="statusMeta().icon">{{ statusMeta().label }}</app-tag></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ── Presenze ── -->
+    <section class="ews__card">
+      <h3 class="ews__card-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Presenze</h3>
+      <div class="ews__att-head">
+        <span class="ews__att-rate">{{ e.attendance.rate }}<small>%</small></span>
+        <span class="ews__att-trend" [class]="trendMeta().cls">
+          <i [class]="trendMeta().icon" aria-hidden="true"></i> {{ trendMeta().label }}
+        </span>
+      </div>
+      <p class="ews__att-days">{{ e.attendance.workedDays }}/{{ e.attendance.expectedDays }} giorni lavorati nel mese</p>
+      <div class="ews__spark" role="img" aria-label="Andamento presenze ultimi mesi">
+        @for (m of e.attendance.monthly; track m.label) {
+          <div class="ews__spark-col">
+            <div class="ews__spark-track">
+              <span class="ews__spark-bar" [style.height.%]="m.rate" [title]="m.label + ': ' + m.rate + '%'"></span>
+            </div>
+            <span class="ews__spark-label">{{ m.label }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- ── Assenze ── -->
+    <section class="ews__card">
+      <h3 class="ews__card-title"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i> Assenze (anno)</h3>
+      <div class="ews__abs">
+        <div class="ews__abs-tile">
+          <i class="fa-solid fa-umbrella-beach ews__abs-ic" aria-hidden="true"></i>
+          <span class="ews__abs-num">{{ e.absence.vacationDays }}</span>
+          <span class="ews__abs-lbl">Ferie</span>
+        </div>
+        <div class="ews__abs-tile">
+          <i class="fa-solid fa-notes-medical ews__abs-ic" aria-hidden="true"></i>
+          <span class="ews__abs-num">{{ e.absence.sickDays }}</span>
+          <span class="ews__abs-lbl">Malattia</span>
+        </div>
+        <div class="ews__abs-tile">
+          <i class="fa-solid fa-clock ews__abs-ic" aria-hidden="true"></i>
+          <span class="ews__abs-num">{{ e.absence.otherDays }}</span>
+          <span class="ews__abs-lbl">Permessi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Coinvolgimento progetti ── -->
+    <section class="ews__card ews__card--wide">
+      <h3 class="ews__card-title">
+        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Coinvolgimento progetti
+        <span class="ews__count">{{ e.involvement.activeProjects }} attivi</span>
+      </h3>
+      <ul class="ews__inv">
+        @for (a of e.involvement.assignments; track a.projectCode) {
+          <li class="ews__inv-row">
+            <div class="ews__inv-head">
+              <span class="ews__inv-name">{{ a.projectName }}</span>
+              <span class="ews__inv-code">{{ a.projectCode }}</span>
+              <app-tag [color]="categoryMeta(a).color">{{ categoryMeta(a).label }}</app-tag>
+            </div>
+            <div class="ews__inv-alloc">
+              <span class="ews__inv-bar">
+                <span class="ews__inv-fill" [style.width.%]="a.allocation" [attr.data-cat]="a.category"></span>
+              </span>
+              <span class="ews__inv-pct">{{ a.allocation }}%</span>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+</div>

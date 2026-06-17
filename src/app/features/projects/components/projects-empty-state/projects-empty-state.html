@@ -7,30 +7,46 @@
     <div class="es__folder">
       <i class="fa-regular fa-folder-open"></i>
     </div>
-    @if (variant() === 'no-result') {
-      <span class="es__badge"><i class="fa-solid fa-magnifying-glass"></i></span>
-    } @else {
-      <span class="es__badge es__badge--plus"><i class="fa-solid fa-plus"></i></span>
+    @switch (variant()) {
+      @case ('no-result') {
+        <span class="es__badge"><i class="fa-solid fa-magnifying-glass"></i></span>
+      }
+      @case ('no-selection') {
+        <span class="es__badge"><i class="fa-solid fa-hand-pointer"></i></span>
+      }
+      @default {
+        <span class="es__badge es__badge--plus"><i class="fa-solid fa-plus"></i></span>
+      }
     }
   </div>
 
-  @if (variant() === 'no-result') {
-    <h2 class="es__title">Nessun progetto trovato</h2>
-    <p class="es__text">
-      Nessun progetto corrisponde ai filtri impostati. Prova a modificare la ricerca
-      o ad azzerare i filtri per vedere tutto il portfolio.
-    </p>
-    <button appButton variant="secondary" iconLeft="fa-solid fa-filter-circle-xmark" (clicked)="clearFilters.emit()">
-      Azzera filtri
-    </button>
-  } @else {
-    <h2 class="es__title">Nessun progetto, ancora</h2>
-    <p class="es__text">
-      Crea il tuo primo progetto per iniziare a pianificare attività, monitorare il
-      budget e riconciliare le ore del team.
-    </p>
-    <button appButton variant="primary" iconLeft="fa-solid fa-plus" (clicked)="create.emit()">
-      Crea primo progetto
-    </button>
+  @switch (variant()) {
+    @case ('no-result') {
+      <h2 class="es__title">Nessun progetto trovato</h2>
+      <p class="es__text">
+        Nessun progetto corrisponde ai filtri impostati. Prova a modificare la ricerca
+        o ad azzerare i filtri per vedere tutto il portfolio.
+      </p>
+      <button appButton variant="secondary" iconLeft="fa-solid fa-filter-circle-xmark" (clicked)="clearFilters.emit()">
+        Azzera filtri
+      </button>
+    }
+    @case ('no-selection') {
+      <h2 class="es__title">Nessun progetto selezionato</h2>
+      <p class="es__text">
+        Seleziona un progetto dall'elenco per visualizzarne la scheda con budget,
+        avanzamento e team.
+      </p>
+    }
+    @default {
+      <h2 class="es__title">Nessun progetto, ancora</h2>
+      <p class="es__text">
+        Crea il tuo primo progetto per iniziare a pianificare attività, monitorare il
+        budget e riconciliare le ore del team.
+      </p>
+      <button appButton variant="primary" iconLeft="fa-solid fa-plus" (clicked)="create.emit()">
+        Crea primo progetto
+      </button>
+    }
   }
 </div>

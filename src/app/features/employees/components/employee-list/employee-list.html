@@ -1,0 +1,20 @@
+<ul class="el" role="list" aria-label="Elenco dipendenti">
+  @for (e of employees(); track e.id) {
+    <li>
+      <button
+        type="button"
+        class="el__row"
+        [class.is-selected]="e.id === selectedId()"
+        [attr.aria-current]="e.id === selectedId() ? 'true' : null"
+        (click)="select.emit(e.id)"
+      >
+        <app-avatar [name]="e.name" [status]="availabilityStatus(e)" size="md" [selected]="e.id === selectedId()"/>
+        <span class="el__info">
+          <span class="el__name">{{ e.name }}</span>
+          <span class="el__meta">{{ e.role }} · {{ e.department }}</span>
+        </span>
+        <app-tag class="el__status" [color]="statusMeta(e).color">{{ statusMeta(e).label }}</app-tag>
+      </button>
+    </li>
+  }
+</ul>

@@ -1,0 +1,171 @@
+// =====================================================================
+// MASTER-DETAIL-WORKSPACE — split orizzontale master|detail.
+//
+// Vive DENTRO content-stage e ne riempie lo spazio (`flex:1; min-height:0`).
+// Solo struttura + interazione (selezione, empty, responsive); nessuna logica
+// di dominio. Token-only: nessun colore/spaziatura arbitrari. Gli unici valori
+// "nudi" sono i breakpoint (scala Tailwind: 1024=lg, 640=sm), coerenti con la
+// media query a 1180px già presente nella topbar.
+// =====================================================================
+:host {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+// ── Master ───────────────────────────────────────────────────────────
+// Larghezza RIDEFINIBILE dalla feature ospitante via `--mdw-master-width`
+// (default solo come fallback nel var(), così l'override esterno vince —
+// stessa filosofia di --feature-shell-bg).
+.mdw__master {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 var(--mdw-master-width, clamp(280px, 30%, 380px));
+  width: var(--mdw-master-width, clamp(280px, 30%, 380px));
+  overflow: hidden;
+  border-inline-end: 1px solid var(--ts-border);
+}
+
+// ── Detail ───────────────────────────────────────────────────────────
+.mdw__detail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--ts-panel);
+}
+
+// "Indietro" del drawer — solo overlay (<1024px). Nascosto su desktop.
+.mdw__back {
+  display: none;
+}
+
+// ── Empty (nessuna selezione) ────────────────────────────────────────
+.mdw__empty {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-8) var(--spacing-4);
+}
+.mdw__empty-default {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+  text-align: center;
+  color: var(--ts-muted);
+}
+.mdw__empty-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-round);
+  background: var(--ts-primary-weak);
+  color: var(--ts-primary);
+  font-size: 22px;
+}
+.mdw__empty-text {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+// ── Backdrop (solo overlay) ──────────────────────────────────────────
+.mdw__backdrop {
+  display: none;
+}
+
+// =====================================================================
+// RESPONSIVE
+// Desktop ≥1024: split persistente (regole sopra).
+// Tablet/Mobile <1024: il detail "collassa" in un drawer overlay da destra.
+// =====================================================================
+@media (max-width: 1023px) {
+  .mdw__master {
+    flex: 1 1 auto;
+    width: 100%;
+    border-inline-end: 0;
+  }
+
+  .mdw__detail {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(440px, 92%);
+    border-inline-start: 1px solid var(--ts-border);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(100%);
+    transition: transform var(--transition-slow) var(--ease-emphasized);
+    z-index: var(--z-overlay);
+    will-change: transform;
+  }
+  .mdw__detail:not(.mdw__detail--open) {
+    pointer-events: none;
+  }
+  .mdw__detail--open {
+    transform: translateX(0);
+  }
+
+  .mdw__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    align-self: flex-start;
+    margin: var(--spacing-3) var(--spacing-3) 0;
+    padding: var(--spacing-1) var(--spacing-3);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--radius-md);
+    background: var(--ts-card);
+    color: var(--ts-text);
+    font: inherit;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: background var(--transition-base) var(--ease-standard);
+  }
+  .mdw__back:hover {
+    background: var(--ts-hover);
+  }
+  .mdw__back:focus-visible {
+    outline: 2px solid var(--ts-primary);
+    outline-offset: 1px;
+  }
+
+  .mdw__backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    // Maschera del design system (PrimeNG). Fallback prudente per dark/light.
+    background: var(--p-mask-background, color-mix(in srgb, var(--ts-text) 55%, transparent));
+    z-index: calc(var(--z-overlay) - 1);
+    cursor: pointer;
+    animation: mdw-fade var(--transition-base) var(--ease-standard);
+  }
+}
+
+@media (max-width: 639px) {
+  .mdw__detail {
+    width: 100%;
+  }
+}
+
+@keyframes mdw-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,20 @@
+// =====================================================================
+// FEATURE-SHELL — guscio di pagina (colonna flex full-height).
+//
+// Cattura lo scheletro condiviso tra reconciliation e scheduler: i figli
+// proiettati (toolbar / contenuto / footer) si dispongono in colonna e il
+// contenuto centrale occupa lo spazio residuo (`flex:1; min-height:0`).
+// Usa solo token del design system (nessun valore arbitrario).
+// =====================================================================
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  // Default = superficie pannello del tema (--ts-panel → --p-surface-panel),
+  // identica a quella usata oggi dallo Scheduler. Le feature che divergono
+  // (es. la matrice usa --p-content-background) ridefiniscono --feature-shell-bg.
+  background: var(--feature-shell-bg, var(--ts-panel));
+}

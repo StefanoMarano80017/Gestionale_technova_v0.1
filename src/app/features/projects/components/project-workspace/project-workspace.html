@@ -1,0 +1,85 @@
+@let p = project();
+
+<div class="pws">
+  <!-- ── Riepilogo ── -->
+  <header class="pws__header">
+    <span class="pws__dot" [style.background]="accent()" aria-hidden="true"></span>
+    <div class="pws__id">
+      <div class="pws__name-row">
+        <span class="pws__code">{{ p.code }}</span>
+        <h2 class="pws__name" [title]="p.name">{{ p.name }}</h2>
+        <app-tag [color]="statusMeta().color" [iconLeft]="statusMeta().icon">{{ statusMeta().label }}</app-tag>
+      </div>
+      <p class="pws__sub">{{ categoryLabel() }} · {{ p.bando }}</p>
+    </div>
+    <div class="pws__actions">
+      <button appButton variant="secondary" size="sm" iconLeft="fa-regular fa-calendar" (clicked)="openScheduler.emit()">
+        Scheduler
+      </button>
+      <button appButton variant="secondary" size="sm" iconLeft="fa-solid fa-scale-balanced" (clicked)="openRecon.emit()">
+        Riconciliazione
+      </button>
+    </div>
+  </header>
+
+  <div class="pws__grid">
+    <!-- ── Finanziamento / Periodo ── -->
+    <section class="pws__card">
+      <h3 class="pws__card-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Sintesi</h3>
+      <dl class="pws__kv">
+        <div class="pws__kv-row"><dt>Bando</dt><dd>{{ p.bando }}</dd></div>
+        <div class="pws__kv-row"><dt>Categoria</dt><dd>{{ categoryLabel() }}</dd></div>
+        <div class="pws__kv-row"><dt>Inizio</dt><dd>{{ formatDate(p.startDate) }}</dd></div>
+        <div class="pws__kv-row"><dt>Fine</dt><dd>{{ formatDate(p.endDate) }}</dd></div>
+        <div class="pws__kv-row">
+          <dt>Stato</dt>
+          <dd><app-tag [color]="statusMeta().color" [iconLeft]="statusMeta().icon">{{ statusMeta().label }}</app-tag></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ── Budget ── -->
+    <section class="pws__card">
+      <h3 class="pws__card-title"><i class="fa-solid fa-euro-sign" aria-hidden="true"></i> Budget</h3>
+      <div class="pws__metric">
+        <span class="pws__metric-val" [class.is-hot]="budgetHot()">{{ money(p.budgetSpent) }}</span>
+        <span class="pws__metric-of">/ {{ money(p.budget) }}</span>
+      </div>
+      <div class="pws__bar" role="progressbar" [attr.aria-valuenow]="budgetPercent()" aria-valuemin="0" aria-valuemax="100">
+        <span class="pws__bar-fill" [class.is-hot]="budgetHot()" [style.width.%]="budgetPercent()"></span>
+      </div>
+      <p class="pws__hint">{{ budgetPercent() }}% del budget impegnato</p>
+    </section>
+
+    <!-- ── Avanzamento ── -->
+    <section class="pws__card">
+      <h3 class="pws__card-title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Avanzamento</h3>
+      <div class="pws__metric">
+        <span class="pws__metric-val">{{ p.progress }}<small>%</small></span>
+      </div>
+      <div class="pws__bar" role="progressbar" [attr.aria-valuenow]="p.progress" aria-valuemin="0" aria-valuemax="100">
+        <span class="pws__bar-fill" [attr.data-status]="p.status" [style.width.%]="p.progress"></span>
+      </div>
+      <p class="pws__hint">Lavori completati al {{ p.progress }}%</p>
+    </section>
+
+    <!-- ── Team ── -->
+    <section class="pws__card pws__card--wide">
+      <h3 class="pws__card-title">
+        <i class="fa-solid fa-user-group" aria-hidden="true"></i> Team
+        <span class="pws__count">{{ p.team.length }} risorse</span>
+      </h3>
+      <div class="pws__team">
+        <app-avatar-group [employees]="p.team" size="sm" [maxVisible]="8" />
+        <ul class="pws__team-list">
+          @for (m of p.team; track m.id) {
+            <li class="pws__team-item">
+              <span class="pws__team-name">{{ m.name }}</span>
+              @if (m.role) { <span class="pws__team-role">{{ m.role }}</span> }
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>

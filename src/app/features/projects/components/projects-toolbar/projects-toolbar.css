@@ -8,7 +8,6 @@
   padding: 0 14px;
   flex-shrink: 0;
   background: var(--ts-sub, var(--subpanel));
-  border-bottom: 1px solid var(--ts-border, var(--border));
   flex-wrap: wrap;
 }
 .ts-cluster {
@@ -19,72 +18,24 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Ricerca ── */
-.p-search {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: var(--ts-h, 30px);
-}
-.p-search > i {
-  position: absolute;
-  inset-inline-start: 10px;
-  font-size: 11px;
-  color: var(--ts-muted, var(--muted));
-  pointer-events: none;
-}
-.p-search input {
-  height: var(--ts-h, 30px);
-  width: 240px;
-  max-width: 42vw;
-  padding: 0 28px 0 30px;
-  border: 1px solid var(--ts-border, var(--border));
-  border-radius: var(--ts-radius, var(--radius-md));
-  background: var(--ts-card, var(--card));
-  color: var(--ts-text, var(--text));
-  font-family: inherit;
-  font-size: 12px;
-}
-.p-search input::placeholder {
-  color: var(--ts-faint, var(--muted));
-}
-.p-search input:hover {
-  border-color: var(--ts-muted, var(--muted));
-}
-.p-search input:focus-visible {
-  outline: 2px solid var(--ts-primary, var(--primary));
-  outline-offset: 1px;
-}
-.p-search__clear {
-  position: absolute;
-  inset-inline-end: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border: 0;
-  border-radius: var(--radius-round);
-  background: transparent;
-  color: var(--ts-muted, var(--muted));
-  cursor: pointer;
-}
-.p-search__clear:hover {
-  background: var(--ts-hover, var(--hover));
-  color: var(--ts-text, var(--text));
+.pj-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--ts-border);
+  margin: 0 2px;
 }
 
 /* ── Segmented stato (multi-toggle) ── */
-.p-seg {
+.pj-seg {
   display: inline-flex;
   gap: 4px;
   padding: 3px;
   border: 1px solid var(--ts-border, var(--border));
   border-radius: var(--ts-radius, var(--radius-md));
   background: var(--ts-inset, var(--inset));
-  height: var(--ts-h, 30px);
+  height: var(--ts-h);
 }
-.p-seg button {
+.pj-seg button {
   height: 24px;
   padding: 0 10px;
   border: 0;
@@ -100,32 +51,32 @@
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
-.p-seg button i {
+.pj-seg button i {
   font-size: 10px;
 }
-.p-seg button:hover:not(.on) {
+.pj-seg button:hover:not(.on) {
   color: var(--ts-text, var(--text));
   background: var(--ts-hover, var(--hover));
 }
-.p-seg button.on[data-status='on-track'] {
+.pj-seg button.on[data-status='on-track'] {
   background: color-mix(in srgb, var(--color-success) 16%, transparent);
   color: var(--color-success);
 }
-.p-seg button.on[data-status='at-risk'] {
+.pj-seg button.on[data-status='at-risk'] {
   background: color-mix(in srgb, var(--color-warning) 18%, transparent);
   color: var(--color-warning);
 }
-.p-seg button.on[data-status='overdue'] {
+.pj-seg button.on[data-status='overdue'] {
   background: color-mix(in srgb, var(--color-danger-500) 16%, transparent);
   color: var(--color-danger-500);
 }
 
-/* ── Pill (Cliente) ── */
-.p-pill {
+/* ── Pill (Bando) ── */
+.pj-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: var(--ts-h, 30px);
+  height: var(--ts-h);
   padding: 0 11px;
   border: 1px solid var(--ts-border, var(--border));
   border-radius: var(--ts-radius, var(--radius-md));
@@ -138,33 +89,58 @@
   max-width: 200px;
   transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
-.p-pill > span {
+.pj-pill > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.p-pill > i:first-child {
+.pj-pill > i:first-child {
   font-size: 11px;
   color: var(--ts-muted, var(--muted));
 }
-.p-pill__caret {
+.pj-pill__caret {
   font-size: 9px;
   color: var(--ts-muted, var(--muted));
 }
-.p-pill:hover {
+.pj-pill:hover {
   background: var(--ts-hover, var(--hover));
 }
-.p-pill.is-active {
+.pj-pill.is-active {
   color: var(--ts-primary, var(--primary));
   border-color: var(--ts-primary-border, var(--primary-border));
   background: var(--ts-primary-weak, var(--primary-weak));
 }
-.p-pill.is-active > i:first-child {
+.pj-pill.is-active > i:first-child {
   color: var(--ts-primary, var(--primary));
 }
 
-/* ── Popover Cliente ── */
-.p-pop {
+/* ── reset filters ── */
+.ts-clear-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ts-h);
+  padding: 0 11px;
+  border: 1px solid var(--ts-primary-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-primary-weak);
+  color: var(--ts-primary);
+  font-family: var(--ts-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.13s ease;
+}
+.ts-clear-chip:hover {
+  background: color-mix(in srgb, var(--p-primary-500) 22%, transparent);
+}
+.ts-clear-chip i {
+  font-size: 10px;
+}
+
+
+/* ── Popover Bando ── */
+.pj-pop {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -173,12 +149,12 @@
   overflow-y: auto;
   padding: 4px;
 }
-.p-pop__sep {
+.pj-pop__sep {
   height: 1px;
   margin: 2px 4px;
   background: var(--ts-border, var(--border));
 }
-.p-pop__row {
+.pj-pop__row {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -192,25 +168,25 @@
   text-align: start;
   cursor: pointer;
 }
-.p-pop__row i {
+.pj-pop__row i {
   font-size: 10px;
   width: 12px;
   opacity: 0;
   color: var(--ts-primary, var(--primary));
 }
-.p-pop__row.on i {
+.pj-pop__row.on i {
   opacity: 1;
 }
-.p-pop__row:hover {
+.pj-pop__row:hover {
   background: var(--ts-hover, var(--hover));
 }
 
 /* ── Reset filtri ── */
-.p-reset {
+.pj-reset {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: var(--ts-h, 30px);
+  height: var(--ts-h);
   padding: 0 11px;
   border: 1px solid transparent;
   border-radius: var(--ts-radius, var(--radius-md));
@@ -221,15 +197,15 @@
   font-weight: 600;
   cursor: pointer;
 }
-.p-reset:hover {
+.pj-reset:hover {
   color: var(--color-danger-500);
   background: color-mix(in srgb, var(--color-danger-500) 10%, transparent);
 }
 
-.p-seg button:focus-visible,
-.p-pill:focus-visible,
-.p-reset:focus-visible,
-.p-pop__row:focus-visible {
+.pj-seg button:focus-visible,
+.pj-pill:focus-visible,
+.pj-reset:focus-visible,
+.pj-pop__row:focus-visible {
   outline: 2px solid var(--ts-primary, var(--primary));
   outline-offset: 2px;
 }

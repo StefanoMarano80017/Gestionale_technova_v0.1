@@ -4,11 +4,7 @@ import { SchedulerLayoutService } from '../../layout/scheduler-layout.service';
 import { SchedulerStatsService } from '../../domain/scheduler-stats.service';
 import { TaskViewBuilder } from './task-view.builder';
 
-import {
-  SchedulerRow,
-  SchedulerRowViewModel,
-  SchedulerViewMode,
-} from '../../../models/index';
+import { SchedulerRow, SchedulerRowViewModel, SchedulerViewMode } from '../../../models/index';
 
 /*
 *   Responsabilità costruire: 
@@ -31,10 +27,7 @@ export class RowViewBuilder {
     end: Date,
     viewMode: SchedulerViewMode,
   ): SchedulerRowViewModel {
-
-    const tasks = row.tasks.map(task =>
-      this.taskBuilder.build(task, start, end, viewMode)
-    );
+    const tasks = row.tasks.map((task) => this.taskBuilder.build(task, start, end, viewMode));
 
     const lanes = this.layout.buildLanes(tasks);
 
@@ -42,12 +35,13 @@ export class RowViewBuilder {
 
     return {
       resource: row.resource,
+      resourceId: row.resourseId,
       role: row.role,
       tasks,
       lanes,
       stats: rowStats,
       height: this.layout.getLaneLayout(tasks),
-      laneHeight: this.layout.laneHeight
+      laneHeight: this.layout.laneHeight,
     };
   }
 }

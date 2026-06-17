@@ -1,0 +1,23 @@
+<!-- breadcrumb di sezione (derivato da APP_PRIMARY_NAV) -->
+<p-breadcrumb class="tb-crumb" [model]="breadcrumbs()" [home]="home()" />
+
+<span class="tb-spacer"></span>
+
+<!-- notifiche (popup funzionante, come il rail) -->
+<p-menu #menu_notifiche [model]="NotificheItems" [popup]="true" />
+<button
+  appButton
+  type="button"
+  variant="ghost"
+  iconOnly
+  iconLeft="fa-regular fa-bell"
+  ariaLabel="Notifiche"
+  (click)="menu_notifiche.toggle($event)"
+></button>
+
+<!-- impostazioni (include il cambio tema, come il rail) -->
+<app-settings-panel />
+
+<!-- user chip -->
+ <app-avatar [name]="userName" size="sm" />
+

@@ -1,0 +1,51 @@
+<app-feature-shell>
+  <app-employees-toolbar
+    [search]="facade.search()"
+    [department]="facade.department()"
+    [departments]="facade.departments"
+    [statuses]="facade.statuses()"
+    (searchChange)="facade.setSearch($event)"
+    (departmentChange)="facade.setDepartment($event)"
+    (statusToggle)="facade.toggleStatus($event)"
+    (resetFilters)="facade.resetFilters()"
+  />
+
+  <app-content-stage [topBorder]="true">
+    <app-master-detail-workspace
+      detailLabel="Scheda dipendente"
+      [hasSelection]="facade.hasSelection()"
+      (detailClose)="facade.clearSelection()"
+    >
+      <!-- Master: lista / nessun risultato / vuoto -->
+      @switch (facade.view()) {
+        @case ('list') {
+          <app-employee-list
+            master
+            [employees]="facade.filtered()"
+            [selectedId]="facade.selectedId()"
+            (select)="facade.select($event)"
+          />
+        }
+        @case ('no-result') {
+          <app-employees-empty-state master variant="no-result" (clearFilters)="facade.resetFilters()" />
+        }
+        @case ('empty') {
+          <app-employees-empty-state master variant="empty" />
+        }
+      }
+
+      <!-- Detail: scheda del dipendente selezionato -->
+      @if (facade.selected(); as emp) {
+        <app-employee-workspace
+          detail
+          [employee]="emp"
+          (openScheduler)="openScheduler()"
+          (openRecon)="openRecon()"
+        />
+      }
+
+      <!-- Detail-empty: nessuna selezione -->
+      <app-employees-empty-state detail-empty variant="no-selection" />
+    </app-master-detail-workspace>
+  </app-content-stage>
+</app-feature-shell>

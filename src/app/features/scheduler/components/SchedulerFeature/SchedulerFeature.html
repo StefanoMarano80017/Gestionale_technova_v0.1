@@ -1,116 +1,111 @@
-<div class="h-full m-0 flex flex-col overflow-hidden bg-[var(--p-surface-panel)]">
-  <!-- Full-bleed: nessuna finestra/bordo; la toolbar è la filterbar della vista -->
-  <div class="w-full h-full flex flex-col overflow-hidden">
-    <!-- FILTERBAR: barra dei filtri della vista -->
-    <app-scheduler-toolbar
-      [projects]="(scheduler.projects$ | async) ?? []"
-      [selectedProjects]="(scheduler.selectedProjects$ | async) ?? []"
-      [employee]="(scheduler.employees$ | async) ?? []"
-      [selectedEmployee]="(scheduler.selectedEmployees$ | async) ?? []"
-      [rangeDates]="scheduler.dateRange$ | async"
+<app-feature-shell>
+  <!-- FILTERBAR: barra dei filtri della vista (incapsula il proprio chrome) -->
+  <app-scheduler-toolbar
+    [projects]="(scheduler.projects$ | async) ?? []"
+    [selectedProjects]="(scheduler.selectedProjects$ | async) ?? []"
+    [employee]="(scheduler.employees$ | async) ?? []"
+    [selectedEmployee]="(scheduler.selectedEmployees$ | async) ?? []"
+    [rangeDates]="scheduler.dateRange$ | async"
+    [displayMode]="(displayMode$ | async) ?? 'scheduler'"
+    [showDeadlines]="(showDeadlines$ | async) ?? true"
+    [hasDeadlinesInRange]="hasDeadlinesInRange()"
+    [calendarResource]="(calendarVm$ | async)?.resource ?? null"
+    [calendarMonthDate]="(calendarVm$ | async)?.monthDate ?? null"
+    [resourceNames]="(resourceNames$ | async) ?? []"
+    (onEmployeeChange)="onEmployeesFilterChange($event)"
+    (onProjectChange)="onProjectFilterChange($event)"
+    (onViewChange)="onViewChange($event)"
+    (onDisplayModeChange)="onDisplayModeChange($event)"
+    (onDeadlinesToggle)="onDeadlinesToggle($event)"
+    (onDateRangeChange)="onDateRangeChange($event)"
+    (panelToggle)="onPanelToggle($event)"
+    (onCalendarResourceChange)="onCalendarResourceChange($event)"
+    (onCalendarPrevMonth)="onCalendarPrevMonth()"
+    (onCalendarNextMonth)="onCalendarNextMonth()"
+    (onCalendarMonthChange)="onCalendarMonthChange($event)"
+    (onCalendarToday)="onCalendarToday()"
+  >
+  </app-scheduler-toolbar>
+
+  <!-- AREA CENTRALE: lo Scheduler prende esattamente lo spazio residuo -->
+  <app-content-stage [topBorder]="true">
+    <app-scheduler
+      class="block w-full h-full"
+      [vm]="vm$ | async"
+      [activePanel]="scheduler.activePanel$ | async"
+      [selectedResource]="scheduler.selectedResource$ | async"
+      [seekCmd]="seekCmd()"
       [displayMode]="(displayMode$ | async) ?? 'scheduler'"
       [showDeadlines]="(showDeadlines$ | async) ?? true"
-      [hasDeadlinesInRange]="hasDeadlinesInRange()"
-      [calendarResource]="(calendarVm$ | async)?.resource ?? null"
-      [calendarMonthDate]="(calendarVm$ | async)?.monthDate ?? null"
+      [deadlines]="deadlineSources"
+      [selectedProjectNames]="(selectedProjectNames$ | async) ?? []"
+      [sort]="resourceSort$ | async"
+      [calendarVm]="calendarVm$ | async"
       [resourceNames]="(resourceNames$ | async) ?? []"
-      (onEmployeeChange)="onEmployeesFilterChange($event)"
-      (onProjectChange)="onProjectFilterChange($event)"
-      (onViewChange)="onViewChange($event)"
-      (onDisplayModeChange)="onDisplayModeChange($event)"
-      (onDeadlinesToggle)="onDeadlinesToggle($event)"
-      (onDateRangeChange)="onDateRangeChange($event)"
-      (panelToggle)="onPanelToggle($event)"
-      (onCalendarResourceChange)="onCalendarResourceChange($event)"
-      (onCalendarPrevMonth)="onCalendarPrevMonth()"
-      (onCalendarNextMonth)="onCalendarNextMonth()"
-      (onCalendarMonthChange)="onCalendarMonthChange($event)"
-      (onCalendarToday)="onCalendarToday()"
-    >
-    </app-scheduler-toolbar>
+      (scrollChange)="onScrollChange($event)"
+      (detailResource)="scheduler.toggleDetailResource($event)"
+      (hideResource)="scheduler.toggleHideResource($event)"
+      (closePanel)="scheduler.closeAnyPanel()"
+      (showDeadlinesChange)="onDeadlinesToggle($event)"
+      (sortChange)="onSortChange($event)"
+      (calendarResourceChange)="onCalendarResourceChange($event)"
+      (calendarPrevMonth)="onCalendarPrevMonth()"
+      (calendarNextMonth)="onCalendarNextMonth()"
+      (calendarToday)="onCalendarToday()"
+      (dayCreate)="onDayCreate($event)"
+    />
+  </app-content-stage>
 
-    <!-- 3. AREA CENTRALE: Lo Scheduler prende esattamente lo spazio residuo -->
-    <div class="flex-1 min-h-0 relative w-full !border-[var(--p-surface-border)] !border-t">
-      <app-scheduler
-        [vm]="vm$ | async"
-        [activePanel]="scheduler.activePanel$ | async"
-        [selectedResource]="scheduler.selectedResource$ | async"
-        [seekCmd]="seekCmd()"
-        [displayMode]="(displayMode$ | async) ?? 'scheduler'"
-        [showDeadlines]="(showDeadlines$ | async) ?? true"
-        [deadlines]="deadlineSources"
-        [selectedProjectNames]="(selectedProjectNames$ | async) ?? []"
-        [sort]="resourceSort$ | async"
-        [calendarVm]="calendarVm$ | async"
-        [resourceNames]="(resourceNames$ | async) ?? []"
-        (scrollChange)="onScrollChange($event)"
-        (detailResource)="scheduler.toggleDetailResource($event)"
-        (hideResource)="scheduler.toggleHideResource($event)"
-        (closePanel)="scheduler.closeAnyPanel()"
-        (showDeadlinesChange)="onDeadlinesToggle($event)"
-        (sortChange)="onSortChange($event)"
-        (calendarResourceChange)="onCalendarResourceChange($event)"
-        (calendarPrevMonth)="onCalendarPrevMonth()"
-        (calendarNextMonth)="onCalendarNextMonth()"
-        (calendarToday)="onCalendarToday()"
-        (dayCreate)="onDayCreate($event)"
-      />
-    </div>
+  <!-- MINIMAPPA: striscia di navigazione temporale (solo modalità timeline) -->
+  @if ((displayMode$ | async) !== 'calendar' && miniVisible()) {
+    <app-scheduler-minimap
+      [minimap]="minimapVm()"
+      [viewLeftPct]="viewLeftPct()"
+      [viewWidthPct]="viewWidthPct()"
+      (seek)="onMinimapSeek($event)"
+      (hide)="toggleMinimap()"
+    />
+  }
 
-    <!-- 3b. MINIMAPPA: striscia di navigazione temporale (solo modalità timeline) -->
-    @if ((displayMode$ | async) !== 'calendar' && miniVisible()) {
-      <app-scheduler-minimap
-        [minimap]="minimapVm()"
-        [viewLeftPct]="viewLeftPct()"
-        [viewWidthPct]="viewWidthPct()"
-        (seek)="onMinimapSeek($event)"
-        (hide)="toggleMinimap()"
-      />
-    }
-
-    <!-- 4. FOOTER: Paginator + Toggle Minimap (solo in modalità timeline: il calendario è mono-risorsa) -->
-    @if ((displayMode$ | async) !== 'calendar') {
-      <div
-        class="py-2 shrink-0 flex items-center justify-between px-2 border-t border-[var(--p-surface-border)]"
-      >
-        <app-split-button class="mx-1" size="sm">
-          <div left class="trigger-icon-zone text-[11px] font-mono flex items-center gap-2">
-            <!-- Spazio per info utente, stato del sistema o azioni globali (es. Export) -->
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            Live Sync
-          </div>
-
-          <i right class="fa-solid fa-arrow-rotate-right"></i>
-        </app-split-button>
-
-        <!-- Paginator -->
-        <div class="flex-1">
-          <p-paginator
-            (onPageChange)="onPageChange($event)"
-            [first]="(scheduler.pagination$ | async)?.first ?? 0"
-            [rows]="(scheduler.pagination$ | async)?.rows ?? defaultPageSize"
-            [totalRecords]="(vm$ | async)?.totalResources ?? 0"
-            Class="!bg-transparent !border-none !p-0"
-            [showCurrentPageReport]="true"
-            currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
-          />
+  <!-- FOOTER: Paginator + Toggle Minimap (solo timeline: il calendario è mono-risorsa) -->
+  @if ((displayMode$ | async) !== 'calendar') {
+    <app-footer-bar>
+      <app-split-button start class="mx-1" size="sm">
+        <div left class="trigger-icon-zone text-[11px] font-mono flex items-center gap-2">
+          <!-- Spazio per info utente, stato del sistema o azioni globali (es. Export) -->
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Live Sync
         </div>
 
-        <app-split-button
-          class="mx-1"
-          size="sm"
-          [rotateOnExpand]="true"
-          (rightClick)="toggleMinimap()"
-          [attr.aria-expanded]="miniVisible()"
-          [attr.aria-label]="
-            miniVisible() ? 'Nascondi mini-mappa densità' : 'Mostra mini-mappa densità'
-          "
-          [title]="miniVisible() ? 'Nascondi mini-mappa' : 'Mostra mini-mappa'"
-        >
-          <i left class="fa-regular fa-map"></i>
-          <i right class="fa-solid fa-chevron-down"></i>
-        </app-split-button>
-      </div>
-    }
-  </div>
-</div>
+        <i right class="fa-solid fa-arrow-rotate-right"></i>
+      </app-split-button>
+
+      <!-- Paginator (slot centrale espandibile) -->
+      <p-paginator
+        (onPageChange)="onPageChange($event)"
+        [first]="(scheduler.pagination$ | async)?.first ?? 0"
+        [rows]="(scheduler.pagination$ | async)?.rows ?? defaultPageSize"
+        [totalRecords]="(vm$ | async)?.totalResources ?? 0"
+        Class="!bg-transparent !border-none !p-0"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+      />
+
+      <app-split-button
+        end
+        class="mx-1"
+        size="sm"
+        [rotateOnExpand]="true"
+        (rightClick)="toggleMinimap()"
+        [attr.aria-expanded]="miniVisible()"
+        [attr.aria-label]="
+          miniVisible() ? 'Nascondi mini-mappa densità' : 'Mostra mini-mappa densità'
+        "
+        [title]="miniVisible() ? 'Nascondi mini-mappa' : 'Mostra mini-mappa'"
+      >
+        <i left class="fa-regular fa-map"></i>
+        <i right class="fa-solid fa-chevron-down"></i>
+      </app-split-button>
+    </app-footer-bar>
+  }
+</app-feature-shell>

@@ -1,0 +1,27 @@
+// =====================================================================
+// TOOLBAR-CONTAINER — filterbar generica (cluster start / end).
+//
+// Estrae il pattern business-independent della filterbar condivisa da
+// recon-toolbar e scheduler-toolbar: barra a riga singola, superficie
+// subpanel, bordo inferiore, due cluster spinti ai lati. Solo per pagine
+// future (vedi nota nel componente). Token del design system + le costanti
+// canoniche della filterbar (52px / 14px) condivise dalle toolbar esistenti.
+// =====================================================================
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  min-height: 52px; // altezza canonica della filterbar (recon/scheduler)
+  padding: 0 14px; // padding orizzontale canonico della filterbar
+  background: var(--ts-sub);
+  border-bottom: 1px solid var(--ts-border);
+}
+
+.toolbar-container__cluster {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}

@@ -1,0 +1,64 @@
+<div
+  class="app-avatar-group"
+  [attr.data-size]="size()"
+  [class.app-avatar-group--hovered]="isActive()"
+  [class.app-avatar-group--disabled]="disabled()"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  role="group"
+  [attr.aria-label]="
+    'Employee group, ' + employees().length + ' member' + (employees().length !== 1 ? 's' : '')
+  "
+>
+  <!-- Visible avatars -->
+  @for (emp of visibleEmployees(); track emp.id) {
+    <app-avatar
+      class="app-avatar-group__item"
+      [name]="emp.name"
+      [size]="size()"
+      [attr.title]="emp.name"
+      [selected]="isActive()"
+    />
+  }
+
+  <!-- Overflow indicator (+N) -->
+  @if (overflowCount() > 0) {
+    <button
+      class="app-avatar-group__overflow"
+      type="button"
+      variant="ghost"
+      size="sm"
+      [attr.data-size]="size()"
+      [disabled]="disabled() ? true : null"
+      [attr.aria-label]="overflowAriaLabel()"
+      (click)="togglePop($event)"
+    >
+      +{{ overflowCount() }}
+    </button>
+  }
+
+  <!-- Expand chevron -->
+  <button
+    appButton
+    class="app-avatar-group__expand"
+    [class.app-avatar-group__expand--hovered]="isActive()"
+    variant="ghost"
+    iconOnly
+    iconLeft="pi pi-chevron-down"
+    [size]="buttonSize()"
+    [disabled]="disabled()"
+    ariaLabel="Show all employees"
+    (click)="togglePop($event)"
+  ></button>
+
+  <!-- Popover — full employee list, readonly -->
+  <p-popover
+    #pop
+    styleClass="pop-filter"
+    appendTo="body"
+    (onShow)="isPopoverOpen.set(true)"
+    (onHide)="isPopoverOpen.set(false)"
+  >
+    <app-employee-popover-list [employees]="employees()" mode="readonly" [ActiveAction]="true" />
+  </p-popover>
+</div>

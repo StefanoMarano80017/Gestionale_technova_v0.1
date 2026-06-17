@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { delay, map, tap } from 'rxjs/operators';
 
+import { AppRoutes } from '../../shared/navigation';
+
 export interface AuthUser {
   username: string;
   displayName: string;
@@ -71,7 +73,7 @@ export class AuthService {
   logout(): void {
     sessionStorage.removeItem(SESSION_KEY);
     this.userSubject.next(null);
-    this.router.navigate(['/login']);
+    this.router.navigate(AppRoutes.auth.login() as unknown[]);
   }
 
   isAuthenticated(): boolean {
